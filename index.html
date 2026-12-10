@@ -4,122 +4,170 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guilherme Barros — portfólio</title>
-<meta name="claude:search" content="Portfólio de desenvolvedor de IA aplicada e backend em Python, com projetos de RAG, agentes, extensões do Chrome e jogos. A trajetória aparece como um mapa de metrô, com uma linha por área e uma estação por projeto. Cada projeto liga para o código no GitHub.">
+<meta name="claude:search" content="Portfólio de desenvolvedor de IA aplicada e backend em Python, com projetos de RAG, agentes, extensões do Chrome e jogos. Tema de espaço: um buraco negro animado no topo, a trajetória como uma constelação com uma linha por área e uma estrela por projeto. Cada projeto liga para o código no GitHub.">
 <meta name="description" content="Guilherme Barros, desenvolvedor de IA aplicada e backend em Python em Brasília. Projetos de RAG, agentes, APIs em FastAPI e extensões do Chrome, cada um com link para o código.">
+<meta name="theme-color" content="#04050a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* VOICE: direto e verificável, cada afirmação com a fonte ao lado
-   IDEA: um mapa de metrô da trajetória, uma linha por área, uma estação por projeto
-   PICTURE: o mapa no primeiro ecrã, com as quatro linhas chegando em "hoje"
-   COLOUR and TYPE: branco, vermelho IA, azul web, âmbar jogos e 3D, verde ferramentas, preto; Figtree 800 + Figtree
-   LAYOUT: título largo em cima, mapa em faixa inteira, projetos agrupados pelas linhas */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mut:light-dark(#545b66,#a3acb9);--rule:light-dark(#e3e6ea,#262c36);--soft:light-dark(#f4f6f8,#161b23);--ia:#e6261f;--web:#0a5cff;--jogo:#ffb400;--ferr:#00a05a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   IDEA: a trajetória como um céu: um buraco negro no topo, uma constelação por área, uma estrela por projeto
+   COLOUR and TYPE: preto espacial, cobre do disco de acreção; vermelho IA, azul web, âmbar jogos, verde ferramentas; Instrument Serif nos títulos + Figtree no texto
+   MOTION: só o buraco negro se mexe; parado para quem desativou animações */
+:root{color-scheme:dark;--bg:#04050a;--ink:#eceff5;--mut:#a5aec0;--rule:#1c2232;--soft:#0a0d16;--card:#0b0f1a;--cobre:#f0a35e;--ia:#ff6a55;--web:#6b9bff;--jogo:#ffc54d;--ferr:#3fdc9a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
-a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--web);outline-offset:3px;border-radius:4px}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:72px;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;position:relative;isolation:isolate}
+/* céu de fundo da página: estrelas pequenas em CSS, sem custo de animação */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 140px 90px,#cfd8ff,transparent),radial-gradient(1.5px 1.5px at 260px 170px,#fff,transparent),radial-gradient(1px 1px at 330px 40px,#ffe6c7,transparent),radial-gradient(1px 1px at 90px 230px,#fff,transparent),radial-gradient(1px 1px at 210px 300px,#cfd8ff,transparent),radial-gradient(1.5px 1.5px at 370px 260px,#fff,transparent);
+background-size:400px 340px}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h3{font-weight:800}
+a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--cobre);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.kick{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--cobre);font-weight:700;margin:0 0 10px}
+.sec-t{font-size:clamp(36px,5vw,60px)}
+.scroll{overflow-x:auto}@media(max-width:1180px){.metro .scroll{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px);mask-image:linear-gradient(90deg,transparent,#000 32px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
-.top b{font-weight:800}.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}.top nav a{text-decoration:none;padding:10px 0;color:var(--mut)}.top nav a:hover{color:var(--ink)}
-@media(max-width:900px){.top{position:static}}
+.top{position:sticky;top:0;z-index:5;background:rgba(4,5,10,.94);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:8px max(5vw,16px)}
+.top b{font-weight:800}.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}.top nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;color:var(--mut)}.top nav a:hover{color:var(--ink)}
+@media(max-width:900px){.top{position:absolute;left:0;right:0;background:transparent;border:0}}
 </style>
 <header class="top"><div class="wrap"><b>Guilherme Barros</b>
 <nav aria-label="Seções"><a href="#mapa">Trajetória</a><a href="#projetos">Projetos</a><a href="#stack">Tecnologias</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></nav></div></header>
 
 <style>
-.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.02em}
-.hero .role{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin:14px 0 0;max-width:42ch;line-height:1.3}
-.hero .lead{max-width:62ch;color:var(--mut);margin:16px 0 0}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
-.btn.main{background:var(--ink);color:var(--bg)}
+.hero{position:relative;min-height:min(100svh,940px);display:flex;align-items:center;overflow:hidden;isolation:isolate;padding-top:96px}
+.hero canvas,.hero .bh-fallback{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.bh-fallback{background:radial-gradient(circle at 68% 50%,#000 0 9%,#ffd7a8 9.6%,#f0a35e 10.5%,rgba(160,70,20,.45) 14%,transparent 26%),radial-gradient(ellipse 34% 3% at 68% 50%,rgba(255,190,120,.9),rgba(200,90,30,.35) 60%,transparent 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(4,5,10,.96) 0%,rgba(4,5,10,.82) 30%,rgba(4,5,10,.2) 52%,transparent 64%),linear-gradient(0deg,var(--bg) 0%,transparent 16%)}
+.me{display:flex;align-items:center;gap:22px;margin-bottom:26px}
+.av{position:relative;width:92px;height:92px;flex:none;margin-left:6px}
+.av::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 210deg,#fff1de,#f0a35e,#6e2a0b 40%,#f0a35e 60%,#fff1de);box-shadow:0 0 26px 2px rgba(240,163,94,.5)}
+.av img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);display:block}
+.av .orb{position:absolute;inset:-12px -26px;border:1px solid rgba(240,163,94,.4);border-radius:50%;transform:rotate(-16deg);z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 46%,#000 54%);mask-image:linear-gradient(180deg,transparent 46%,#000 54%)}
+.av .orb::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px var(--cobre);left:50%;bottom:-4px;margin-left:-3.5px}
+.me p{margin:0;line-height:1.35}.me b{display:block}
+.me span{display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:15px}
+.me span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ferr);box-shadow:0 0 8px var(--ferr)}
+.hero .wrap{width:100%}
+.hero .in{max-width:600px}
+.hero h1{font-size:clamp(56px,8.4vw,112px);line-height:.95}
+.hero h1 i{color:var(--cobre)}
+.hero .role{font-size:clamp(19px,2.2vw,24px);font-weight:700;margin:18px 0 0;max-width:34ch;line-height:1.3}
+.hero .lead{max-width:56ch;color:var(--mut);margin:16px 0 0}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid #3a4258;color:var(--ink)}
+.btn:hover{border-color:var(--cobre)}
+.btn.main{background:var(--cobre);border-color:var(--cobre);color:#1a0d03}
+.btn.main:hover{background:#ffbe85}
+@media(max-width:760px){
+ .hero{align-items:flex-end;min-height:100svh;padding-bottom:40px}
+ .hero::after{background:linear-gradient(180deg,rgba(4,5,10,.35) 0%,transparent 12%,transparent 34%,rgba(4,5,10,.88) 46%,var(--bg) 62%)}
+ .av{width:76px;height:76px}
+ .bh-fallback{background:radial-gradient(circle at 50% 23%,#000 0 14%,#ffd7a8 15%,#f0a35e 16.5%,rgba(160,70,20,.45) 22%,transparent 38%)}
+}
 </style>
-<section class="band hero"><div class="wrap">
-<h1>Guilherme Barros</h1>
+<section class="hero" aria-label="Apresentação">
+<canvas id="bh" aria-hidden="true"></canvas>
+<div class="wrap"><div class="in">
+<div class="me"><div class="av"><img src="img/guilherme.webp" alt="Foto de Guilherme Barros" width="92" height="92"><i class="orb" aria-hidden="true"></i></div>
+<p><b>Brasília, DF</b><span>Procurando vaga em IA e backend</span></p></div>
+<h1>Guilherme <i>Barros</i></h1>
 <p class="role">Desenvolvedor de IA aplicada e backend em Python</p>
 <p class="lead">Construo sistemas de IA que mostram de onde tiram cada resposta: RAG com fontes citadas, agentes que conferem uns aos outros e APIs em FastAPI. Hoje sou residente em IA no Instituto Eldorado com a Universidade de Brasília. Tudo nesta página tem link para o código.</p>
 <div class="acts"><a class="btn main" href="#projetos">Ver os projetos</a><a class="btn" href="https://github.com/dida0982">Abrir o GitHub</a></div>
-</div></section>
+</div></div>
+</section>
 
 <style>
-.metro{padding-top:0}
-.map{position:relative;min-width:1080px;padding:8px 0 4px}
-.yrs{position:relative;height:28px;margin-left:150px;margin-right:96px;color:var(--mut);font-size:14px}
-.yrs span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.ln{display:grid;grid-template-columns:150px 1fr 96px;align-items:center;height:96px}
-.ln h3{font-size:16px;font-weight:800;padding-right:12px}
+.map{position:relative;min-width:1080px;padding:8px 0 4px;border:1px solid var(--rule);border-radius:16px;background:radial-gradient(ellipse at 85% 50%,rgba(240,163,94,.08),transparent 55%),var(--soft)}
+.yrs{position:relative;height:34px;margin-left:166px;margin-right:96px;color:var(--mut);font-size:13px;letter-spacing:.04em}
+.yrs span{position:absolute;top:10px;transform:translateX(-50%);white-space:nowrap}
+.ln{display:grid;grid-template-columns:166px 1fr 96px;align-items:center;height:96px}
+.ln h3{font-size:15px;font-weight:800;padding:0 12px 0 18px;color:var(--c)}
 .trk{position:relative;height:100%}
-.bar{position:absolute;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:var(--c)}
-.st{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--bg);border:5px solid var(--c);text-decoration:none}
-.st:hover,.st:focus-visible{transform:scale(1.25)}
+.bar{position:absolute;top:50%;height:1.5px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--c) 6%);opacity:.75;box-shadow:0 0 8px var(--c)}
+.st{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--c),0 0 14px 3px var(--c);text-decoration:none;transition:transform .2s}
+.st::before{content:"";position:absolute;inset:-17px;border-radius:50%}
+.st::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;opacity:.8;
+background:linear-gradient(var(--c),var(--c)) center/1px 100% no-repeat,linear-gradient(var(--c),var(--c)) center/100% 1px no-repeat;-webkit-mask-image:radial-gradient(circle,#000 10%,transparent 70%);mask-image:radial-gradient(circle,#000 10%,transparent 70%)}
+.st:hover,.st:focus-visible{transform:scale(1.5)}
 .st span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;color:var(--ink)}
-.st.up span{bottom:24px}.st.last span{transform:translateX(-88%)}.st.dn span{top:24px}
-.end{grid-column:3;display:flex;align-items:center}
-.hoje{position:absolute;right:48px;top:28px;bottom:4px;width:14px;border-radius:7px;background:var(--ink)}
-.hoje+p{position:absolute;right:0;top:0;margin:0;font-weight:800;font-size:15px}
-.cap{color:var(--mut);font-size:14px;margin:10px 0 0}
+.st:hover span,.st:focus-visible span{transform:translateX(-50%) scale(.667)}
+.st.up span{bottom:20px}.st.last span{transform:translateX(-88%)}.st.dn span{top:20px}
+.st.last:hover span,.st.last:focus-visible span{transform:translateX(-88%) scale(.667)}
+.hoje{position:absolute;right:52px;top:34px;bottom:10px;width:2px;background:linear-gradient(#fff,var(--cobre));box-shadow:0 0 12px 2px rgba(240,163,94,.7)}
+.hoje+p{position:absolute;right:30px;top:6px;margin:0;font-weight:800;font-size:14px;color:var(--cobre)}
+.cap{color:var(--mut);font-size:14px;margin:12px 0 0}
 </style>
 <section class="band metro" id="mapa" aria-labelledby="mapa-t"><div class="wrap">
-<h2 id="mapa-t" style="font-size:clamp(28px,3.4vw,40px);margin-bottom:18px">Trajetória, de 2024 até hoje</h2>
+<p class="kick">Constelação</p>
+<h2 id="mapa-t" class="sec-t" style="margin-bottom:24px">Trajetória, de 2024 até hoje</h2>
 <div class="scroll"><div class="map" id="map"></div></div>
-<p class="cap">Cada estação é um projeto, colocada no período dos seus commits. Clique numa estação para ver o projeto. No celular, arraste o mapa para o lado.</p>
+<p class="cap">Cada estrela é um projeto, colocada no período dos seus commits. Clique numa estrela para ver o projeto. No celular, arraste o mapa para o lado.</p>
 </div></section>
 
 <style>
-.proj h2{font-size:clamp(32px,4vw,48px)}
-.grp{margin-top:48px}.grp>h3{display:flex;align-items:center;gap:12px;font-size:24px;padding-bottom:12px;border-bottom:10px solid var(--c)}
-.grp>p{color:var(--mut);max-width:62ch;margin:12px 0 0}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px 32px;margin-top:24px}
-.it{display:flex;flex-direction:column;gap:10px;padding-top:4px}
-.it h4{margin:0;font-size:21px;font-weight:800;display:flex;gap:10px;align-items:center}
-.it h4::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:4px solid var(--c)}
+.grp{margin-top:56px}.grp>h3{display:flex;align-items:center;gap:12px;font-size:24px;padding-bottom:14px;border-bottom:1px solid var(--rule);position:relative}
+.grp>h3::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--c),0 0 12px 3px var(--c)}
+.grp>h3::after{content:"";position:absolute;left:0;bottom:-1px;width:120px;height:2px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.grp>p{color:var(--mut);max-width:62ch;margin:14px 0 0}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px;margin-top:24px}
+.it{display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--card);border:1px solid var(--rule);border-radius:16px;transition:border-color .2s}
+.it:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--rule))}
+.it h4{margin:0;font-size:21px;font-weight:800;line-height:1.25}
 .it p{margin:0}.it .part{color:var(--mut)}
 .it img{width:100%;height:auto;aspect-ratio:720/440;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--rule);display:block;background:var(--soft)}
 .it .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ev{font-size:15px;background:var(--soft);border-radius:10px;padding:10px 14px}
+.ev{font-size:15px;background:#0f1422;border-left:2px solid var(--c);border-radius:4px 10px 10px 4px;padding:10px 14px}
 .ev a{font-weight:700}
-.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:14px;padding:3px 10px;border-radius:999px;border:1px solid var(--rule)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.tags span{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:4px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--soft)}
+.tags img{width:14px;height:14px;border:0;border-radius:0;aspect-ratio:auto;background:none}
 </style>
 <section class="band proj" id="projetos"><div class="wrap">
-<h2>Projetos</h2>
+<p class="kick">Trabalho</p>
+<h2 class="sec-t">Projetos</h2>
 <div id="grupos"></div>
 </div></section>
 
 <style>
-.stack{background:var(--soft)}
-.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:24px}
-.sg h3{font-size:18px;margin-bottom:8px}.sg p{margin:0;color:var(--mut)}
+.stk{margin-top:32px;border-top:1px solid var(--rule)}
+.stk .row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.stk .row>h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;align-self:center}
+.stk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 28px}
+.stk li{display:flex;align-items:center;gap:14px;line-height:1.3}
+.stk .ic{flex:none;width:40px;height:40px;display:grid;place-items:center}
+.stk .ic img{width:34px;height:34px}
+.stk .ic svg{width:34px;height:34px;fill:none;stroke:var(--cobre);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stk b{display:block;font-weight:500;font-size:17px}.stk small{display:block;color:var(--mut);font-size:14px}
+@media(max-width:760px){.stk .row{grid-template-columns:1fr;gap:16px}.stk ul{grid-template-columns:1fr 1fr;gap:18px}}
+@media(max-width:380px){.stk ul{grid-template-columns:1fr}}
 </style>
 <section class="band stack" id="stack"><div class="wrap">
-<h2 style="font-size:clamp(28px,3.4vw,40px)">Tecnologias que aparecem no meu código</h2>
-<p style="color:var(--mut);max-width:62ch;margin:12px 0 0">Só entra aqui o que está nos repositórios acima.</p>
-<div class="sg">
-<div><h3>IA e dados</h3><p>RAG, sentence-transformers, ChromaDB, Qdrant, LangGraph, Ollama com LLMs locais, APIs da OpenAI, da Anthropic e do Gemini, MLflow, pandas</p></div>
-<div><h3>Backend</h3><p>Python, FastAPI, APIs REST com contrato OpenAPI, SSE, Firebase Cloud Functions, SQLite</p></div>
-<div><h3>Frontend</h3><p>React, TypeScript, Vite, Material UI, Tailwind CSS, HTML, CSS e JavaScript sem framework, extensões do Chrome (Manifest V3), Three.js</p></div>
-<div><h3>Qualidade e entrega</h3><p>Testes com pytest e Playwright, avaliação de modelos com métricas, Git e GitHub Projects, Firebase Hosting</p></div>
-<div><h3>Jogos e 3D</h3><p>Godot 4, GDScript, multiplayer em rede, Three.js</p></div>
-</div>
+<p class="kick">Ferramentas</p>
+<h2 class="sec-t">Tecnologias que aparecem no meu código</h2>
+<p style="color:var(--mut);max-width:62ch;margin:14px 0 0">Só entra aqui o que está nos repositórios acima.</p>
+<div class="stk" id="stk"></div>
 </div></section>
 
 <style>
-.form .rows{display:grid;gap:0;margin-top:20px;max-width:820px}
-.form .r{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--rule)}
+.form .rows{display:grid;gap:0;margin-top:24px;max-width:820px}
+.form .r{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--rule)}
 .form .r b{display:block}.form .r span{color:var(--mut)}
 @media(max-width:600px){.form .r{grid-template-columns:1fr;gap:4px}}
 </style>
 <section class="band form" id="formacao"><div class="wrap">
-<h2 style="font-size:clamp(28px,3.4vw,40px)">Formação</h2>
+<p class="kick">Estudo</p>
+<h2 class="sec-t">Formação</h2>
 <div class="rows">
 <div class="r"><span>2026, em andamento</span><div><b>Residência em IA Brasília, turma 2</b><span>Instituto Eldorado com a Universidade de Brasília (Lab Livre). Projetos em equipe com RAG, agentes e avaliação de modelos, como o EconoMIA e a SUSANNA.</span></div></div>
 <div class="r"><span>Em andamento</span><div><b>Engenharia de Software</b><span>IESB, Brasília</span></div></div>
@@ -128,23 +176,23 @@ a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{o
 </div></section>
 
 <style>
-.ct{background:var(--ink);color:var(--bg)}
-.ct h2{font-size:clamp(32px,4vw,48px)}
-.ct p{max-width:58ch;opacity:.85}
-.ct ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
-.ct li{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:19px}.ct li span{opacity:.7;min-width:5.5em}
-.ct a{font-weight:700}
-.ct small{display:block;margin-top:40px;opacity:.65;font-size:14px}
+.ct{border-top:1px solid var(--rule);background:radial-gradient(ellipse 60% 80% at 100% 100%,rgba(240,163,94,.12),transparent 70%)}
+.ct p{max-width:58ch;color:var(--mut)}
+.ct ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.ct li{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:19px}.ct li span{color:var(--mut);min-width:5.5em}
+.ct a{font-weight:700;overflow-wrap:anywhere;text-decoration-color:var(--cobre)}@media(max-width:600px){.ct li{flex-direction:column;gap:2px}}
+.ct small{display:block;margin-top:48px;color:var(--mut);font-size:14px;max-width:80ch}
 </style>
 <section class="band ct" id="contato"><div class="wrap">
-<h2>Contato</h2>
+<p class="kick">Fale comigo</p>
+<h2 class="sec-t">Contato</h2>
 <p>Procuro vaga de desenvolvedor de IA aplicada, backend Python ou full stack, presencial ou híbrida em Brasília, ou remota.</p>
 <ul>
 <li><span>E-mail</span><a href="mailto:dida0982@gmail.com">dida0982@gmail.com</a></li>
 <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/guilherme-barros-6a0369209">linkedin.com/in/guilherme-barros-6a0369209</a></li>
 <li><span>GitHub</span><a href="https://github.com/dida0982">github.com/dida0982</a></li>
 </ul>
-<small>Datas, autores e número de commits vêm do histórico do Git de cada repositório, conferido em dezembro de 2026. Uso o Claude como par de programação em boa parte desses projetos, e os commits registram essa coautoria.</small>
+<small>Datas, autores e número de commits vêm do histórico do Git de cada repositório, conferido em dezembro de 2026. Uso o Claude como par de programação em boa parte desses projetos, e os commits registram essa coautoria. Logos das tecnologias: Simple Icons.</small>
 </div></section>
 
 <script>
@@ -226,14 +274,126 @@ const fig=k=>{const a=[].concat(IMG[k]),b=[].concat(ALT[k]);const t=a.map((u,i)=
 const K=[['2024-04-01',0],['2025-01-01',12],['2026-05-01',26],['2026-08-01',38],['2026-12-10',100]];
 const pos=s=>{const t=Date.parse(s);for(let i=1;i<K.length;i++){const a=Date.parse(K[i-1][0]),b=Date.parse(K[i][0]);if(t<=b)return K[i-1][1]+(K[i][1]-K[i-1][1])*(t-a)/(b-a)}return 100};
 const Y=[['2024-04-01','2024'],['2025-01-01','2025'],['2026-05-01','mai 2026'],['2026-08-01','ago'],['2026-09-01','set'],['2026-10-01','out'],['2026-11-01','nov'],['2026-12-01','dez']];
+
 const st=P.filter(p=>p.s);
 let h='<div class="yrs" aria-hidden="true">'+Y.map(([d,n])=>`<span style="left:${pos(d)}%">${n}</span>`).join('')+'</div>';
 h+=Object.entries(L).map(([k,v])=>{const s=st.filter(p=>p.l===k).sort((a,b)=>a.d.localeCompare(b.d));const a=pos(s[0].d);
-return `<div class="ln" style="--c:${v.c}"><h3>${v.n}</h3><div class="trk"><div class="bar" style="left:${a}%;right:-40px"></div>${s.map((p,i)=>`<a class="st ${i%2?'dn':'up'}${pos(p.d)>95?' last':''}" href="#${p.id}" style="left:${pos(p.d)}%"><span>${p.s}</span></a>`).join('')}</div><div class="end"></div></div>`}).join('');
+return `<div class="ln" style="--c:${v.c}"><h3>${v.n}</h3><div class="trk"><div class="bar" style="left:${a}%;right:-44px"></div>${s.map((p,i)=>`<a class="st ${i%2?'dn':'up'}${pos(p.d)>95?' last':''}" href="#${p.id}" style="left:${pos(p.d)}%"><span>${p.s}</span></a>`).join('')}</div><div class="end"></div></div>`}).join('');
 const m=document.getElementById('map');m.innerHTML=h+'<div class="hoje" aria-hidden="true"></div><p>Hoje</p>';
 const sc=m.parentElement;requestAnimationFrame(()=>{sc.scrollLeft=sc.scrollWidth});
-document.getElementById('grupos').innerHTML=Object.entries(L).map(([k,v])=>`<div class="grp" style="--c:${v.c}"><h3>${v.n}</h3><p>${v.d}</p><div class="items">${P.filter(p=>p.l===k).map(p=>`<article class="it" id="${p.id}"><h4>${p.t}</h4>${p.img?fig(p.img):''}<p>${p.w}</p><p class="part">${p.p}</p><p class="ev">${p.e}</p><div class="tags">${p.k.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('')}</div></div>`).join('');
+
+const TI={Python:'python',FastAPI:'fastapi',LangGraph:'langgraph',Qdrant:'qdrant',Ollama:'ollama',MLflow:'mlflow',React:'react',TypeScript:'typescript',Vite:'vite',Firebase:'firebase','Cloud Functions':'firebase','Material UI':'mui',HTML:'html5',CSS:'css',JavaScript:'javascript','Godot 4':'godotengine','Three.js':'threedotjs','API da Anthropic':'anthropic',Gmail:'gmail','Extensão do Chrome':'googlechrome','Manifest V3':'googlechrome','sentence-transformers':'huggingface',OpenAPI:'openapiinitiative',GDScript:'godotengine'};
+const tag=x=>`<span>${TI[x]?`<img src="img/icons/${TI[x]}.svg" alt="" width="14" height="14">`:''}${x}</span>`;
+document.getElementById('grupos').innerHTML=Object.entries(L).map(([k,v])=>`<div class="grp" style="--c:${v.c}"><h3>${v.n}</h3><p>${v.d}</p><div class="items">${P.filter(p=>p.l===k).map(p=>`<article class="it" id="${p.id}"><h4>${p.t}</h4>${p.img?fig(p.img):''}<p>${p.w}</p><p class="part">${p.p}</p><p class="ev">${p.e}</p><div class="tags">${p.k.map(tag).join('')}</div></article>`).join('')}</div></div>`).join('');
+
+/* ícones de linha para o que não tem logo de marca */
+const G={
+rag:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><circle cx="11.5" cy="13" r="3"/><path d="m13.7 15.2 2.6 2.6"/>',
+db:'<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+api:'<path d="M8 4C5 4 6 10 3 12c3 2 2 8 5 8"/><path d="M16 4c3 0 2 6 5 8-3 2-2 8-5 8"/><circle cx="12" cy="12" r="1.2"/>',
+stream:'<path d="M3 8c3-3 6 3 9 0s6 3 9 0"/><path d="M3 13c3-3 6 3 9 0s6 3 9 0"/><path d="M3 18c3-3 6 3 9 0s6 3 9 0"/>',
+test:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/><path d="m8 14 2.5 2.5L16 11"/>',
+chart:'<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4"/><path d="M12 16V8"/><path d="M16 16v-6"/>',
+net:'<circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 8.2 10.5 16M15.7 8.2 13.5 16M8.5 7h7"/>',
+chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/>',
+kanban:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/><path d="M5.5 8h1.5M11.5 8h1M11.5 11h1M17 8h1.5"/>'};
+const S=[
+['IA e dados',[['rag','RAG','com fontes citadas'],['langgraph','LangGraph','agentes'],['qdrant','Qdrant','busca vetorial'],['*db','ChromaDB','busca vetorial'],['huggingface','sentence-transformers','embeddings'],['ollama','Ollama','LLMs locais'],['*api','API da OpenAI'],['anthropic','API da Anthropic'],['googlegemini','API do Gemini'],['mlflow','MLflow','experimentos'],['pandas','pandas']]],
+['Backend',[['python','Python'],['fastapi','FastAPI'],['openapiinitiative','APIs REST','contrato OpenAPI'],['*stream','SSE','respostas em fluxo'],['firebase','Firebase','Cloud Functions'],['sqlite','SQLite']]],
+['Frontend',[['react','React'],['typescript','TypeScript'],['vite','Vite'],['mui','Material UI'],['tailwindcss','Tailwind CSS'],['html5','HTML'],['css','CSS'],['javascript','JavaScript','sem framework'],['googlechrome','Extensões do Chrome','Manifest V3'],['threedotjs','Three.js']]],
+['Qualidade e entrega',[['pytest','pytest'],['*test','Playwright','testes de interface'],['*chart','Avaliação de modelos','com métricas'],['git','Git'],['github','GitHub','e GitHub Projects'],['firebase','Firebase Hosting']]],
+['Jogos e 3D',[['godotengine','Godot 4','GDScript'],['*net','Multiplayer em rede'],['threedotjs','Three.js']]]];
+const ic=k=>k.startsWith('*')||k==='rag'?`<svg viewBox="0 0 24 24" aria-hidden="true">${G[k.replace('*','')]}</svg>`:`<img src="img/icons/${k}.svg" alt="" width="34" height="34">`;
+document.getElementById('stk').innerHTML=S.map(([t,a])=>`<div class="row"><h3>${t}</h3><ul>${a.map(([k,n,d])=>`<li><span class="ic">${ic(k)}</span><span><b>${n}</b>${d?`<small>${d}</small>`:''}</span></li>`).join('')}</ul></div>`).join('');
 }
+</script>
+
+<script id="bh-frag" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 R;uniform float T;uniform vec2 C;uniform float Z;uniform vec2 M;
+float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),
+mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n3(p);p*=2.03;a*=.5;}return s;}
+vec3 stars(vec3 d,float k,float th){vec3 q=d*k,g=floor(q);float h=h1(g);if(h<th)return vec3(0.);
+vec3 f=fract(q)-.5-(vec3(h1(g+1.),h1(g+2.),h1(g+3.))-.5)*.6;float s=exp(-dot(f,f)*60.)*(h-th)/(1.-th);
+return s*mix(vec3(.75,.82,1.),vec3(1.,.82,.62),h1(g+7.))*3.;}
+vec3 sky(vec3 d){
+ vec3 n=normalize(vec3(.42,1.,.18));float b=dot(d,n),band=exp(-b*b*10.);
+ vec3 col=stars(d,160.,.992)+stars(d,320.,.996)*.7+stars(d,420.,.985)*band*.9;
+ float cl=fbm(d*3.2+2.),dust=fbm(d*5.5+9.);
+ vec3 mw=mix(vec3(.16,.13,.32),vec3(.95,.78,.58),smoothstep(.35,.8,cl))*band*(.2+.8*cl);
+ mw*=1.-.8*smoothstep(.48,.66,dust)*smoothstep(.2,.9,band);
+ return col+mw*.5;}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*R-C*R)/R.y*Z;
+ float inc=radians(8.5)+M.y*.05,yaw=T*.004+M.x*.12;
+ vec3 ro=vec3(sin(yaw)*cos(inc),sin(inc),-cos(yaw)*cos(inc))*24.;
+ vec3 fw=normalize(-ro),rt=normalize(cross(vec3(0,1,0),fw)),up=cross(fw,rt);
+ vec3 v=normalize(fw*1.6+uv.x*rt+uv.y*up),p=ro;
+ vec3 hv=cross(p,v);float h2=dot(hv,hv);
+ vec3 col=vec3(0.);float al=0.,rmin=1e3;bool hole=false;
+ for(int i=0;i<STEPS;i++){
+  float r=length(p);float dt=clamp(.075*r,.04,1.6);
+  vec3 vn=v-1.5*h2*p/pow(r,5.)*dt,pn=p+vn*dt;
+  if(p.y*pn.y<0.){float t=p.y/(p.y-pn.y);vec3 hp=mix(p,pn,t);float rr=length(hp.xz);
+   if(rr>2.5&&rr<12.5){
+    float ang=atan(hp.z,hp.x)-T*1.6*pow(rr,-1.5);
+    vec3 q=vec3(cos(ang)*rr,sin(ang)*rr,rr*1.9);
+    float nz=fbm(q*.95)*.6+fbm(vec3(rr*3.2,cos(ang)*1.5,sin(ang)*1.5))*.6;
+    float heat=clamp(pow(3./rr,1.25),0.,1.);
+    vec3 c=mix(vec3(.5,.14,.03),vec3(1.,.58,.25),heat);c=mix(c,vec3(1.,.93,.82),heat*heat*heat);
+    float edge=smoothstep(2.5,3.3,rr)*(1.-smoothstep(7.5,12.5,rr));
+    float dens=edge*clamp(.25+nz,0.,1.3);
+    vec3 tg=normalize(vec3(-hp.z,0.,hp.x));float dp=1.+.28*dot(tg,-normalize(vn));
+    float a=clamp(dens*.9,0.,1.);
+    col+=(1.-al)*c*(.6+2.4*heat)*dp*dp*dp*a;al+=(1.-al)*a;}}
+  p=pn;v=vn;r=length(p);rmin=min(rmin,r);
+  if(r<1.){hole=true;break;}
+  if(r>70.&&dot(p,v)>0.)break;
+  if(al>.985)break;}
+ if(!hole)col+=(1.-al)*(sky(normalize(v))+vec3(1.,.6,.3)*exp(-(rmin-1.5)*7.)*.35);
+ col=1.-exp(-col*1.25);
+ col=pow(col,vec3(.92));
+ gl_FragColor=vec4(col,1.);}
+</script>
+<script>
+(()=>{
+const cv=document.getElementById('bh'),hero=cv.parentElement;
+const fallback=()=>{const d=document.createElement('div');d.className='bh-fallback';cv.replaceWith(d)};
+const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
+if(!gl){fallback();return}
+const small=matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const fs='#define STEPS '+(small?110:170)+'\n'+document.getElementById('bh-frag').textContent;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0}catch(e){fallback();return}
+gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n),uR=U('R'),uT=U('T'),uC=U('C'),uZ=U('Z'),uM=U('M');
+let scale=small?.5:.55,W=0,H=0,mx=0,my=0,tx=0,ty=0;
+const size=()=>{const r=hero.getBoundingClientRect();W=Math.max(1,Math.round(r.width*scale));H=Math.max(1,Math.round(r.height*scale));cv.width=W;cv.height=H;gl.viewport(0,0,W,H)};
+const layout=()=>{const narrow=innerWidth<=760;
+ if(narrow){gl.uniform2f(uC,0,.27);gl.uniform1f(uZ,.8*H/(.48*W))}
+ else{gl.uniform2f(uC,.2,.03);gl.uniform1f(uZ,.8*H/(.31*W))}};
+const draw=t=>{gl.uniform2f(uR,W,H);gl.uniform1f(uT,t);mx+=(tx-mx)*.05;my+=(ty-my)*.05;gl.uniform2f(uM,mx,my);gl.drawArrays(gl.TRIANGLES,0,3)};
+size();layout();
+if(still){draw(30);addEventListener('resize',()=>{size();layout();draw(30)});return}
+if(!small)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=.5-e.clientY/innerHeight},{passive:true});
+let vis=true,last=0,t0=performance.now(),slow=0;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)requestAnimationFrame(loop)}).observe(hero);
+addEventListener('resize',()=>{size();layout()});
+function loop(now){if(!vis||document.hidden)return;
+ if(now-last>=31){const dt=now-last;last=now;
+  if(dt>70&&scale>.3){if(++slow>20){scale=Math.max(.3,scale-.08);size();layout();slow=0}}else slow=Math.max(0,slow-1);
+  draw(30+(now-t0)/1000)}
+ requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(loop)});
+requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
