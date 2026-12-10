@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilherme Barros — portfólio</title>
+<meta name="claude:search" content="Portfólio de desenvolvedor de IA aplicada e backend em Python, com projetos de RAG, agentes, extensões do Chrome e jogos. A trajetória aparece como um mapa de metrô, com uma linha por área e uma estação por projeto. Cada projeto liga para o código no GitHub.">
+<meta name="description" content="Guilherme Barros, desenvolvedor de IA aplicada e backend em Python em Brasília. Projetos de RAG, agentes, APIs em FastAPI e extensões do Chrome, cada um com link para o código.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto e verificável, cada afirmação com a fonte ao lado
+   IDEA: um mapa de metrô da trajetória, uma linha por área, uma estação por projeto
+   PICTURE: o mapa no primeiro ecrã, com as quatro linhas chegando em "hoje"
+   COLOUR and TYPE: branco, vermelho IA, azul web, âmbar jogos e 3D, verde ferramentas, preto; Figtree 800 + Figtree
+   LAYOUT: título largo em cima, mapa em faixa inteira, projetos agrupados pelas linhas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mut:light-dark(#545b66,#a3acb9);--rule:light-dark(#e3e6ea,#262c36);--soft:light-dark(#f4f6f8,#161b23);--ia:#e6261f;--web:#0a5cff;--jogo:#ffb400;--ferr:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--web);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
+.top b{font-weight:800}.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}.top nav a{text-decoration:none;padding:10px 0;color:var(--mut)}.top nav a:hover{color:var(--ink)}
+@media(max-width:900px){.top{position:static}}
+</style>
+<header class="top"><div class="wrap"><b>Guilherme Barros</b>
+<nav aria-label="Seções"><a href="#mapa">Trajetória</a><a href="#projetos">Projetos</a><a href="#stack">Tecnologias</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></nav></div></header>
+
+<style>
+.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.02em}
+.hero .role{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin:14px 0 0;max-width:42ch;line-height:1.3}
+.hero .lead{max-width:62ch;color:var(--mut);margin:16px 0 0}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+</style>
+<section class="band hero"><div class="wrap">
+<h1>Guilherme Barros</h1>
+<p class="role">Desenvolvedor de IA aplicada e backend em Python</p>
+<p class="lead">Construo sistemas de IA que mostram de onde tiram cada resposta: RAG com fontes citadas, agentes que conferem uns aos outros e APIs em FastAPI. Hoje sou residente em IA no Instituto Eldorado com a Universidade de Brasília. Tudo nesta página tem link para o código.</p>
+<div class="acts"><a class="btn main" href="#projetos">Ver os projetos</a><a class="btn" href="https://github.com/dida0982">Abrir o GitHub</a></div>
+</div></section>
+
+<style>
+.metro{padding-top:0}
+.map{position:relative;min-width:1080px;padding:8px 0 4px}
+.yrs{position:relative;height:28px;margin-left:150px;margin-right:96px;color:var(--mut);font-size:14px}
+.yrs span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ln{display:grid;grid-template-columns:150px 1fr 96px;align-items:center;height:96px}
+.ln h3{font-size:16px;font-weight:800;padding-right:12px}
+.trk{position:relative;height:100%}
+.bar{position:absolute;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:var(--c)}
+.st{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--bg);border:5px solid var(--c);text-decoration:none}
+.st:hover,.st:focus-visible{transform:scale(1.25)}
+.st span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;color:var(--ink)}
+.st.up span{bottom:24px}.st.last span{transform:translateX(-88%)}.st.dn span{top:24px}
+.end{grid-column:3;display:flex;align-items:center}
+.hoje{position:absolute;right:48px;top:28px;bottom:4px;width:14px;border-radius:7px;background:var(--ink)}
+.hoje+p{position:absolute;right:0;top:0;margin:0;font-weight:800;font-size:15px}
+.cap{color:var(--mut);font-size:14px;margin:10px 0 0}
+</style>
+<section class="band metro" id="mapa" aria-labelledby="mapa-t"><div class="wrap">
+<h2 id="mapa-t" style="font-size:clamp(28px,3.4vw,40px);margin-bottom:18px">Trajetória, de 2024 até hoje</h2>
+<div class="scroll"><div class="map" id="map"></div></div>
+<p class="cap">Cada estação é um projeto, colocada no período dos seus commits. Clique numa estação para ver o projeto. No celular, arraste o mapa para o lado.</p>
+</div></section>
+
+<style>
+.proj h2{font-size:clamp(32px,4vw,48px)}
+.grp{margin-top:48px}.grp>h3{display:flex;align-items:center;gap:12px;font-size:24px;padding-bottom:12px;border-bottom:10px solid var(--c)}
+.grp>p{color:var(--mut);max-width:62ch;margin:12px 0 0}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px 32px;margin-top:24px}
+.it{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.it h4{margin:0;font-size:21px;font-weight:800;display:flex;gap:10px;align-items:center}
+.it h4::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:4px solid var(--c)}
+.it p{margin:0}.it .part{color:var(--mut)}
+.it img{width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);display:block}
+.ev{font-size:15px;background:var(--soft);border-radius:10px;padding:10px 14px}
+.ev a{font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:14px;padding:3px 10px;border-radius:999px;border:1px solid var(--rule)}
+</style>
+<section class="band proj" id="projetos"><div class="wrap">
+<h2>Projetos</h2>
+<div id="grupos"></div>
+</div></section>
+
+<style>
+.stack{background:var(--soft)}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:24px}
+.sg h3{font-size:18px;margin-bottom:8px}.sg p{margin:0;color:var(--mut)}
+</style>
+<section class="band stack" id="stack"><div class="wrap">
+<h2 style="font-size:clamp(28px,3.4vw,40px)">Tecnologias que aparecem no meu código</h2>
+<p style="color:var(--mut);max-width:62ch;margin:12px 0 0">Só entra aqui o que está nos repositórios acima.</p>
+<div class="sg">
+<div><h3>IA e dados</h3><p>RAG, sentence-transformers, ChromaDB, Qdrant, LangGraph, Ollama com LLMs locais, APIs da OpenAI, da Anthropic e do Gemini, MLflow, pandas</p></div>
+<div><h3>Backend</h3><p>Python, FastAPI, APIs REST com contrato OpenAPI, SSE, Firebase Cloud Functions, SQLite</p></div>
+<div><h3>Frontend</h3><p>React, TypeScript, Vite, Material UI, Tailwind CSS, HTML, CSS e JavaScript sem framework, extensões do Chrome (Manifest V3), Three.js</p></div>
+<div><h3>Qualidade e entrega</h3><p>Testes com pytest e Playwright, avaliação de modelos com métricas, Git e GitHub Projects, Firebase Hosting</p></div>
+<div><h3>Jogos e 3D</h3><p>Godot 4, GDScript, multiplayer em rede, Three.js</p></div>
+</div>
+</div></section>
+
+<style>
+.form .rows{display:grid;gap:0;margin-top:20px;max-width:820px}
+.form .r{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--rule)}
+.form .r b{display:block}.form .r span{color:var(--mut)}
+@media(max-width:600px){.form .r{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band form" id="formacao"><div class="wrap">
+<h2 style="font-size:clamp(28px,3.4vw,40px)">Formação</h2>
+<div class="rows">
+<div class="r"><span>2026, em andamento</span><div><b>Residência em IA Brasília, turma 2</b><span>Instituto Eldorado com a Universidade de Brasília (Lab Livre). Projetos em equipe com RAG, agentes e avaliação de modelos, como o EconoMIA e a SUSANNA.</span></div></div>
+<div class="r"><span>Em andamento</span><div><b>Engenharia de Software</b><span>IESB, Brasília</span></div></div>
+<div class="r"><span>Concluído</span><div><b>Análise e Desenvolvimento de Sistemas</b><span>IESB, Brasília</span></div></div>
+</div>
+</div></section>
+
+<style>
+.ct{background:var(--ink);color:var(--bg)}
+.ct h2{font-size:clamp(32px,4vw,48px)}
+.ct p{max-width:58ch;opacity:.85}
+.ct ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.ct li{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:19px}.ct li span{opacity:.7;min-width:5.5em}
+.ct a{font-weight:700}
+.ct small{display:block;margin-top:40px;opacity:.65;font-size:14px}
+</style>
+<section class="band ct" id="contato"><div class="wrap">
+<h2>Contato</h2>
+<p>Procuro vaga de desenvolvedor de IA aplicada, backend Python ou full stack, presencial ou híbrida em Brasília, ou remota.</p>
+<ul>
+<li><span>E-mail</span><a href="mailto:dida0982@gmail.com">dida0982@gmail.com</a></li>
+<li><span>LinkedIn</span><a href="https://www.linkedin.com/in/guilherme-barros-6a0369209">linkedin.com/in/guilherme-barros-6a0369209</a></li>
+<li><span>GitHub</span><a href="https://github.com/dida0982">github.com/dida0982</a></li>
+</ul>
+<small>Datas, autores e número de commits vêm do histórico do Git de cada repositório, conferido em dezembro de 2026. Uso o Claude como par de programação em boa parte desses projetos, e os commits registram essa coautoria.</small>
+</div></section>
+
+<script>
+{
+const L={ia:{n:'IA aplicada',c:'var(--ia)',d:'Sistemas com RAG e agentes, avaliados com métricas e sempre mostrando as fontes.'},
+web:{n:'Web e produto',c:'var(--web)',d:'Interfaces e aplicações web, dos primeiros sites em HTML ao frontend em React de um sistema com agentes.'},
+jogo:{n:'Jogos e 3D',c:'var(--jogo)',d:'Godot 4 e Three.js, para jogar e para explicar computação.'},
+ferr:{n:'Ferramentas do dia a dia',c:'var(--ferr)',d:'Coisas pequenas que resolvem problemas reais e eu uso todo dia.'}};
+const P=[
+{id:'economia',l:'ia',d:'2026-11-24',s:'EconoMIA, agentes',t:'EconoMIA',
+w:'Assistente de finanças pessoais e alimentação com quatro agentes: conversa, receitas com RAG, leitura de recibos por foto e diagnóstico de gastos. Projeto do Challenge 2 da Residência em IA, feito em equipe.',
+p:'Minha parte: o Communication Agent do grafo de verificação em LangGraph, com spec e teste de contrato do prompt, e o frontend em React e TypeScript (abaixo).',
+e:'<a href="https://github.com/challenge2-qualidade-vida/challenge2-qualidade-de-vida">challenge2-qualidade-de-vida</a>: 90 dos 465 commits são meus, de outubro a dezembro de 2026.',
+k:['Python','FastAPI','LangGraph','Qdrant','Ollama','RAG']},
+{id:'healthcheck',l:'ia',d:'2026-09-14',s:'HealthCheck IA',t:'HealthCheck IA',
+w:'Verifica alegações de saúde encontradas no Google. Uma extensão do Chrome captura os resultados, a API em FastAPI busca evidências por similaridade semântica e um LLM local classifica a alegação e explica, mostrando as fontes originais.',
+p:'Projeto individual. Avaliado num conjunto separado de 200 alegações: 75,5% de acurácia, 79,7% de precisão macro e 72,9% de F1 macro, com os experimentos registrados no MLflow.',
+e:'<a href="https://github.com/dida0982/HealthCheck_IA">HealthCheck_IA</a>: 50 commits em setembro de 2026.',
+k:['Python','FastAPI','sentence-transformers','LLM local','MLflow','Extensão do Chrome']},
+{id:'vagas',l:'ia',d:'2026-10-07',s:'Robô de vagas',t:'Robô de candidaturas',
+w:'Busca vagas de TI no LinkedIn e nos e-mails de alerta, filtra pela minha área, gera currículo e carta sob medida para cada vaga com a API do Claude e só se candidata depois que eu aprovo numa página de revisão.',
+p:'A IA só pode usar os dados de um arquivo de perfil: reescreve e reorganiza, mas não inventa anos, empresas ou números. O que a vaga pede e eu não tenho aparece como lacuna.',
+e:'Repositório privado (vagas-auto), outubro de 2026. Posso mostrar o código numa entrevista.',
+k:['Python','API da Anthropic','Automação de navegador','Gmail']},
+{id:'rag',l:'ia',d:'2026-10-27',s:'RAG na prática',t:'RAG na prática',
+w:'Assistente de perguntas frequentes de um restaurante fictício que responde só com o que está no FAQ: divide o texto em trechos com sobreposição, guarda no ChromaDB e envia ao modelo os dois trechos mais próximos da pergunta.',
+p:'Implementação curta e comentada, feita para estudar cada etapa do RAG.',
+e:'<a href="https://github.com/dida0982/rag_na_pratica">rag_na_pratica</a>: 11 commits, setembro e outubro de 2026.',
+k:['Python','ChromaDB','OpenAI']},
+{id:'broadcast',l:'web',d:'2026-10-17',s:'Broadcast SaaS',t:'Broadcast, SaaS multi-tenant',
+w:'Envio de mensagens em massa para contatos, imediato ou agendado. Cada cliente só vê os próprios dados, garantido pelas regras do Firestore. O agendamento roda numa Cloud Function.',
+p:'Feito como teste prático full stack. A demo está publicada; as Cloud Functions estão prontas, mas não publicadas, porque exigem o plano pago do Firebase.',
+e:'<a href="https://github.com/dida0982/broadcast-teste-pratico">broadcast-teste-pratico</a> e <a href="https://broadcast-guilherme.web.app">demo publicada</a>.',
+k:['React','TypeScript','Firebase','Cloud Functions','Material UI']},
+{id:'economia-front',l:'web',d:'2026-11-05',s:'Frontend do EconoMIA',t:'Frontend do EconoMIA',
+w:'Recriei em React e TypeScript o protótipo de interface que o grupo aprovou: telas de conversa com respostas por SSE, recibos, perguntas e verificação, um cliente gerado a partir do contrato OpenAPI da API e uma cena 3D.',
+p:'Testes de unidade e comparação visual com o protótipo antigo usando Playwright.',
+e:'Commits de novembro de 2026 em <a href="https://github.com/challenge2-qualidade-vida/challenge2-qualidade-de-vida">challenge2-qualidade-de-vida</a>, na pasta frontend.',
+k:['React','TypeScript','Vite','Playwright','OpenAPI']},
+{id:'cerne',l:'web',d:'2026-08-04',s:'Blog Cerne',t:'Blog Cerne',
+w:'Blog de tecnologia em HTML, CSS e JavaScript puro, sem framework: tema claro e escuro, busca instantânea, menu acessível por teclado, carregamento preguiçoso de imagens e metadados para SEO.',
+p:'Projeto individual.',
+e:'<a href="https://github.com/dida0982/blogcerne">blogcerne</a>: agosto de 2026.',
+k:['HTML','CSS','JavaScript','Acessibilidade']},
+{id:'sites',l:'web',d:'2024-04-29',s:'Primeiros sites',t:'Primeiros sites',
+w:'Páginas em HTML, CSS e JavaScript feitas enquanto aprendia: uma calculadora de IMC, páginas de apresentação e uma página de academia online.',
+p:'Ficam aqui como ponto de partida da linha.',
+e:'Repositórios de 2024, como <a href="https://github.com/dida0982/IMCerto">IMCerto</a>.',
+k:['HTML','CSS','JavaScript']},
+{id:'confrontation',l:'jogo',d:'2026-10-07',s:'Confrontation',t:'Confrontation',img:'confront',
+w:'Jogo de tiro em primeira pessoa, multiplayer 5 contra 5, com chat de voz por proximidade e bots em três dificuldades. Feito só com ferramentas gratuitas.',
+p:'Projeto individual, com documentação de cada etapa: armas, mapa, multiplayer, voz e bots.',
+e:'<a href="https://github.com/dida0982/Confrontation">Confrontation</a>: 50 commits em outubro de 2026.',
+k:['Godot 4','GDScript','Multiplayer']},
+{id:'susanna',l:'jogo',d:'2026-10-16',s:'SUSANNA, animações',t:'SUSANNA',
+w:'Assistente virtual de saúde pública do Distrito Federal, feito em equipe na Residência em IA, com RAG, guarda clínica e LLM local.',
+p:'Minha parte: as animações 3D em Three.js e as imagens da tela inicial.',
+e:'<a href="https://github.com/Andre-Atlas/SUSANNA-HEALTHCHECK">SUSANNA-HEALTHCHECK</a>: 5 dos 86 commits são meus, em outubro de 2026.',
+k:['Three.js','Trabalho em equipe']},
+{id:'cosmos',l:'jogo',d:'2026-11-07',s:'Cosmos do Código',t:'Cosmos do Código',
+w:'Jogo 3D em português para aprender computação: você pilota uma nave entre planetas, pousa e entra em temas. No planeta da IA, você vira a mensagem que atravessa um chatbot com RAG.',
+p:'Projeto pessoal em andamento, com dois temas prontos e 15 planetas no mapa.',
+e:'Repositório privado (cosmos-do-codigo), novembro de 2026.',
+k:['Godot 4','GDScript','3D']},
+{id:'corretor',l:'ferr',d:'2026-12-09',s:'Extensões de texto',t:'Corretor de Português',img:'corretor',
+w:'Extensão do Chrome que corrige crase, vírgula, acentuação e concordância e explica a regra de cada erro. Usa o LanguageTool ou um LLM (Gemini ou Claude) e também funciona em qualquer programa do Windows com um atalho.',
+p:'Projeto individual.',
+e:'<a href="https://github.com/dida0982/corretor-de-portugues">corretor-de-portugues</a>: dezembro de 2026.',
+k:['JavaScript','Manifest V3','LLMs']},
+{id:'leitor',l:'ferr',d:'2026-12-09',t:'Leitor de Texto e Leitor das respostas',img:'leitor',
+w:'Uma extensão do Chrome que lê em voz alta, em português, o texto selecionado em qualquer site, e uma página que lê respostas marcando a palavra falada. Nada sai do navegador.',
+p:'Projetos individuais, feitos para estudar ouvindo.',
+e:'<a href="https://github.com/dida0982/leitor-de-texto">leitor-de-texto</a> e <a href="https://github.com/dida0982/leitor-das-respostas">leitor-das-respostas</a>: dezembro de 2026.',
+k:['JavaScript','Web Speech API','Manifest V3']}
+];
+const IMG={corretor:'https://raw.githubusercontent.com/dida0982/corretor-de-portugues/main/prints/painel.png',leitor:'https://raw.githubusercontent.com/dida0982/leitor-de-texto/main/prints/barra-lendo.png',confront:'https://raw.githubusercontent.com/dida0982/Confrontation/main/docs/img/porto-aerea.png'};
+const ALT={corretor:'Painel do Corretor de Português ao lado de um e-mail, com os erros destacados',leitor:'Texto selecionado numa página, com a barra de leitura em voz alta no canto',confront:'Vista aérea do mapa do porto do jogo Confrontation'};
+const K=[['2024-04-01',0],['2025-01-01',12],['2026-05-01',26],['2026-08-01',38],['2026-12-10',100]];
+const pos=s=>{const t=Date.parse(s);for(let i=1;i<K.length;i++){const a=Date.parse(K[i-1][0]),b=Date.parse(K[i][0]);if(t<=b)return K[i-1][1]+(K[i][1]-K[i-1][1])*(t-a)/(b-a)}return 100};
+const Y=[['2024-04-01','2024'],['2025-01-01','2025'],['2026-05-01','mai 2026'],['2026-08-01','ago'],['2026-09-01','set'],['2026-10-01','out'],['2026-11-01','nov'],['2026-12-01','dez']];
+const st=P.filter(p=>p.s);
+let h='<div class="yrs" aria-hidden="true">'+Y.map(([d,n])=>`<span style="left:${pos(d)}%">${n}</span>`).join('')+'</div>';
+h+=Object.entries(L).map(([k,v])=>{const s=st.filter(p=>p.l===k).sort((a,b)=>a.d.localeCompare(b.d));const a=pos(s[0].d);
+return `<div class="ln" style="--c:${v.c}"><h3>${v.n}</h3><div class="trk"><div class="bar" style="left:${a}%;right:-40px"></div>${s.map((p,i)=>`<a class="st ${i%2?'dn':'up'}${pos(p.d)>95?' last':''}" href="#${p.id}" style="left:${pos(p.d)}%"><span>${p.s}</span></a>`).join('')}</div><div class="end"></div></div>`}).join('');
+const m=document.getElementById('map');m.innerHTML=h+'<div class="hoje" aria-hidden="true"></div><p>Hoje</p>';
+const sc=m.parentElement;requestAnimationFrame(()=>{sc.scrollLeft=sc.scrollWidth});
+document.getElementById('grupos').innerHTML=Object.entries(L).map(([k,v])=>`<div class="grp" style="--c:${v.c}"><h3>${v.n}</h3><p>${v.d}</p><div class="items">${P.filter(p=>p.l===k).map(p=>`<article class="it" id="${p.id}"><h4>${p.t}</h4>${p.img?`<img src="${IMG[p.img]}" alt="${ALT[p.img]}" loading="lazy" width="720" height="440">`:''}<p>${p.w}</p><p class="part">${p.p}</p><p class="ev">${p.e}</p><div class="tags">${p.k.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('')}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
