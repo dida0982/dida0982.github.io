@@ -110,7 +110,7 @@ Na mesma revisão, o menu ficou opaco fora do topo, porque os títulos apareciam
 
 ## 9. Perfil do GitHub
 
-O [README do perfil](https://github.com/dida0982/dida0982) ganhou um banner animado com o mesmo vídeo e a mesma fonte, em três tamanhos. Os números foram igualados aos do site.
+O [README do perfil](https://github.com/dida0982/dida0982) repete a viagem em quadros: o GitHub não aceita CSS nem JavaScript, então cada seção é uma imagem, algumas animadas. Os textos saem do mesmo `scripts/dados.mjs`. O processo está em [como o perfil foi feito](https://github.com/dida0982/dida0982/blob/main/docs/COMO-FOI-FEITO.md).
 
 ## Tarefas comuns
 
