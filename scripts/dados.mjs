@@ -71,6 +71,15 @@ k:['JavaScript','Web Speech API','Manifest V3']}
 ];
 const IMG={economia:'img/economia-agentes.webp',healthcheck:'img/healthcheck.webp',vagas:'img/robo-de-vagas.webp',rag:'img/rag-na-pratica.webp',broadcast:'img/broadcast.webp',economiafront:'img/economia-frontend.webp',cerne:'img/blog-cerne.webp',sites:'img/imcerto.webp',susanna:['img/susanna-apresentacao.webp','img/susanna-inicio.webp'],cosmos:'img/cosmos-do-codigo.webp',corretor:'img/corretor.webp',leitor:'img/leitor.webp',confront:'img/confrontation.webp'};
 const ALT={economia:'Os quatro gatos da EconoMIA, um para cada agente: Mia, Recibaldo, Miau-ricio e Cifrão',healthcheck:'Card do HealthCheck IA com a classificação da alegação, a explicação e as evidências com a fonte e a similaridade',vagas:'Página de revisão do robô com uma vaga de exemplo, as palavras-chave da vaga e o que fica de fora do currículo',rag:'Trecho do parte_2.py: busca dos dois trechos mais próximos no ChromaDB e o prompt que limita a resposta ao FAQ',broadcast:'Tela de entrada da demo publicada do Broadcast',economiafront:'Tela inicial do frontend da EconoMIA em React, com a cena 3D da Mia e da cesta',cerne:'Página inicial do Blog Cerne no tema escuro',sites:'Calculadora de IMC do IMCerto mostrando um resultado',susanna:['Guilherme e um colega apresentando a SUSANNA na Residência em IA, com o logo na tela','Tela inicial da SUSANNA com a mascote em 3D'],cosmos:'Tela de abertura do Cosmos do Código, com os planetas de cada tema da computação',corretor:'Painel do Corretor de Português ao lado de um e-mail, com os erros destacados',leitor:'Texto selecionado numa página, com a barra de leitura em voz alta no canto',confront:'Vista aérea do mapa do porto do jogo Confrontation'};
+// Rota da trajetória: seis paradas, em ordem. id = projeto que abre, q = quando, t = nome, f = frase curta.
+// A primeira parada usa img/planetas/1.webp, a segunda 2.webp e assim por diante.
+const ROTA=[
+{id:'sites',q:'2024',t:'Primeiros sites',f:'Comecei com páginas simples em HTML, CSS e JavaScript.'},
+{id:'cerne',q:'Agosto de 2026',t:'Blog Cerne',f:'Um site completo, com busca e tema claro e escuro.'},
+{id:'healthcheck',q:'Setembro',t:'HealthCheck IA',f:'IA que confere alegações de saúde e mostra as fontes.'},
+{id:'confrontation',q:'Outubro',t:'Confrontation',f:'Um jogo de tiro online, com times de cinco, voz e bots.'},
+{id:'economia',q:'Novembro',t:'EconoMIA',f:'Em equipe, um assistente com quatro agentes de IA.'},
+{id:'corretor',q:'Dezembro',t:'Corretor de Português',f:'Uma extensão que corrige o texto e explica a regra.'}];
 // logos das tecnologias (img/icons)
 const TI={Python:'python',FastAPI:'fastapi',LangGraph:'langgraph',Qdrant:'qdrant',Ollama:'ollama',MLflow:'mlflow',React:'react',TypeScript:'typescript',Vite:'vite',Firebase:'firebase','Cloud Functions':'firebase','Material UI':'mui',HTML:'html5',CSS:'css',JavaScript:'javascript','Godot 4':'godotengine','Three.js':'threedotjs','API da Anthropic':'anthropic',Gmail:'gmail','Extensão do Chrome':'googlechrome','Manifest V3':'googlechrome','sentence-transformers':'huggingface',OpenAPI:'openapiinitiative',GDScript:'godotengine'};
 // ícones de linha para o que não tem logo
@@ -90,4 +99,4 @@ const S=[
 ['Frontend',[['react','React'],['typescript','TypeScript'],['vite','Vite'],['mui','Material UI'],['tailwindcss','Tailwind CSS'],['html5','HTML'],['css','CSS'],['javascript','JavaScript','sem framework'],['googlechrome','Extensões do Chrome','Manifest V3'],['threedotjs','Three.js']]],
 ['Qualidade e entrega',[['pytest','pytest'],['*test','Playwright','testes de interface'],['*chart','Avaliação de modelos','com métricas'],['git','Git'],['github','GitHub','e GitHub Projects'],['firebase','Firebase Hosting']]],
 ['Jogos e 3D',[['godotengine','Godot 4','GDScript'],['*net','Multiplayer em rede'],['threedotjs','Three.js']]]];
-export{L,P,IMG,ALT,TI,G,S};
+export{ROTA,L,P,IMG,ALT,TI,G,S};

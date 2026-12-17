@@ -23,7 +23,9 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 .btn.cheio{background:var(--tinta);border-color:var(--tinta);color:#000}.btn.cheio:hover{background:#fff}
 
 /* navegação */
-.nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:24px;padding:10px var(--borda) 18px;background:linear-gradient(rgb(0 0 0/.94),rgb(0 0 0/.86) 68%,transparent)}
+.nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:24px;padding:10px var(--borda) 18px;background:linear-gradient(rgb(0 0 0/.8),rgb(0 0 0/.45) 60%,transparent);transition:background-color .25s}
+/* fora dos vídeos, o menu fica opaco: nada aparece por trás dele */
+.nav.firme{background:#000}
 .nav a,.nav button{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-decoration:none}
 .nome{font-weight:700;font-stretch:112%;margin-right:auto;white-space:nowrap}
 .nav nav{display:flex;gap:22px}.nav nav a:hover{text-decoration:underline}
@@ -62,20 +64,39 @@ h1 span{display:block}
  h1{font-size:clamp(40px,13.8vw,118px)}
 }
 
-/* 2. mapa */
-.rola{overflow-x:auto;margin-top:clamp(32px,4vw,56px);padding-bottom:12px}
-.mapa{min-width:1040px}
-.tempo{position:relative;height:30px;margin:0 96px 0 150px;color:var(--fraca);font-size:15px}
-.tempo span{position:absolute;white-space:nowrap}
-.linha{display:grid;grid-template-columns:150px 1fr;align-items:center;height:104px;border-top:1px solid var(--fio)}
-.linha h3{font-size:17px;font-stretch:100%;color:var(--c)}
-.trilho{position:relative;height:100%;margin-right:96px}
-.trilho i{position:absolute;top:50%;right:-96px;height:2px;background:var(--c)}
-.trilho a{position:absolute;top:50%;width:44px;height:44px;margin:-21px 0 0 -22px;display:grid;place-items:center;text-decoration:none}
-.trilho a::before{content:"";width:13px;height:13px;border-radius:50%;background:#000;border:3px solid var(--c);transition:transform .2s,background .2s}
-.trilho a:hover::before,.trilho a:focus-visible::before{transform:scale(1.5);background:var(--c)}
-.trilho span{position:absolute;left:15px;white-space:nowrap;font-size:15px;font-weight:600;line-height:1}
-.trilho .cima span{bottom:37px}.trilho .baixo span{top:38px}.trilho .fim span{left:auto;right:8px}
+/* 2. trajetória: uma rota, seis planetas. A linha e os planetas usam a mesma caixa, de 1200 x 400 partes */
+#mapa{overflow:clip;padding-top:clamp(64px,6vw,104px)}
+#mapa .intro{max-width:none;margin-top:12px}
+#mapa::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(1px 1px at 30px 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 190px 120px,#ffe6cf,transparent),radial-gradient(1px 1px at 330px 260px,#bfe9ff,transparent),radial-gradient(1px 1px at 90px 310px,#fff,transparent),radial-gradient(1px 1px at 420px 70px,#fff,transparent);background-size:470px 370px}
+#mapa>*{position:relative}
+.rota{--alto:clamp(230px,min(27vw,46svh),430px);margin-top:clamp(8px,1.2vw,20px)}
+.rota svg{position:absolute;inset:0 0 auto;width:100%;height:var(--alto);overflow:visible}
+.tracado{fill:none;stroke:rgb(247 241 234/.5);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.js .rota:not(.saiu) .tracado{stroke-dashoffset:1}
+.rota.saiu .tracado{transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1)}
+.rota ol{position:relative;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.rota a{display:block;height:100%;text-decoration:none;border-radius:10px}
+.orbe{position:relative;display:block;height:var(--alto)}
+.orbe img{position:absolute;left:50%;top:var(--y);width:var(--t);max-width:none;transform:translate(-50%,-50%);transition:transform .35s}
+.rota a:hover .orbe img,.rota a:focus-visible .orbe img{transform:translate(-50%,-50%) scale(1.09)}
+/* tamanhos em proporção à altura da rota: crescem conforme chegam em hoje */
+.p1{--y:78%;--t:calc(var(--alto)*.21)}.p2{--y:56.5%;--t:calc(var(--alto)*.28)}.p3{--y:53.5%;--t:calc(var(--alto)*.36)}
+.p4{--y:34.5%;--t:calc(var(--alto)*.42)}.p5{--y:54.5%;--t:calc(var(--alto)*.72)}.p6{--y:41%;--t:calc(var(--alto)*.54)}
+.diz{display:block;padding:6px 12px 10px;text-align:center}
+.quando{display:block;color:var(--brasa);font-weight:600;font-size:16px}
+.diz b{display:block;font-size:clamp(18px,1.55vw,23px);font-stretch:112%;font-weight:700;line-height:1.15;margin:4px 0 8px;text-wrap:balance}
+.rota a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.frase-rota{display:block;text-wrap:balance;color:var(--fraca);font-size:16px;line-height:1.45}
+/* no celular e no tablet em pé, a rota desce na vertical */
+@media(max-width:900px){
+ .rota svg{display:none}
+ .rota ol{grid-template-columns:1fr;gap:26px}
+ .rota ol::before{content:"";position:absolute;left:65px;top:44px;bottom:70px;width:2px;background:rgb(247 241 234/.35)}
+ .rota a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center}
+ .orbe{height:calc(var(--t)*var(--k,1) + 4px)}.orbe img{top:50%}
+ .p1{--t:70px}.p2{--t:84px}.p3{--t:100px}.p4{--t:110px}.p5{--t:160px;--k:.7}.p6{--t:132px}
+ .diz{padding:0;text-align:left}.diz b{font-size:21px}
+}
 
 /* 3. projetos */
 .cidade{position:relative}

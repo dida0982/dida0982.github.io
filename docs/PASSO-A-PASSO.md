@@ -64,7 +64,7 @@ Depois, `scripts/preparar-videos.sh` usou o [FFmpeg](https://ffmpeg.org) para:
 
 ## 5. Organizar o conteúdo
 
-Os textos saíram do HTML e foram para `scripts/dados.mjs`. O comando `node scripts/gerar.mjs` monta a página. Assim, adicionar um projeto é preencher um item, e ele aparece no mapa e na lista.
+Os textos saíram do HTML e foram para `scripts/dados.mjs`. O comando `node scripts/gerar.mjs` monta a página. Assim, adicionar um projeto é preencher um item, e ele aparece na lista.
 
 Os commits do EconoMIA foram recontados no Git em todas as branches: 176 de 619.
 
@@ -98,7 +98,17 @@ A página foi aberta em 320, 390, 820, 1024, 1440 e 1920 pixels de largura. O qu
 
 Também foram conferidos: página sem JavaScript, botão de pausa, links diretos como `#cosmos` e imagens quebradas.
 
-## 8. Perfil do GitHub
+## 8. A trajetória virou uma rota de planetas
+
+A primeira versão era um gráfico com quatro linhas, uma por área, e pontos nas datas dos commits. Guilherme olhou e disse que não entendeu nada. Ele tinha razão: havia quatro linhas para comparar, meses com espaçamento diferente e muito vazio.
+
+A versão nova tem uma linha só e seis paradas, em ordem. Cada parada é um planeta com a data, o nome do projeto e uma frase sem termo técnico. Os planetas crescem até hoje. No celular, a rota desce na vertical.
+
+Os planetas são gerados por `scripts/planetas.py`, com ruído matemático para as nuvens, crateras e continentes. Por isso não há imagem de outra pessoa nessa parte.
+
+Na mesma revisão, o menu ficou opaco fora do topo, porque os títulos apareciam por trás dele.
+
+## 9. Perfil do GitHub
 
 O [README do perfil](https://github.com/dida0982/dida0982) ganhou um banner animado com o mesmo vídeo e a mesma fonte, em três tamanhos. Os números foram igualados aos do site.
 
@@ -107,6 +117,10 @@ O [README do perfil](https://github.com/dida0982/dida0982) ganhou um banner anim
 ### Adicionar um projeto
 
 Copie um item da lista `P` em `scripts/dados.mjs`, troque os textos, ponha a imagem em `img/` e o caminho em `IMG`, com a descrição em `ALT`. Depois rode `node scripts/gerar.mjs`.
+
+### Mudar as paradas da rota
+
+Edite a lista `ROTA` em `scripts/dados.mjs` e rode `node scripts/gerar.mjs`. O desenho da linha foi feito para seis paradas.
 
 ### Trocar os projetos em destaque
 

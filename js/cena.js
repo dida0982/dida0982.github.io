@@ -132,7 +132,14 @@ function abrirDoEndereco() {
 addEventListener('hashchange', abrirDoEndereco);
 abrirDoEndereco();
 
-// no celular, o mapa começa pelo presente
-const rola = document.querySelector('.rola');
-rola.scrollLeft = rola.scrollWidth;
+/* ---------- trajetória: a linha se desenha uma vez, quando aparece ---------- */
+const rota = document.querySelector('.rota');
+const chegada = new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) { rota.classList.add('saiu'); chegada.disconnect(); }
+}, { threshold: .25 });
+chegada.observe(rota);
+
+/* ---------- menu opaco depois do topo ---------- */
+const menu = document.querySelector('.nav');
+new IntersectionObserver(([e]) => menu.classList.toggle('firme', !e.isIntersecting), { rootMargin: '-70px 0px 0px' }).observe(queda);
 }

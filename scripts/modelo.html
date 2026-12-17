@@ -49,9 +49,14 @@
 
 <!-- 2. Trajetória -->
 <section class="faixa" id="mapa" aria-labelledby="t-mapa">
-<h2 id="t-mapa">De 2024 até hoje</h2>
-<p class="intro">Cada ponto é um projeto, na data dos seus commits. Toque em um para abrir.</p>
-<div class="rola" tabindex="0" role="region" aria-label="Mapa da trajetória, role para o lado"><div class="mapa">{{mapa}}</div></div>
+<h2 id="t-mapa">A viagem até aqui</h2>
+<p class="intro">Seis projetos em ordem, do primeiro ao mais recente. Clique em um planeta para conhecer.</p>
+<div class="rota">
+<svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path class="tracado" pathLength="1" d="M0 372 C60 352 70 330 100 312 C180 262 220 236 300 226 S430 238 500 214 S630 128 700 138 S830 226 900 218 S1040 168 1100 164 S1180 170 1200 172"/></svg>
+<ol>
+{{rota}}
+</ol>
+</div>
 </section>
 
 <!-- 3. Projetos, com a cidade presa ao fundo -->

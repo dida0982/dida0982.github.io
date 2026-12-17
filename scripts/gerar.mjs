@@ -2,30 +2,16 @@
 // O HTML sai pronto, então buscadores e leitores sem JavaScript também leem os projetos.
 // Uso: node scripts/gerar.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { L, P, IMG, ALT, TI, G, S } from './dados.mjs';
+import { ROTA, L, P, IMG, ALT, TI, G, S } from './dados.mjs';
 
 const aqui = new URL('.', import.meta.url);
 
-/* ---------- mapa da trajetória ---------- */
-// O tempo não é linear: os meses de 2026, com mais projetos, ganham mais espaço.
-const marcos = [['2024-04-01', 0], ['2025-01-01', 12], ['2026-05-01', 26], ['2026-08-01', 38], ['2026-12-17', 100]];
-const pos = data => {
-  const t = Date.parse(data);
-  for (let i = 1; i < marcos.length; i++) {
-    const a = Date.parse(marcos[i - 1][0]), b = Date.parse(marcos[i][0]);
-    if (t <= b) return +(marcos[i - 1][1] + (marcos[i][1] - marcos[i - 1][1]) * (t - a) / (b - a)).toFixed(2);
-  }
-  return 100;
-};
-const rotulos = [['2024-04-01', '2024'], ['2025-01-01', '2025'], ['2026-05-01', 'maio de 2026'], ['2026-08-01', 'ago'], ['2026-09-01', 'set'], ['2026-10-01', 'out'], ['2026-11-01', 'nov'], ['2026-12-01', 'dez']];
-const mapa =
-  `<div class="tempo" aria-hidden="true">${rotulos.map(([d, n]) => `<span style="left:${pos(d)}%">${n}</span>`).join('')}</div>` +
-  Object.entries(L).map(([k, v]) => {
-    const pontos = P.filter(p => p.l === k && p.s).sort((a, b) => a.d.localeCompare(b.d));
-    return `<div class="linha" style="--c:${v.c}"><h3>${v.n}</h3><div class="trilho"><i style="left:${pos(pontos[0].d)}%"></i>` +
-      pontos.map((p, i) => `<a class="${i % 2 ? 'baixo' : 'cima'}${pos(p.d) > 92 ? ' fim' : ''}" href="#${p.id}" style="left:${pos(p.d)}%"><span>${p.s}</span></a>`).join('') +
-      `</div></div>`;
-  }).join('');
+/* ---------- trajetória ---------- */
+const rota = ROTA.map((p, i) => {
+  if (!P.some(x => x.id === p.id)) throw new Error(`A rota aponta para um projeto que não existe: ${p.id}`);
+  return `<li class="p${i + 1}"><a href="#${p.id}"><span class="orbe"><img src="img/planetas/${i + 1}.webp" alt="" width="360" height="360" loading="lazy"></span>` +
+    `<span class="diz"><span class="quando">${p.q}</span><b>${p.t}</b><span class="frase-rota">${p.f}</span></span></a></li>`;
+}).join('\n');
 
 /* ---------- projetos ---------- */
 const tag = x => `<li>${TI[x] ? `<img src="img/icons/${TI[x]}.svg" alt="" width="16" height="16" loading="lazy">` : ''}${x}</li>`;
@@ -61,7 +47,7 @@ const tecnologias = S.map(([t, itens]) =>
 /* ---------- página ---------- */
 const porExtenso = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze'];
 const n = P.length - destaques.length;
-const partes = { mapa, casos, outros, tecnologias, restantes: porExtenso[n] ?? n };
+const partes = { rota, casos, outros, tecnologias, restantes: porExtenso[n] ?? n };
 const html = readFileSync(new URL('modelo.html', aqui), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => {
   if (!(k in partes)) throw new Error(`Parte desconhecida no modelo: ${k}`);
   return partes[k];

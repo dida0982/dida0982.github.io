@@ -9,8 +9,8 @@ Rolar a página é fazer uma viagem. Você cai no buraco negro, atravessa um tú
 | A queda | A travessia |
 | --- | --- |
 | ![O túnel de luz aparece por dentro da sombra do buraco negro](prints/queda.webp) | ![Frase: construo sistemas de IA que mostram de onde tiram cada resposta](prints/travessia.webp) |
-| **Os projetos** | **Um caso** |
-| ![Título Projetos sobre uma cidade neon à noite](prints/projetos.webp) | ![Cartão do HealthCheck IA, com 75,5% de acurácia](prints/caso.webp) |
+| **A viagem até aqui** | **Os projetos** |
+| ![Seis planetas ligados por uma linha, cada um com a data e o nome de um projeto](prints/trajetoria.webp) | ![Título Projetos sobre uma cidade neon à noite](prints/projetos.webp) |
 | **Quem sou** | **Contato** |
 | ![Astronauta ao lado da foto e da formação](prints/sobre.webp) | ![Vamos conversar, com a Terra vista da Lua](prints/contato.webp) |
 
@@ -22,6 +22,7 @@ No celular:
 
 - **A queda.** A rolagem aproxima o vídeo do buraco negro enquanto o vídeo do túnel se abre em círculo, por dentro da sombra. O nome estica ao cair, usando o eixo de largura da fonte. Tudo em JavaScript puro, em [`js/cena.js`](js/cena.js).
 - **Vídeos leves.** As cinco gravações somavam 2,2 GB. Viraram loops de 8 a 12 segundos, com 1,6 a 3,6 MB cada um em AV1. O túnel só é baixado quando a pessoa começa a rolar, e os outros quando estão perto de aparecer. Todos param quando saem da tela.
+- **A rota dos planetas.** A trajetória é uma linha só, com seis planetas em ordem: data, nome e uma frase. Eles crescem conforme chegam em hoje, e clicar em um abre o projeto. Os planetas são desenhados por código, em [`scripts/planetas.py`](scripts/planetas.py).
 - **Projetos com prova.** Cada um diz o que é, qual foi a minha parte e onde conferir. Os números de commits vêm do Git.
 - **HTML pronto.** O texto dos projetos já está no `index.html`. Buscadores e leitores sem JavaScript conseguem ler tudo.
 
@@ -48,9 +49,10 @@ Não edite o `index.html` diretamente: o passo 2 escreve por cima dele. Depois d
 
 | Arquivo | Para que serve |
 | --- | --- |
-| `scripts/dados.mjs` | Projetos, tecnologias e datas |
+| `scripts/dados.mjs` | Projetos, tecnologias e paradas da rota |
 | `scripts/modelo.html` | Estrutura da página e textos das seções |
 | `scripts/gerar.mjs` | Junta os dois e escreve o `index.html` |
+| `scripts/planetas.py` | Desenha os planetas (só é preciso rodar se quiser mudá-los) |
 | `scripts/preparar-videos.sh` | Transforma gravações em loops leves |
 | `css/estilo.css` | Cores, fonte e layout |
 | `js/cena.js` | Vídeos e animação da queda |
