@@ -10,7 +10,9 @@ let pausado = menosMovimento.matches || economiaDeDados;
 try { pausado = JSON.parse(localStorage.getItem('videos-pausados')) ?? pausado; } catch {}
 
 /* ---------- vídeos ---------- */
-const visiveis = new Set();
+// Dois vídeos tocando juntos derrubavam a rolagem para 30 quadros por segundo.
+// Por isso: carrega quando está perto, toca só quando aparece.
+const visiveis = new Set(), perto = new Set();
 
 function colocarVideo(caixa) {
   if (caixa.querySelector('video')) return;
@@ -18,6 +20,7 @@ function colocarVideo(caixa) {
   v.muted = v.loop = v.playsInline = true;
   v.setAttribute('aria-hidden', 'true');
   v.tabIndex = -1;
+  v.preload = 'auto';
   v.poster = `videos/${nome}.webp`;
   const fontes = celular ? [[`${nome}-m.mp4`, 'video/mp4']] : [[`${nome}.webm`, 'video/webm; codecs="av01.0.08M.08"'], [`${nome}.mp4`, 'video/mp4']];
   for (const [arquivo, tipo] of fontes) {
@@ -30,7 +33,7 @@ function colocarVideo(caixa) {
 function atualizarVideos() {
   for (const c of caixas) {
     const tocar = !pausado && visiveis.has(c) && !document.hidden && c.dataset.coberto !== 'sim';
-    if (tocar) colocarVideo(c);
+    if (tocar || (!pausado && perto.has(c) && c.dataset.esperar !== 'sim')) colocarVideo(c);
     const v = c.querySelector('video');
     if (!v) continue;
     if (tocar) v.play().catch(() => {}); // se o navegador bloquear, fica a foto
@@ -39,11 +42,15 @@ function atualizarVideos() {
   botao.textContent = pausado ? 'Tocar vídeos' : 'Pausar vídeos';
 }
 
-const olheiro = new IntersectionObserver(entradas => {
-  for (const e of entradas) e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target);
-  atualizarVideos();
-}, { rootMargin: '35% 0px' });
-caixas.forEach(c => olheiro.observe(c));
+const vigiar = (grupo, margem) => {
+  const olheiro = new IntersectionObserver(entradas => {
+    for (const e of entradas) e.isIntersecting ? grupo.add(e.target) : grupo.delete(e.target);
+    atualizarVideos();
+  }, { rootMargin: margem });
+  caixas.forEach(c => olheiro.observe(c));
+};
+vigiar(perto, '60% 0px');
+vigiar(visiveis, '0px');
 document.addEventListener('visibilitychange', atualizarVideos);
 botao.addEventListener('click', () => {
   pausado = !pausado;
@@ -108,20 +115,22 @@ function desenhar() {
   frase.style.opacity = fala;
   frase.style.transform = `translateY(${(1 - fala) * 40}px)`;
 
-  // cada vídeo só toca enquanto aparece; o do túnel só é baixado quando a pessoa começa a rolar
-  const cobrir = (caixa, sim) => {
-    const valor = sim ? 'sim' : 'nao';
-    if (caixa.dataset.coberto !== valor) { caixa.dataset.coberto = valor; atualizarVideos(); }
-  };
-  cobrir(bn, abre >= 1);
-  cobrir(tv, p < .004);
+  // um vídeo por vez: quando o túnel abre, o buraco negro congela, e no meio do zoom não dá para notar.
+  // O do túnel só começa a baixar na primeira rolagem.
+  marcar(tv, 'esperar', p < .004);
+  marcar(bn, 'coberto', abre > 0);
+  marcar(tv, 'coberto', abre <= 0);
+}
+function marcar(caixa, nome, sim) {
+  const valor = sim ? 'sim' : 'nao';
+  if (caixa.dataset[nome] !== valor) { caixa.dataset[nome] = valor; atualizarVideos(); }
 }
 const pedir = () => { if (!marcado) { marcado = true; requestAnimationFrame(desenhar); } };
 
 function ligarViagem() {
   const ligada = !menosMovimento.matches;
   document.documentElement.classList.toggle('viaja', ligada);
-  if (!ligada) { bn.dataset.coberto = tv.dataset.coberto = 'nao'; }
+  if (!ligada) { bn.dataset.coberto = tv.dataset.coberto = tv.dataset.esperar = 'nao'; }
   if (!ligada) for (const el of [bn, sombra, tunel, circulo, dentro, titulo, apres, frase, ...apoio]) el.removeAttribute('style');
   medir();
 }

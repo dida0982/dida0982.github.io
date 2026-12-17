@@ -82,7 +82,9 @@ O começo da página tem 3,2 telas de altura, mas o conteúdo fica preso (`posit
 3. o nome, que estreita, estica e some;
 4. um escurecimento, para o clarão do disco não incomodar a vista.
 
-O movimento usa só `transform` e `opacity`, que a placa de vídeo faz sozinha. A primeira versão animava a largura da fonte e um recorte (`clip-path`), e a rolagem caía para cerca de 30 quadros por segundo. Agora o círculo cresce com `scale`, e o conteúdo dentro dele recebe a escala inversa para parecer parado.
+O movimento usa só `transform` e `opacity`, que a placa de vídeo faz sozinha: o círculo cresce com `scale`, e o conteúdo dentro dele recebe a escala inversa para parecer parado.
+
+Na primeira versão, a rolagem caía para cerca de 30 quadros por segundo em um Mac M4. Desligando uma peça por vez, descobrimos que a causa eram dois vídeos tocando ao mesmo tempo. Agora, quando o túnel abre, o buraco negro congela, e a queda roda a 60.
 
 Como o vídeo é recortado de um jeito em cada tela, a função `medir()` calcula onde a sombra está antes de desenhar.
 
