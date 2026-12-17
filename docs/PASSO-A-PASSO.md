@@ -36,7 +36,7 @@ Vistos em sequência, os cinco vídeos contam uma viagem. Cada um ganhou um trec
 Decisões de visual:
 
 - **Fundo preto puro**, o mesmo preto dos vídeos, para as bordas sumirem.
-- **Uma fonte só, a Archivo.** Ela varia de muito larga a muito estreita. Nos títulos fica larga. Quando o nome cai no buraco negro, fica estreita e alta, como a gravidade faria.
+- **Uma fonte só, a Archivo.** Ela varia de muito larga a muito estreita. Nos títulos fica larga. Quando o nome cai no buraco negro, ele estreita e estica, como a gravidade faria.
 - **Cores tiradas dos vídeos:** laranja do disco, ciano do túnel e amarelo da faixa de pedestres.
 - **Um efeito marcante só**, a queda. O resto da página é calmo, para o texto ser lido.
 
@@ -78,9 +78,11 @@ git log --all --oneline | wc -l
 O começo da página tem 3,2 telas de altura, mas o conteúdo fica preso (`position: sticky`) enquanto a pessoa rola. A rolagem vira um número de 0 a 1 que controla:
 
 1. o zoom no vídeo, sempre em direção ao centro da sombra;
-2. o círculo (`clip-path: circle`) por onde o túnel aparece, que primeiro cresce dentro da sombra e depois passa do anel de luz;
+2. o círculo por onde o túnel aparece, que primeiro cresce dentro da sombra e depois passa do anel de luz;
 3. o nome, que estreita, estica e some;
 4. um escurecimento, para o clarão do disco não incomodar a vista.
+
+O movimento usa só `transform` e `opacity`, que a placa de vídeo faz sozinha. A primeira versão animava a largura da fonte e um recorte (`clip-path`), e a rolagem caía para cerca de 30 quadros por segundo. Agora o círculo cresce com `scale`, e o conteúdo dentro dele recebe a escala inversa para parecer parado.
 
 Como o vídeo é recortado de um jeito em cada tela, a função `medir()` calcula onde a sombra está antes de desenhar.
 

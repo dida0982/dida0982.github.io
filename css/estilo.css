@@ -1,6 +1,6 @@
 /* Ideia: a página é uma viagem. Cada trecho tem um vídeo, e a cor de destaque sai dele.
    Preto puro porque é o preto dos vídeos: as bordas somem. Uma família só, a Archivo,
-   que tem eixo de largura: larga nos títulos e espremida quando o nome cai no buraco negro. */
+   que tem eixo de largura: larga nos títulos, normal no texto. */
 @font-face{font-family:Archivo;src:url(../fontes/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{color-scheme:dark;--fundo:#000;--tinta:#f7f1ea;--fraca:#b9b0a7;--fio:#2a2622;--painel:#0c0b0a;--brasa:#ff9a4d;--ciano:#4fe0e6;--faixa:#ffd21f;--terra:#62c3ff;--borda:max(5vw,20px);--lado:max(var(--borda),calc((100vw - 1480px)/2))}
 *{box-sizing:border-box;min-width:0}
@@ -42,21 +42,25 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 .palco{position:relative;min-height:100svh;overflow:hidden;background:#000}
 .bn{bottom:auto;height:100svh}
 .bn>img,.bn>video{object-position:100% 50%}
-.palco::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#000;opacity:var(--sombra,0)}
+.sombra{position:absolute;inset:0;z-index:1;pointer-events:none;background:#000;opacity:0}
 .apres{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:90px var(--borda) 40px}
 h1{font-size:clamp(50px,7.5vw,136px);font-weight:850;line-height:.9;letter-spacing:-.035em;transform-origin:0 50%}
 h1 span{display:block}
 .papel{font-size:clamp(18px,1.7vw,24px);line-height:1.35;max-width:27ch;margin-top:clamp(20px,2.4vw,34px)}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.tunel{position:relative;min-height:100svh;display:flex;align-items:flex-end}
+.miolo-tunel{position:relative;min-height:100svh;display:flex;align-items:flex-end}
 .tv::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000 0,rgb(0 0 0/.72) 26%,transparent 62%)}
 .frase{position:relative;z-index:1;font-stretch:125%;font-weight:800;font-size:clamp(30px,5vw,76px);line-height:1.03;letter-spacing:-.025em;max-width:17ch;padding:0 var(--borda) clamp(48px,7vw,96px);text-wrap:balance}
 /* com rolagem animada: o palco fica preso e o túnel abre por cima, em círculo */
 .viaja .queda{height:320svh}
 .viaja .palco{position:sticky;top:0;height:100svh}
 .viaja .apres{position:absolute;inset:0}
-.viaja .tunel{position:absolute;inset:0;z-index:2;clip-path:circle(0 at 88% 34%)}
-.viaja .bn{will-change:transform}
+/* o túnel abre dentro de um círculo (.furo) que cresce, enquanto o conteúdo (.miolo-tunel) encolhe na medida
+   inversa e parece parado. Só muda transform e opacity, que a placa de vídeo faz sem redesenhar a página */
+.viaja .tunel{position:absolute;inset:0;z-index:2;pointer-events:none}
+.viaja .furo{position:absolute;overflow:hidden;border-radius:50%;will-change:transform}
+.viaja .miolo-tunel{position:absolute;width:100vw;height:100svh;will-change:transform}
+.viaja .bn,.viaja h1,.viaja .apres,.viaja .frase,.viaja .sombra{will-change:transform,opacity}
 @media(max-width:760px),(max-aspect-ratio:14/10){
  .bn{height:66svh}
  .bn::after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#000)}

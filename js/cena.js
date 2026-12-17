@@ -54,7 +54,8 @@ botao.addEventListener('click', () => {
 /* ---------- queda no buraco negro ---------- */
 const queda = document.querySelector('.queda'), palco = queda.querySelector('.palco');
 const bn = queda.querySelector('.bn'), tunel = queda.querySelector('.tunel'), frase = queda.querySelector('.frase');
-const tv = queda.querySelector('.tv');
+const tv = queda.querySelector('.tv'), sombra = queda.querySelector('.sombra');
+const circulo = queda.querySelector('.furo'), dentro = queda.querySelector('.miolo-tunel');
 const apres = queda.querySelector('.apres'), titulo = queda.querySelector('h1');
 const apoio = apres.querySelectorAll('.papel, .acoes');
 // centro e raio da sombra dentro do vídeo de 1600 x 900
@@ -71,6 +72,11 @@ function medir() {
   furo = { x: W - 1600 * s + BURACO.x * s, y: (H - 900 * s) / 2 + BURACO.y * s, r: BURACO.r * s };
   longe = Math.hypot(Math.max(furo.x, innerWidth - furo.x), Math.max(furo.y, innerHeight - furo.y)) + 4;
   bn.style.transformOrigin = `${furo.x}px ${furo.y}px`;
+  if (document.documentElement.classList.contains('viaja')) {
+    // o círculo já nasce no tamanho final e é reduzido com scale
+    Object.assign(circulo.style, { left: `${furo.x - longe}px`, top: `${furo.y - longe}px`, width: `${2 * longe}px`, height: `${2 * longe}px` });
+    Object.assign(dentro.style, { left: `${longe - furo.x}px`, top: `${longe - furo.y}px`, transformOrigin: `${furo.x}px ${furo.y}px` });
+  }
   desenhar();
 }
 
@@ -84,17 +90,18 @@ function desenhar() {
   // o túnel nasce dentro da sombra e só depois passa do anel de luz
   const abre = trecho(p, .1, .66);
   const raio = abre < .55 ? furo.r * zoom * .93 * suave(abre / .55) : furo.r * zoom * .93 + (longe - furo.r * zoom * .93) * suave((abre - .55) / .45);
-  tunel.style.clipPath = abre >= 1 ? 'none' : `circle(${Math.max(0, raio)}px at ${furo.x}px ${furo.y}px)`;
+  const k = abre >= 1 ? 1 : Math.max(.002, raio / longe);
+  circulo.style.transform = `scale(${k})`;
+  dentro.style.transform = `scale(${1 / k})`;
   tunel.style.visibility = abre > 0 ? 'visible' : 'hidden';
 
-  // o nome estica na direção do buraco, como a gravidade faria
+  // o nome estreita e estica na direção do buraco, como a gravidade faria
   const cai = trecho(p, 0, .32);
-  titulo.style.fontStretch = `${125 - 63 * cai}%`;
-  titulo.style.transform = `scaleY(${1 + 1.1 * cai ** 2})`;
+  titulo.style.transform = `scale(${1 - .42 * cai}, ${1 + .9 * cai ** 2})`;
   apres.style.transform = `translate(${furo.x * .42 * cai ** 2}px, ${(furo.y - innerHeight / 2) * .5 * cai ** 2}px)`;
   apres.style.opacity = 1 - trecho(p, .18, .34);
   for (const el of apoio) el.style.opacity = 1 - trecho(p, .02, .12);
-  palco.style.setProperty('--sombra', .62 * trecho(p, .16, .42)); // segura o clarão do disco
+  sombra.style.opacity = .62 * trecho(p, .16, .42); // segura o clarão do disco
   apres.style.visibility = p > .38 ? 'hidden' : 'visible';
 
   const fala = suave(trecho(p, .62, .78));
@@ -115,7 +122,7 @@ function ligarViagem() {
   const ligada = !menosMovimento.matches;
   document.documentElement.classList.toggle('viaja', ligada);
   if (!ligada) { bn.dataset.coberto = tv.dataset.coberto = 'nao'; }
-  if (!ligada) for (const el of [palco, bn, tunel, titulo, apres, frase, ...apoio]) el.removeAttribute('style');
+  if (!ligada) for (const el of [bn, sombra, tunel, circulo, dentro, titulo, apres, frase, ...apoio]) el.removeAttribute('style');
   medir();
 }
 addEventListener('scroll', pedir, { passive: true });

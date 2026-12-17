@@ -20,7 +20,7 @@ No celular:
 
 ## Como funciona
 
-- **A queda.** A rolagem aproxima o vídeo do buraco negro enquanto o vídeo do túnel se abre em círculo, por dentro da sombra. O nome estica ao cair, usando o eixo de largura da fonte. Tudo em JavaScript puro, em [`js/cena.js`](js/cena.js).
+- **A queda.** A rolagem aproxima o vídeo do buraco negro enquanto o vídeo do túnel se abre em círculo, por dentro da sombra. O nome estreita e estica ao cair. Tudo em JavaScript puro, em [`js/cena.js`](js/cena.js).
 - **Vídeos leves.** As cinco gravações somavam 2,2 GB. Viraram loops de 8 a 12 segundos, com 1,6 a 3,6 MB cada um em AV1. O túnel só é baixado quando a pessoa começa a rolar, e os outros quando estão perto de aparecer. Todos param quando saem da tela.
 - **A rota dos planetas.** A trajetória é uma linha só, com seis planetas em ordem: data, nome e uma frase. Eles crescem conforme chegam em hoje, e clicar em um abre o projeto. Os planetas são desenhados por código, em [`scripts/planetas.py`](scripts/planetas.py).
 - **Projetos com prova.** Cada um diz o que é, qual foi a minha parte e onde conferir. Os números de commits vêm do Git.
