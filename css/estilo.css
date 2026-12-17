@@ -1,0 +1,153 @@
+/* Ideia: a página é uma viagem. Cada trecho tem um vídeo, e a cor de destaque sai dele.
+   Preto puro porque é o preto dos vídeos: as bordas somem. Uma família só, a Archivo,
+   que tem eixo de largura: larga nos títulos e espremida quando o nome cai no buraco negro. */
+@font-face{font-family:Archivo;src:url(../fontes/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--fundo:#000;--tinta:#f7f1ea;--fraca:#b9b0a7;--fio:#2a2622;--painel:#0c0b0a;--brasa:#ff9a4d;--ciano:#4fe0e6;--faixa:#ffd21f;--terra:#62c3ff;--borda:max(5vw,20px);--lado:max(var(--borda),calc((100vw - 1480px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--fundo);scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,dl,dd,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2{font-stretch:125%;font-weight:800;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(34px,5.2vw,72px)}
+h3{font-stretch:112%;font-weight:700;line-height:1.15}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--faixa);outline-offset:3px;border-radius:4px}
+.faixa{position:relative;padding:clamp(72px,10vw,150px) var(--lado);background:var(--fundo)}
+.intro{color:var(--fraca);max-width:56ch;margin-top:16px}
+.pular{position:fixed;left:12px;top:-80px;z-index:20;background:var(--faixa);color:#000;padding:12px 18px;border-radius:6px}.pular:focus{top:12px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid rgb(247 241 234/.45);background:rgb(0 0 0/.35);overflow-wrap:anywhere}
+.btn:hover{border-color:var(--tinta);background:rgb(0 0 0/.6)}
+.btn.cheio{background:var(--tinta);border-color:var(--tinta);color:#000}.btn.cheio:hover{background:#fff}
+
+/* navegação */
+.nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:24px;padding:10px var(--borda) 18px;background:linear-gradient(rgb(0 0 0/.94),rgb(0 0 0/.86) 68%,transparent)}
+.nav a,.nav button{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-decoration:none}
+.nome{font-weight:700;font-stretch:112%;margin-right:auto;white-space:nowrap}
+.nav nav{display:flex;gap:22px}.nav nav a:hover{text-decoration:underline}
+.nav button{font:500 15px Archivo,sans-serif;color:var(--tinta);background:rgb(0 0 0/.45);border:1px solid rgb(247 241 234/.35);border-radius:6px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.nav button:hover{border-color:var(--tinta)}
+@media(max-width:860px){.nav nav{display:none}}
+
+/* todo vídeo é uma foto com um <video> colocado por cima quando chega a hora */
+[data-video]{position:absolute;inset:0;overflow:hidden;background:#000}
+[data-video]>img,[data-video]>video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+
+/* 1. queda */
+.queda{position:relative}
+.palco{position:relative;min-height:100svh;overflow:hidden;background:#000}
+.bn{bottom:auto;height:100svh}
+.bn>img,.bn>video{object-position:100% 50%}
+.palco::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#000;opacity:var(--sombra,0)}
+.apres{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:90px var(--borda) 40px}
+h1{font-size:clamp(50px,7.5vw,136px);font-weight:850;line-height:.9;letter-spacing:-.035em;transform-origin:0 50%}
+h1 span{display:block}
+.papel{font-size:clamp(18px,1.7vw,24px);line-height:1.35;max-width:27ch;margin-top:clamp(20px,2.4vw,34px)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.tunel{position:relative;min-height:100svh;display:flex;align-items:flex-end}
+.tv::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000 0,rgb(0 0 0/.72) 26%,transparent 62%)}
+.frase{position:relative;z-index:1;font-stretch:125%;font-weight:800;font-size:clamp(30px,5vw,76px);line-height:1.03;letter-spacing:-.025em;max-width:17ch;padding:0 var(--borda) clamp(48px,7vw,96px);text-wrap:balance}
+/* com rolagem animada: o palco fica preso e o túnel abre por cima, em círculo */
+.viaja .queda{height:320svh}
+.viaja .palco{position:sticky;top:0;height:100svh}
+.viaja .apres{position:absolute;inset:0}
+.viaja .tunel{position:absolute;inset:0;z-index:2;clip-path:circle(0 at 88% 34%)}
+.viaja .bn{will-change:transform}
+@media(max-width:760px),(max-aspect-ratio:14/10){
+ .bn{height:66svh}
+ .bn::after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#000)}
+ .apres{justify-content:flex-end;padding-bottom:clamp(28px,6svh,56px)}
+ h1{font-size:clamp(40px,13.8vw,118px)}
+}
+
+/* 2. mapa */
+.rola{overflow-x:auto;margin-top:clamp(32px,4vw,56px);padding-bottom:12px}
+.mapa{min-width:1040px}
+.tempo{position:relative;height:30px;margin:0 96px 0 150px;color:var(--fraca);font-size:15px}
+.tempo span{position:absolute;white-space:nowrap}
+.linha{display:grid;grid-template-columns:150px 1fr;align-items:center;height:104px;border-top:1px solid var(--fio)}
+.linha h3{font-size:17px;font-stretch:100%;color:var(--c)}
+.trilho{position:relative;height:100%;margin-right:96px}
+.trilho i{position:absolute;top:50%;right:-96px;height:2px;background:var(--c)}
+.trilho a{position:absolute;top:50%;width:44px;height:44px;margin:-21px 0 0 -22px;display:grid;place-items:center;text-decoration:none}
+.trilho a::before{content:"";width:13px;height:13px;border-radius:50%;background:#000;border:3px solid var(--c);transition:transform .2s,background .2s}
+.trilho a:hover::before,.trilho a:focus-visible::before{transform:scale(1.5);background:var(--c)}
+.trilho span{position:absolute;left:15px;white-space:nowrap;font-size:15px;font-weight:600;line-height:1}
+.trilho .cima span{bottom:37px}.trilho .baixo span{top:38px}.trilho .fim span{left:auto;right:8px}
+
+/* 3. projetos */
+.cidade{position:relative}
+.cidade .fundo{position:sticky;inset:0 auto auto;width:100%;height:100svh}
+.cidade .fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(#000 0,transparent 22%,transparent 60%,rgb(0 0 0/.75) 100%)}
+.sobre{position:relative;margin-top:-100svh;padding:0 var(--lado) 22svh}
+.sobre>header{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vw,90px)}
+.sobre h2{font-size:clamp(50px,12.4vw,208px);letter-spacing:-.045em;line-height:.86}
+.sobre>header p{font-size:clamp(18px,1.7vw,24px);line-height:1.35;max-width:38ch;margin-top:24px}
+.caso{margin:0 0 clamp(80px,26svh,260px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--painel);border-radius:10px;overflow:hidden}
+.caso:last-child{margin-bottom:0}
+.caso .foto{display:flex;align-items:center}
+.caso .foto img{width:100%;height:auto}
+.caso .txt{padding:clamp(24px,3.2vw,48px)}
+.caso h3{font-size:clamp(28px,3vw,42px);font-stretch:122%;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+.meu{color:var(--fraca);margin-top:12px}
+.prova{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:24px 0;padding:18px 0;border-block:1px solid var(--fio)}
+.prova b{font-stretch:125%;font-weight:800;font-size:clamp(32px,3.2vw,46px);line-height:1;letter-spacing:-.03em;color:var(--faixa);white-space:nowrap}
+.prova span{font-size:15px;line-height:1.4;max-width:34ch}
+.onde{font-size:16px;margin-top:12px}.onde a{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:15px;color:var(--fraca)}
+.tags li{display:flex;align-items:center;gap:7px}
+@media(max-width:900px){.caso{grid-template-columns:1fr}}
+
+/* lista dos outros */
+.itens{margin-top:clamp(28px,4vw,52px);border-bottom:1px solid var(--fio)}
+.itens details{border-top:1px solid var(--fio)}
+.itens summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 130px 48px 20px;gap:20px;align-items:center;min-height:76px;padding:14px 0;cursor:pointer;list-style:none}
+.itens summary::-webkit-details-marker{display:none}
+.itens summary::after{content:"";width:11px;height:11px;border:solid var(--tinta);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);justify-self:end;transition:transform .2s}
+.itens [open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.itens b{font-size:clamp(20px,2vw,27px);font-stretch:118%;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.itens summary:hover b,.itens [open] b{color:var(--c)}
+.res{color:var(--fraca);line-height:1.4}.area{color:var(--c);font-size:15px}.ano{color:var(--fraca);font-size:15px}
+.dentro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:12px 0 44px}
+.fotos{display:grid;gap:12px;align-content:start}.fotos img{width:100%;border-radius:8px;background:#151311}
+@media(max-width:860px){.itens summary{grid-template-columns:minmax(0,1fr) 20px;gap:4px 16px}.res{grid-column:1;grid-row:2}.area,.ano{display:none}.itens summary::after{grid-column:2;grid-row:1/3}.dentro{grid-template-columns:1fr}}
+
+/* 4. quem sou */
+.quem{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100svh;background:#000}
+.quem .capacete{position:relative;inset:auto;min-height:56svh}
+.capacete>img,.capacete>video{object-position:50% 50%}
+.capacete::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 62%,#000),linear-gradient(#000,transparent 14%,transparent 86%,#000)}
+.bio{align-self:center;padding:clamp(56px,7vw,110px) var(--lado) clamp(56px,7vw,110px) clamp(20px,3vw,48px);max-width:720px}
+.bio h2{font-size:clamp(34px,4.1vw,60px)}
+.eu{display:flex;gap:22px;align-items:center;margin:32px 0 36px}
+.eu img{flex:none;width:112px;height:112px;border-radius:50%;object-fit:cover}
+.bio dl>div{padding:16px 0;border-top:1px solid var(--fio)}
+.bio dt{font-weight:700;font-size:18px}.bio dd{color:var(--fraca)}
+@media(max-width:860px){.quem{grid-template-columns:1fr}.bio{padding-inline:var(--lado);padding-top:32px}.capacete::after{background:linear-gradient(#000,transparent 14%,transparent 66%,#000)}}
+@media(max-width:480px){.eu{flex-direction:column;align-items:flex-start}}
+
+/* tecnologias */
+.grupos{margin-top:clamp(32px,4vw,56px)}
+.grupo{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px 32px;padding:26px 0;border-top:1px solid var(--fio)}
+.grupo h3{font-size:20px}
+.grupo ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:20px 24px}
+.grupo li{display:flex;align-items:center;gap:12px;line-height:1.25}
+.grupo svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--brasa);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.grupo small{display:block;color:var(--fraca);font-size:14px}
+@media(max-width:760px){.grupo{grid-template-columns:1fr}.grupo ul{grid-template-columns:1fr 1fr;gap:18px 14px}}
+
+/* 5. contato */
+.lua{position:relative;min-height:100svh;display:flex;align-items:flex-start;overflow:hidden}
+.lua .fundo>img,.lua .fundo>video{object-position:50% 60%}
+.lua .fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(#000,transparent 20%,transparent 84%,#000),linear-gradient(90deg,rgb(0 0 0/.72),transparent 46%)}
+.fala{position:relative;z-index:1;padding:clamp(96px,17svh,180px) 0 60px var(--borda);max-width:38vw}
+.fala h2{font-size:clamp(40px,4.5vw,84px)}
+.fala p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;margin:22px 0 30px;max-width:30ch}
+.fala ul{display:flex;flex-wrap:wrap;gap:12px}.fala li:first-child{flex-basis:100%}
+@media(max-width:860px){.lua{flex-direction:column}.lua .fundo{top:auto;height:62svh}.lua .fundo::after{background:linear-gradient(#000,transparent 26%,transparent 84%,#000)}.fala{max-width:none;padding-right:var(--borda);min-height:calc(100svh + 120px);padding-top:96px}}
+.pe{padding-block:40px 56px;color:var(--fraca);font-size:15px}.pe p{max-width:90ch}.pe p+p{margin-top:12px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{.nav,[data-video]{display:none}body,.faixa,.caso{background:#fff;color:#000}}

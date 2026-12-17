@@ -1,0 +1,138 @@
+// Duas tarefas: (1) carregar e tocar cada vídeo só quando ele está perto da tela;
+// (2) a queda no buraco negro, controlada pela rolagem. Sem bibliotecas.
+{
+const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+const economiaDeDados = navigator.connection?.saveData === true;
+const celular = matchMedia('(max-width: 760px)').matches;
+const botao = document.getElementById('pausa');
+const caixas = [...document.querySelectorAll('[data-video]')];
+let pausado = menosMovimento.matches || economiaDeDados;
+try { pausado = JSON.parse(localStorage.getItem('videos-pausados')) ?? pausado; } catch {}
+
+/* ---------- vídeos ---------- */
+const visiveis = new Set();
+
+function colocarVideo(caixa) {
+  if (caixa.querySelector('video')) return;
+  const nome = caixa.dataset.video, v = document.createElement('video');
+  v.muted = v.loop = v.playsInline = true;
+  v.setAttribute('aria-hidden', 'true');
+  v.tabIndex = -1;
+  v.poster = `videos/${nome}.webp`;
+  const fontes = celular ? [[`${nome}-m.mp4`, 'video/mp4']] : [[`${nome}.webm`, 'video/webm; codecs="av01.0.08M.08"'], [`${nome}.mp4`, 'video/mp4']];
+  for (const [arquivo, tipo] of fontes) {
+    const s = document.createElement('source');
+    s.src = `videos/${arquivo}`; s.type = tipo; v.append(s);
+  }
+  caixa.append(v);
+}
+
+function atualizarVideos() {
+  for (const c of caixas) {
+    const tocar = !pausado && visiveis.has(c) && !document.hidden && c.dataset.coberto !== 'sim';
+    if (tocar) colocarVideo(c);
+    const v = c.querySelector('video');
+    if (!v) continue;
+    if (tocar) v.play().catch(() => {}); // se o navegador bloquear, fica a foto
+    else v.pause();
+  }
+  botao.textContent = pausado ? 'Tocar vídeos' : 'Pausar vídeos';
+}
+
+const olheiro = new IntersectionObserver(entradas => {
+  for (const e of entradas) e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target);
+  atualizarVideos();
+}, { rootMargin: '35% 0px' });
+caixas.forEach(c => olheiro.observe(c));
+document.addEventListener('visibilitychange', atualizarVideos);
+botao.addEventListener('click', () => {
+  pausado = !pausado;
+  try { localStorage.setItem('videos-pausados', pausado); } catch {}
+  atualizarVideos();
+});
+
+/* ---------- queda no buraco negro ---------- */
+const queda = document.querySelector('.queda'), palco = queda.querySelector('.palco');
+const bn = queda.querySelector('.bn'), tunel = queda.querySelector('.tunel'), frase = queda.querySelector('.frase');
+const tv = queda.querySelector('.tv');
+const apres = queda.querySelector('.apres'), titulo = queda.querySelector('h1');
+const apoio = apres.querySelectorAll('.papel, .acoes');
+// centro e raio da sombra dentro do vídeo de 1600 x 900
+const BURACO = { x: 1416, y: 310, r: 282 };
+let furo = { x: 0, y: 0, r: 0 }, longe = 0, marcado = false;
+
+const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const trecho = (p, a, b) => limitar((p - a) / (b - a));
+const suave = t => t * t * (3 - 2 * t);
+
+// descobre onde a sombra cai na tela, já que o vídeo é recortado para cobrir o espaço
+function medir() {
+  const W = bn.offsetWidth, H = bn.offsetHeight, s = Math.max(W / 1600, H / 900);
+  furo = { x: W - 1600 * s + BURACO.x * s, y: (H - 900 * s) / 2 + BURACO.y * s, r: BURACO.r * s };
+  longe = Math.hypot(Math.max(furo.x, innerWidth - furo.x), Math.max(furo.y, innerHeight - furo.y)) + 4;
+  bn.style.transformOrigin = `${furo.x}px ${furo.y}px`;
+  desenhar();
+}
+
+function desenhar() {
+  marcado = false;
+  if (!document.documentElement.classList.contains('viaja')) return;
+  const p = limitar(-queda.getBoundingClientRect().top / (queda.offsetHeight - innerHeight));
+  const queda1 = trecho(p, 0, .62), zoom = 1 + 3.2 * queda1 ** 2;
+  bn.style.transform = `scale(${zoom})`;
+
+  // o túnel nasce dentro da sombra e só depois passa do anel de luz
+  const abre = trecho(p, .1, .66);
+  const raio = abre < .55 ? furo.r * zoom * .93 * suave(abre / .55) : furo.r * zoom * .93 + (longe - furo.r * zoom * .93) * suave((abre - .55) / .45);
+  tunel.style.clipPath = abre >= 1 ? 'none' : `circle(${Math.max(0, raio)}px at ${furo.x}px ${furo.y}px)`;
+  tunel.style.visibility = abre > 0 ? 'visible' : 'hidden';
+
+  // o nome estica na direção do buraco, como a gravidade faria
+  const cai = trecho(p, 0, .32);
+  titulo.style.fontStretch = `${125 - 63 * cai}%`;
+  titulo.style.transform = `scaleY(${1 + 1.1 * cai ** 2})`;
+  apres.style.transform = `translate(${furo.x * .42 * cai ** 2}px, ${(furo.y - innerHeight / 2) * .5 * cai ** 2}px)`;
+  apres.style.opacity = 1 - trecho(p, .18, .34);
+  for (const el of apoio) el.style.opacity = 1 - trecho(p, .02, .12);
+  palco.style.setProperty('--sombra', .62 * trecho(p, .16, .42)); // segura o clarão do disco
+  apres.style.visibility = p > .38 ? 'hidden' : 'visible';
+
+  const fala = suave(trecho(p, .62, .78));
+  frase.style.opacity = fala;
+  frase.style.transform = `translateY(${(1 - fala) * 40}px)`;
+
+  // cada vídeo só toca enquanto aparece; o do túnel só é baixado quando a pessoa começa a rolar
+  const cobrir = (caixa, sim) => {
+    const valor = sim ? 'sim' : 'nao';
+    if (caixa.dataset.coberto !== valor) { caixa.dataset.coberto = valor; atualizarVideos(); }
+  };
+  cobrir(bn, abre >= 1);
+  cobrir(tv, p < .004);
+}
+const pedir = () => { if (!marcado) { marcado = true; requestAnimationFrame(desenhar); } };
+
+function ligarViagem() {
+  const ligada = !menosMovimento.matches;
+  document.documentElement.classList.toggle('viaja', ligada);
+  if (!ligada) { bn.dataset.coberto = tv.dataset.coberto = 'nao'; }
+  if (!ligada) for (const el of [palco, bn, tunel, titulo, apres, frase, ...apoio]) el.removeAttribute('style');
+  medir();
+}
+addEventListener('scroll', pedir, { passive: true });
+addEventListener('resize', medir);
+menosMovimento.addEventListener('change', ligarViagem);
+ligarViagem();
+
+/* ---------- links diretos ---------- */
+// #cosmos, #vagas e outros abrem o projeto na lista
+function abrirDoEndereco() {
+  const alvo = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (alvo && alvo.tagName === 'DETAILS') { alvo.open = true; alvo.scrollIntoView(); }
+}
+addEventListener('hashchange', abrirDoEndereco);
+abrirDoEndereco();
+
+// no celular, o mapa começa pelo presente
+const rola = document.querySelector('.rola');
+rola.scrollLeft = rola.scrollWidth;
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- Gerado por scripts/gerar.mjs. Edite scripts/modelo.html e scripts/dados.mjs, não o index.html. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilherme Barros, desenvolvedor de IA aplicada e backend</title>
+<meta name="description" content="Guilherme Barros, desenvolvedor de IA aplicada e backend em Python em Brasília. Projetos de RAG, agentes, APIs em FastAPI e extensões do Chrome, cada um com o caminho para conferir.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://dida0982.github.io/">
+<meta property="og:title" content="Guilherme Barros, desenvolvedor de IA aplicada e backend">
+<meta property="og:description" content="Sistemas de IA que mostram de onde tiram cada resposta. Projetos, código e contato.">
+<meta property="og:image" content="https://dida0982.github.io/prints/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dida0982.github.io/">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="videos/buraco-negro.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="pular" href="#projetos">Pular para os projetos</a>
+
+<header class="nav">
+<a class="nome" href="#topo">Guilherme Barros</a>
+<nav aria-label="Seções"><a href="#mapa">Trajetória</a><a href="#projetos">Projetos</a><a href="#formacao">Sobre</a><a href="#stack">Tecnologias</a><a href="#contato">Contato</a></nav>
+<button type="button" id="pausa" aria-pressed="false">Pausar vídeos</button>
+</header>
+
+<main>
+<!-- 1. Queda no buraco negro: a rolagem aproxima a câmera e abre o túnel por dentro da sombra -->
+<section class="queda" id="topo" aria-label="Apresentação">
+<div class="palco">
+<div class="bn" data-video="buraco-negro"><img src="videos/buraco-negro.webp" alt="" width="1600" height="900" fetchpriority="high"></div>
+<div class="apres">
+<h1><span>Guilherme</span><span>Barros</span></h1>
+<p class="papel">Desenvolvedor de IA aplicada e backend em Python, em Brasília.</p>
+<p class="acoes"><a class="btn cheio" href="#projetos">Ver os projetos</a><a class="btn" href="#contato">Falar comigo</a></p>
+</div>
+<div class="tunel">
+<div class="tv" data-video="travessia"><img src="videos/travessia.webp" alt="" width="1600" height="900"></div>
+<p class="frase">Construo sistemas de IA que mostram de onde tiram cada resposta.</p>
+</div>
+</div>
+</section>
+
+<!-- 2. Trajetória -->
+<section class="faixa" id="mapa" aria-labelledby="t-mapa">
+<h2 id="t-mapa">De 2024 até hoje</h2>
+<p class="intro">Cada ponto é um projeto, na data dos seus commits. Toque em um para abrir.</p>
+<div class="rola" tabindex="0" role="region" aria-label="Mapa da trajetória, role para o lado"><div class="mapa">{{mapa}}</div></div>
+</section>
+
+<!-- 3. Projetos, com a cidade presa ao fundo -->
+<section class="cidade" id="projetos" aria-labelledby="t-proj">
+<div class="fundo" data-video="cidade"><img src="videos/cidade.webp" alt="" width="1600" height="900" loading="lazy"></div>
+<div class="sobre">
+<header><h2 id="t-proj">Projetos</h2><p>Três para começar. Em cada um: o que é, qual foi a minha parte e onde conferir.</p></header>
+{{casos}}
+</div>
+</section>
+
+<section class="faixa lista" aria-labelledby="t-outros">
+<h2 id="t-outros">Os outros {{restantes}}</h2>
+<div class="itens">
+{{outros}}
+</div>
+</section>
+
+<!-- 4. Quem sou -->
+<section class="quem" id="formacao" aria-labelledby="t-quem">
+<div class="capacete" data-video="astronauta"><img src="videos/astronauta.webp" alt="" width="1600" height="900" loading="lazy"></div>
+<div class="bio">
+<h2 id="t-quem">Quem está no capacete</h2>
+<div class="eu"><img src="img/guilherme.webp" alt="Foto de Guilherme Barros" width="112" height="112" loading="lazy"><p>Trabalho com RAG que cita as fontes, agentes que conferem uns aos outros e APIs em FastAPI. Hoje sou residente em IA no Instituto Eldorado com a Universidade de Brasília.</p></div>
+<dl>
+<div><dt>Residência em IA Brasília, turma 2</dt><dd>Instituto Eldorado com a UnB (Lab Livre), em andamento. Projetos em equipe com RAG, agentes e avaliação de modelos.</dd></div>
+<div><dt>Engenharia de Software</dt><dd>IESB, em andamento</dd></div>
+<div><dt>Análise e Desenvolvimento de Sistemas</dt><dd>IESB, concluído</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="faixa" id="stack" aria-labelledby="t-stack">
+<h2 id="t-stack">Tecnologias que aparecem no meu código</h2>
+<p class="intro">Só entra aqui o que está nos projetos desta página.</p>
+<div class="grupos">
+{{tecnologias}}
+</div>
+</section>
+
+<!-- 5. Chegada -->
+<section class="lua" id="contato" aria-labelledby="t-cont">
+<div class="fundo" data-video="lua"><img src="videos/lua.webp" alt="" width="1600" height="900" loading="lazy"></div>
+<div class="fala">
+<h2 id="t-cont">Vamos conversar?</h2>
+<p>Procuro vaga de desenvolvedor de IA aplicada, backend Python ou full stack, em Brasília ou remota.</p>
+<ul>
+<li><a class="btn cheio" href="mailto:dida0982@gmail.com">dida0982@gmail.com</a></li>
+<li><a class="btn" href="https://www.linkedin.com/in/guilherme-barros-6a0369209">LinkedIn</a></li>
+<li><a class="btn" href="https://github.com/dida0982">GitHub</a></li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer class="faixa pe">
+<p>Datas, autores e número de commits vêm do histórico do Git de cada repositório, conferido em dezembro de 2026. Uso o Claude como par de programação em boa parte dos projetos, inclusive nesta página, e os commits registram essa coautoria.</p>
+<p>Os vídeos de fundo não são de minha autoria. A cidade é do jogo Cyberpunk 2077, da CD PROJEKT RED. Esta página não tem ligação com a empresa nem aprovação dela. Detalhes em <a href="https://github.com/dida0982/dida0982.github.io/blob/main/CREDITOS.md">créditos</a>. Veja também <a href="https://github.com/dida0982/dida0982.github.io/blob/main/docs/PASSO-A-PASSO.md">como esta página foi feita</a>.</p>
+</footer>
+
+<script src="js/cena.js" defer></script>
+</body>
+</html>
