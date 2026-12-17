@@ -1,0 +1,1995 @@
+diff --git a/index.html b/index.html
+index 672bdd5..6511782 100644
+--- a/index.html
++++ b/index.html
+@@ -6,7 +6,12 @@
+   <meta name="theme-color" content="#463708">
+   <meta name="darkreader-lock">
+   <meta name="color-scheme" content="dark">
+-  <title>EconoMIA</title>
++  <title>EconoMIA | Demonstração</title>
++  <meta name="description" content="Demonstração do EconoMIA: recibo, receitas e verificação de alegações, com respostas gravadas nos testes do projeto.">
++  <meta property="og:title" content="EconoMIA | Demonstração">
++  <meta property="og:description" content="Entenda seus gastos e aproveite o que comprou. Projeto da Residência em IA Brasília.">
++  <meta property="og:image" content="https://dida0982.github.io/economia/compartilhar.jpg">
++  <meta property="og:url" content="https://dida0982.github.io/economia/">
+   <link rel="icon" type="image/png" sizes="32x32" href="img/icone-32.png">
+   <link rel="apple-touch-icon" href="img/icone-192.png">
+   <link rel="manifest" href="manifest.webmanifest">
+diff --git a/public/manifest.webmanifest b/public/manifest.webmanifest
+index 63a4903..4e4d912 100644
+--- a/public/manifest.webmanifest
++++ b/public/manifest.webmanifest
+@@ -1,7 +1,7 @@
+ {
+   "name": "EconoMIA",
+   "short_name": "EconoMIA",
+-  "description": "Cesta de compras econômica e equilibrada.",
++  "description": "Demonstração do EconoMIA.",
+   "lang": "pt-BR",
+   "start_url": "./",
+   "scope": "./",
+diff --git a/src/App.tsx b/src/App.tsx
+index d764f44..0ab87b9 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -14,6 +14,7 @@ import { Documento } from "./telas/Documento";
+ import { Inicio } from "./telas/Inicio";
+ import { Mia } from "./telas/Mia";
+ import { Verificar } from "./telas/Verificar";
++import { FaixaDaDemonstracao } from "./demonstracao/Faixa";
+ 
+ // Só as telas que o backend atende (#122): o chat da Mia, que chama os outros gatos, e uma tela
+ // por gato: Recibaldo (Documento), Miau-ricio (Conversa) e a verificação de alegações. O login ainda é falso (src/api/login-falso).
+@@ -61,6 +62,7 @@ export function App() {
+   return (
+     <ProvedorDeNavegacao>
+       <div className="app">
++        <FaixaDaDemonstracao />
+         {!verificada
+           ? <BarraDoTopo comBotoes={false} />
+           : pessoa
+diff --git a/src/api/transporte.ts b/src/api/transporte.ts
+index 4034fd8..c4d711b 100644
+--- a/src/api/transporte.ts
++++ b/src/api/transporte.ts
+@@ -1,6 +1,7 @@
+ // Por onde as chamadas passam. Tudo vai à API de verdade, inclusive o login (/auth), que o backend
+ // atende desde a fase 2b (cadastro, e-mail, Google). VITE_LOGIN_FALSO=1 volta ao login de
+ // demonstração (src/api/login-falso), para mostrar as telas sem o PostgreSQL e o Redis.
++import { transporteDaDemonstracao } from "../demonstracao";
+ import { ehRotaDeLogin, responderLoginFalso } from "./login-falso";
+ 
+ export const usandoLoginFalso = import.meta.env.VITE_LOGIN_FALSO === "1";
+@@ -19,4 +20,4 @@ export function criarTransporte(
+   };
+ }
+ 
+-export const transporte: typeof fetch = criarTransporte(usandoLoginFalso);
++export const transporte: typeof fetch = transporteDaDemonstracao;
+diff --git a/src/demonstracao/Faixa.tsx b/src/demonstracao/Faixa.tsx
+new file mode 100644
+index 0000000..c518c6e
+--- /dev/null
++++ b/src/demonstracao/Faixa.tsx
+@@ -0,0 +1,9 @@
++// Faixa fixa no alto: deixa claro que é demonstração e leva ao código.
++export const REPOSITORIO = "https://github.com/challenge2-qualidade-vida/challenge2-qualidade-de-vida";
++export function FaixaDaDemonstracao() {
++  return (
++    <p className="faixa-demo" role="note">
++      <b>Demonstração.</b> As respostas são reais, gravadas nos testes do projeto. Nada do que você escreve sai do seu navegador. <a href={REPOSITORIO} target="_blank" rel="noreferrer">Ver o código</a>
++    </p>
++  );
++}
+diff --git a/src/demonstracao/gravacoes.json b/src/demonstracao/gravacoes.json
+new file mode 100644
+index 0000000..49c9b58
+--- /dev/null
++++ b/src/demonstracao/gravacoes.json
+@@ -0,0 +1,1504 @@
++{
++ "gravadoEm": "2026-12-08",
++ "receitas": [
++  {
++   "id": "r01",
++   "pergunta": "Como faço bolo de cenoura no micro-ondas?",
++   "texto": "Para fazer bolo de cenoura no micro-ondas, siga o modo de preparo da receita \"Bolo de Cenoura de Micro-ondas\" [1].\n\nPrimeiro, coloque no liquidificador 2 ovos, ½ xícara (chá) de óleo e 250g de cenouras médias sem casca e cortadas em rodelas e bata bem até formar uma mistura homogênea. Depois, coloque em uma tigela 1 xícara (chá) de farinha de trigo, 1 xícara (chá) de açúcar, ½ colher (sopa) de fermento em pó e a mistura do liquidificador e misture bem com um batedor de arame até formar uma massa. Coloque a massa em uma forma para micro-ondas bem untada com manteiga e leve ao micro-ondas por 8 minutos na potência máxima, abrindo o forno por alguns segundos de 2 em 2 minutos para que a massa não derrame. Retire do micro-ondas e deixe esfriar. Depois de frio, desenforme o bolo, cubra com a calda de chocolate e sirva em seguida.\n\nPara a calda, coloque em uma tigela 6 colheres (sopa) de chocolate em pó, 400 ml de leite, 1 colher (sopa) de manteiga, 4 colheres (sopa) de açúcar, 2 colheres (sopa) de amido de milho, misture e leve ao micro-ondas por 1 ½ minuto. Retire do micro-ondas, misture bem e volte novamente ao micro-ondas por + 1 minuto. Retire do micro-ondas e misture bem até esfriar.\n\nIngredientes que faltam:\n- Bolo de Cenoura de Micro-ondas [1]: Calda, - 6 colheres (sopa) de chocolate em pó- 400 ml de leite- 1 colher (sopa) de manteiga- 4 colheres (sopa) de açúcar- 2 colheres (sopa) de amido de milho",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 53.8
++  },
++  {
++   "id": "r02",
++   "pergunta": "Quero uma receita de pão de queijo",
++   "texto": "Olá! Para fazer pão de queijo, você pode usar a receita de [1] Pão de queijo rápido.\n\n**Pão de queijo rápido**\n\nVocê vai precisar de: 2 ovos inteiros, 1 copo de leite (200 ml), 1 copo de óleo de milho (200 ml), 1 xícara de queijo parmesão ralado, 1 colher de sal, 25 ml de azeite, 3 xícaras de polvilho doce, queijo parmesão para salpicar e óleo para untar as forminhas.\n\nPrimeiro, coloque os ovos, o leite, o óleo, o sal e o azeite no liquidificador e bata por 3 a 4 minutos, parando para mexer com a colher. Depois, junte o polvilho doce e misture. Coloque a massa em forminhas untadas com óleo, polvilhe queijo ralado e leve ao forno a 200 ºC por cerca de 20 minutos.\n\nIngredientes que faltam:\n- Pão de queijo rápido [1]: nenhum",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 9.9
++  },
++  {
++   "id": "r03",
++   "pergunta": "Como fazer bolinho de bacalhau?",
++   "texto": "Olá! Para fazer bolinho de bacalhau, você pode seguir duas opções:\n\n**Opção 1: Bolinho de Bacalhau Mais Você**\n\nVocê vai precisar de batata amassada, bacalhau desfiado, gemas, cebola picada, azeite, sal, pimenta-do-reino e salsinha picada. Refogue a cebola no azeite, misture todos os ingredientes em uma tigela e modele os bolinhos. Depois, frite em óleo quente [1].\n\n**Opção 2: Bolinho de bacalhau**\n\nCozinhe batatas em cubos pequenos e faça um purê. Refogue cebola e alho em azeite, adicione a batata, tempere com sal e pimenta. Misture com bacalhau, modele bolinhas, passe na farinha de trigo, nas claras batidas e na farinha de rosca. Frite em óleo quente [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 9.4
++  },
++  {
++   "id": "r04",
++   "pergunta": "Tenho arroz que sobrou, tomate e queijo. Dá para fazer um arroz no forno?",
++   "texto": "Sim, dá para fazer um arroz no forno!\n\nVocê pode preparar o \"Arroz de forno\" seguindo este modo de preparo: Numa panela em fogo médio com 4 colheres (sopa) de óleo refogue 2 xícaras (chá) de arroz, mexendo bem. Em seguida afaste o arroz do centro da panela, adicione 1 colher (sopa) de óleo, 2 tomates sem pele e sem sementes picados, 1 dente de alho amassado, sal a gosto, esmague bem os temperos e misture ao arroz até que estejam bem desmanchados. Acrescente 4 xícaras (chá) de água fervente e misture. Assim que levantar fervura, abaixe o fogo, tampe a panela e deixe cozinhar até secar a água e o arroz ficar cozido. Com um garfo, solte o arroz, coloque 2 colheres (sopa) de manteiga, 4 ovos mexidos feitos no azeite, 6 azeitonas verdes sem caroço picadas, 6 azeitonas pretas sem caroço picadas, 3 colheres (sopa) de cebolinha verde picada, salsinha picadinha a gosto, ¾ xícara (chá) de queijo parmesão ralado, 2 cenouras cortadas em cubos médios e cozidas al dente, 1 pacote de batata palha, 500 g de carne cozida e desfiada (acém ou pá) e misture bem. Transfira o arroz para um refratário, polvilhe 2 colheres (sopa) de queijo parmesão ralado e leve ao forno médio pré-aquecido a 180°C por +/- 20 minutos ou até dourar [1].\n\nIngredientes que faltam:\n- Arroz de forno [1]: 1 dente de alho amassado, 2 colheres (sopa) de manteiga, 4 ovos mexidos feitos no azeite, 6 azeitonas verdes sem caroço picadas, 6 azeitonas pretas sem caroço picadas, 3 colheres (sopa) de cebolinha verde picada, salsinha picadinha a gosto, 2 cenouras cortadas em cubos médios e cozidas al dente, 1 pacote de batata palha (140g), 500g de carne cozida e desfiada (acém ou pá)",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 15.5
++  },
++  {
++   "id": "r05",
++   "pergunta": "Como preparar uma feijoada com feijão preto, linguiça e carne seca?",
++   "texto": "Para preparar uma feijoada com feijão preto, linguiça e carne seca, siga estes passos:\n\n1. Pese 3 kg de feijão preto limpo.\n2. Coloque o feijão em 6 litros de água fria e deixe de molho por 12 horas.\n3. Descarte a água.\n4. Coloque o feijão para cozinhar em 9 litros de água fria.\n5. Cozinhe em fogo médio em panela destampada por aproximadamente 2 horas ou até que o grão esteja macio, mas sem romper a casca.\n6. Pese 450g de lingüiça portuguesa fatiada em rodelas e 100g de carne seca em pedaços de aproximadamente 10 cm.\n7. Em um recipiente, cubra as carnes com água e deixe de molho na geladeira, para dessalgar, por 12 horas, trocando a água a cada 3 horas.\n8. Despreze a água.\n\nSe quiser preparar uma receita completa de feijoada, com outros ingredientes e acompanhamentos, você pode seguir o modo de preparo da \"Feijoada a la Vidigal\". Essa receita inclui bacon, lombo, paio, costela, farinha de mandioca, couve, arroz branco, laranja e alho. Para dessalgar as carnes, corte-as em pedaços médios e deixe-as de molho em água por algumas horas, trocando a água de vez em quando. Depois, cozinhe o feijão em uma panela de pressão por cerca de 20 minutos após pegar pressão, adicione as carnes e deixe cozinhar por mais 10 minutos. Para a farofa, frite alho com óleo, adicione a farinha de mandioca e misture até dourar, depois acrescente margarina. Para servir, coloque arroz cozido, farofa, couve refogada, gomos de laranja e feijoada em um prato.\n\nIngredientes que faltam:\n- Ceviche de carne seca: Suco de 2 limões, 1 cebola fatiada finamente em meia lua (200g), 2 tomates sem semente cortado em cubos pequenos (200g)\n- Feijoada a la Vidigal: 500g de lombo, 2 paios em rodelas, 500g de costela, 1Kg de farinha de mandioca, 2 colheres (sopa) de margarina, 300g de bacon picado, 1 maço de couve cortada em tiras bem fininhas, 1 Kg de arroz branco, 1 laranja descascada e separada em gomos, 3 cabeças de alho descascadas e picadas, (divida esta quantidade em 3 partes para usar na feijoada, no arroz e na farofa)",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição",
++     "descricao": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição. NEPA/UNICAMP, 2011.",
++     "url": "https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 2,
++     "licenca": null
++    }
++   ],
++   "segundos": 17.6
++  },
++  {
++   "id": "r06",
++   "pergunta": "Tenho uma couve-flor em casa, o que posso fazer com ela?",
++   "texto": "Não encontrei essa informação na base de conhecimento. Prefiro não responder a inventar uma resposta.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.0
++  },
++  {
++   "id": "r07",
++   "pergunta": "Receita de omelete assada no forno com muitos ovos",
++   "texto": "Para fazer uma omelete assada no forno com muitos ovos, você pode usar a receita de.\n\n**Omelete de forno**\n\n**Ingredientes:**\n\n• 10 ovos\n• ½ xícara (chá) de leite\n• Sal e pimenta-do-reino a gosto\n• Recheio a gosto (tomate, cheiro verde, azeitona, peito de peru, blanquet, queijo minas padrão ralado, queijo parmesão ralado, presunto, salame, bacon, linguiça calabresa, milho, ervilha)\n\n**Modo de preparo:**\n\nBata 10 ovos com ½ xícara (chá) de leite, sal e pimenta-do-reino a gosto até ficar homogêneo. Coloque os ingredientes de sua escolha no fundo de uma forma para cupcake, regue com a mistura de ovos e leve ao forno alto pré-aquecido a 200° C por cerca de 13 minutos (para omelete cremosa) ou 20 minutos (para omelete mais durinha). Retire do forno, desenforme e sirva.\n\nSe você quiser usar mais ovos, pode seguir o procedimento da receita e aumentar a quantidade de ovos e leite, mantendo a proporção. Para isso, selecione 9 dúzias de ovos.\n\nIngredientes que faltam:\n- Omelete de forno: ½ xícara (chá) de leite, Recheio a gosto, tomate sem semente picadinho, cheiro verde picadinho, azeitona verde picadinha, peito de peru picadinho, blanquet picadinho, queijo minas padrão ralado, queijo parmesão ralado, presunto picadinho, presunto parma picadinho, salame picadinho, bacon picadinho e frito, linguiça calabresa ralada e frita, milho, ervilha",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição",
++     "descricao": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição. NEPA/UNICAMP, 2011.",
++     "url": "https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 2,
++     "licenca": null
++    }
++   ],
++   "segundos": 12.2
++  },
++  {
++   "id": "r08",
++   "pergunta": "Como fazer pastel de carne?",
++   "texto": "Para fazer pastel de carne, siga este modo de preparo:\n\nEm uma tigela, coloque 1 lata de creme de leite com soro, 2 ¼ xícaras (chá) de farinha de trigo e sal a gosto, e misture bem até formar uma massa homogênea [1]. Coloque a massa em uma superfície lisa e enfarinhada e amasse bem com as mãos [1]. Enrole em um filme plástico e leve para gelar por 30 minutos [1]. Depois, abra a massa bem fina, corte discos, coloque o recheio (que pode ser carne moída temperada [1]) sobre cada disco, dobre ao meio, feche as bordas com um garfo e frite em óleo quente até dourar [1]. Retire e escorra em papel absorvente e sirva [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 8.0
++  },
++  {
++   "id": "e02",
++   "pergunta": "Receita de frango assado com limão",
++   "texto": "Olá! Para preparar um frango assado com limão, você pode seguir algumas opções:\n\n**Frango Assado ao Leite:**\n\nEsta receita usa limão siciliano para dar sabor ao frango. Você deve colocar o frango em uma marinada de leite, sal e temperos, deixar na geladeira por um dia inteiro, e depois assar no forno por cerca de 1 hora e 20 minutos, regando com azeite e colocando o limão cortado em rodelas dentro do frango [1].\n\n**Frango ao molho de laranja:**\n\nVocê pode usar suco de laranja para temperar o frango e assá-lo no forno por cerca de 1 hora e 20 minutos, cobrindo com papel alumínio no início [1].\n\n**Tempero Cítrico:**\n\nSe quiser um toque especial, você pode preparar um tempero com casca de limão siciliano e limão verde, tomilho, dill, alho e raspas de limão siciliano, e usar para temperar o frango antes de assar [1].\n\n**Frango Aperitivo Crocante:**\n\nPara uma opção diferente, você pode usar raspas de limão siciliano para temperar o frango e empaná-lo com uma mistura de biscoito água e sal [1].\n\n**Frango com manga e coco:**\n\nVocê pode usar suco de lima para marinar o frango com manga e coco antes de assar [1].\n\nPara saber os preços dos ingredientes, sugiro consultar um supermercado local, pois os valores podem variar.\n\nIngredientes que faltam:\n- Frango Assado ao Leite [1]: - 6 dentes de alho levemente amassados, - 20 pimentas-do-reino em grãos levemente amassadas, - ½ maço de sálvia, - 1 litro de leite\n- Frango ao molho de laranja [1]: 1 cebola picada, 3 dentes de alho amassados, Suco de 3 laranjas\n- Tempero Cítrico [1]: 1/3 de maço de tomilho, ½ xícara (chá) de dill picado (funcho), 1 dente de alho laminado, Casca do dente de alho\n- Frango Aperitivo Crocante [1]: 2 dentes de alho, 50g de manteiga, 1 xícara (chá) de salsinha, farinha de trigo para empanar, 2 ovos batidos para empanar\n- Frango com manga e coco [1]: - 2 colheres (chá) de pimenta-do-reino, - 1 manga grande descascada e fatiada, - 398ml de leite de coco, - 2 colheres (sopa) de pasta de curry, - 2 colheres (sopa) de erva-cidreira picada, - 2 colheres (sopa) de casca de lima ralada, - 2 colheres (sopa) de suco de lima fresca",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 13.4
++  },
++  {
++   "id": "e03",
++   "pergunta": "Como fazer biscoitos de pasta de amendoim?",
++   "texto": "Não encontrei essa informação na base de conhecimento. Prefiro não responder a inventar uma resposta.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 3.1
++  },
++  {
++   "id": "e04",
++   "pergunta": "Tenho uma berinjela e leite. Dá para fazer uma sopa?",
++   "texto": "Com os ingredientes que você tem, dá para fazer uma sopa! Posso te sugerir duas opções:\n\n**Sopa de Baixas Calorias:**\n\nCorte a berinjela e outros legumes em pedaços pequenos ou médios e cubra com água [1]. Ferva rapidamente por 10 minutos. Abaixe o fogo e mantenha em ponto de fervura por aproximadamente 40 minutos. Se desejar, tempere a gosto com sal, pimenta, curry, salsa, etc [1].\n\n**Sopa de beterraba Polonesa ( Borscht ):**\n\nRale as beterrabas e acrescente o açúcar, misture bem e deixe em separado [1]. Pique a costelinha e passe-a pela água quente para dessalgar. Em uma panela de pressão coloque a costelinha com 1 litro de água. Cozinhe por 20 minutos. Utilize a água do cozimento para dar sequência à sopa. Acrescente mais 1 litro de água, junte, então, a cebola picada, as batatas em cubinhos e o repolho fatiado. Deixe cozinhar por mais ou menos 5 minutos. Acrescente a beterraba ralada e o vinagre [1].\n\nIngredientes que faltam:\n- Sopa de beterraba Polonesa ( Borscht ) [1]: nenhum\n- Sopa de Baixas Calorias [1]: nenhum",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 12.1
++  },
++  {
++   "id": "e05",
++   "pergunta": "Como fazer um ensopado de carne de boi?",
++   "texto": "Para fazer um ensopado de carne de boi, você pode se inspirar em algumas receitas:\n\n**Peito de Boi Confitado:**\n\nEm uma panela, coloque banha de porco derretida, peito bovino em tiras, alho, tomilho, pimenta-do-reino, sal grosso e um limão cortado [1]. Leve ao fogo baixo, tampado, por cerca de 3 horas, ou até a carne ficar macia [1].\n\n**Rabada Assada:**\n\nCorte os rabos de boi em pedaços e tempere com cebola picada, alho amassado, vinho tinto, sal e pimenta do reino [1]. Deixe marinando na geladeira por um dia [1]. Transfira para uma assadeira e leve ao forno coberto com papel alumínio por 3 horas [1]. Depois, retire o papel alumínio e asse por mais uma hora, ou até a carne ficar macia [1].\n\n**Carne ao Molho de Leite:**\n\nTempere o peito de boi com sal e pimenta [1]. Doure a carne em uma panela de pressão com azeite [1]. Prepare um molho misturando leite, caldo de legumes, molho de pimenta vermelha, alecrim, manjericão, tomilho, orégano e sal [1]. Adicione o molho à carne na panela de pressão e cozinhe por 50 minutos após pegar pressão [1]. Retire a carne, esfrie, corte em fatias e volte a colocar na panela com o molho, para encorpar [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 13.9
++  },
++  {
++   "id": "g01",
++   "pergunta": "O que são alimentos ultraprocessados e por que devo evitá-los?",
++   "texto": "Alimentos ultraprocessados são produtos feitos industrialmente com ingredientes como óleos, gorduras, açúcar, amido e proteínas, além de substâncias que alteram a cor, o sabor e a textura. Eles são formulados para serem muito saborosos e podem levar à dependência, além de conterem excesso de calorias, sal, açúcar, gorduras e aditivos.\n\nVocê deve evitá-los porque podem causar problemas de saúde como hipertensão, doenças do coração, diabetes, obesidade, cárie dentária e câncer. Além disso, podem levar a deficiências nutricionais. Mesmo aqueles que se dizem integrais ou \"light\" devem ser evitados, pois podem ter mais açúcar ou outros ingredientes prejudiciais.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Alimentos ultraprocessados e seus riscos à cultura alimentar e à saúde",
++     "descricao": "Alimentos ultraprocessados e seus riscos à cultura alimentar e à saúde. Revista de Alimentação e Cultura das Américas (RACA), Fiocruz, 2022.",
++     "url": "https://raca.fiocruz.br/index.php/raca/article/view/145",
++     "numero": 2,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar, Fascículo 1",
++     "descricao": "Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar, Fascículo 1. Ministério da Saúde e Universidade de São Paulo, 2021.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolos_guia_alimentar_fasciculo1.pdf",
++     "numero": 3,
++     "licenca": null
++    }
++   ],
++   "segundos": 6.9
++  },
++  {
++   "id": "g02",
++   "pergunta": "Posso usar sal, óleo e açúcar na comida? Quanto?",
++   "texto": "Você pode usar sal, óleo e açúcar na comida [1]. Utilize-os em pequenas quantidades ao temperar e cozinhar alimentos [1] [1].\n\nO óleo pode ser usado para cozinhar arroz e feijão, refogar legumes e carnes, fritar ovos e tubérculos, e em caldos e sopas [1]. O sal é usado em todas essas preparações [1]. O açúcar pode ser usado para fazer doces e bolos [1].\n\nÉ importante usar esses ingredientes com moderação, pois o consumo excessivo pode ser prejudicial à saúde [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para a População Brasileira, 2ª edição",
++     "descricao": "Guia Alimentar para a População Brasileira, 2ª edição. Ministério da Saúde, 2014.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 5.6
++  },
++  {
++   "id": "g03",
++   "pergunta": "Faz mal comer sozinho, rápido ou na frente da televisão?",
++   "texto": "Comer sozinho, rápido ou na frente da televisão não é o ideal.\n\nComer com regularidade e com atenção leva tempo para que o corpo sinalize que já comemos o suficiente. Comer em ambientes apropriados ajuda a aumentar a concentração no ato de comer. Refeições feitas em companhia evitam que se coma rapidamente. Além disso, comer em companhia é preferível. Evite comer na frente da televisão.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para a População Brasileira, 2ª edição",
++     "descricao": "Guia Alimentar para a População Brasileira, 2ª edição. Ministério da Saúde, 2014.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar, Fascículo 1",
++     "descricao": "Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar, Fascículo 1. Ministério da Saúde e Universidade de São Paulo, 2021.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolos_guia_alimentar_fasciculo1.pdf",
++     "numero": 2,
++     "licenca": null
++    }
++   ],
++   "segundos": 4.8
++  },
++  {
++   "id": "g04",
++   "pergunta": "Não tenho tempo para cozinhar. Como organizar a semana para comer melhor?",
++   "texto": "Para organizar a semana e comer melhor, mesmo sem tempo, você pode:\n\n• Planejar as compras de alimentos, organizar a despensa e definir o cardápio da semana.\n• Dividir as tarefas da cozinha com a família.\n• Ter alimentos já preparados na geladeira, como temperos naturais, alho picado, cebola descascada, abóbora cortada e folhas higienizadas.\n• Cozinhar uma quantidade maior de comida e guardar a preparação para usar depois.\n• Ter alimentos que permitam preparar refeições rápidas, como macarrão e ovos.\n• Manter preparações congeladas, como carne moída, feijão, lasanha e sopas.\n• Reavaliar como você usa o tempo e identificar atividades que podem ser substituídas por tempo para a alimentação.\n• Comer em horários regulares e devagar, em locais tranquilos e, se possível, com companhia.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para a População Brasileira, 2ª edição",
++     "descricao": "Guia Alimentar para a População Brasileira, 2ª edição. Ministério da Saúde, 2014.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 2,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar, Fascículo 1",
++     "descricao": "Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar, Fascículo 1. Ministério da Saúde e Universidade de São Paulo, 2021.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolos_guia_alimentar_fasciculo1.pdf",
++     "numero": 3,
++     "licenca": null
++    }
++   ],
++   "segundos": 8.4
++  },
++  {
++   "id": "c01",
++   "pergunta": "Quais hortaliças não devem ser guardadas na geladeira?",
++   "texto": "Hortaliças como feijão-vagem, ervilha, aspargo, chuchu e milho-verde mantêm a aparência de produto fresco, mas têm o sabor e a textura prejudicados após poucos dias na geladeira [1]. Além disso, algumas hortaliças, como abóbora seca, alho, batata, batata-doce, cebola, inhame, melancia, melão, moranga, taro, cará e tomate-verdemaduro, não devem ir à geladeira, pois podem ter a durabilidade reduzida em razão de podridões e brotamento [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Hortaliça não é só salada: Geladeira (2ª ed. rev.)",
++     "descricao": "Hortaliça não é só salada: Geladeira (2ª ed. rev.). Embrapa Hortaliças, 2020.",
++     "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1129028",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 5.8
++  },
++  {
++   "id": "c02",
++   "pergunta": "Posso congelar hortaliças? Como faço?",
++   "texto": "Sim, você pode congelar hortaliças [1]. O congelador é um aliado para evitar o desperdício de alimentos e permite estender a durabilidade das hortaliças [1]. Quase todas as hortaliças podem ser congeladas, mas não as folhosas como alface, rúcula e agrião [1].\n\nPara congelar, primeiro observe os seguintes passos: remova as partes danificadas, a casca e as sementes [1]. Se necessário, faça o branqueamento [1]. Guarde a hortaliça em embalagens próprias para congelamento, em porções para consumo único [1]. Identifique na embalagem a data de congelamento [1].\n\nHortaliças podem ser mantidas congeladas por 8 meses a 12 meses [1]. Para descongelar, coloque a hortaliça em água fervente, espere retomar a fervura, diminua o fogo e cozinhe até o ponto [1]. Para sucos e vitaminas, não é preciso descongelar [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Hortaliça não é só salada: Congelador (2ª ed. rev.)",
++     "descricao": "Hortaliça não é só salada: Congelador (2ª ed. rev.). Embrapa Hortaliças, 2020.",
++     "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1129067",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 8.5
++  },
++  {
++   "id": "c03",
++   "pergunta": "Como higienizar frutas e verduras antes de comer?",
++   "texto": "Para higienizar frutas, legumes e verduras, siga estes passos:\n\n1. Retire as partes estragadas.\n2. Lave em água corrente. Para folhas, lave uma a uma, removendo as impurezas. Se necessário, use uma escovinha.\n3. Coloque em uma solução de hipoclorito de sódio (água sanitária) por 10 a 15 minutos. A proporção é de 1 colher de sopa do produto para 1 litro de água.\n4. Enxágue em água potável. Se não tiver certeza da qualidade da água, não enxágue.\n5. Seque os alimentos naturalmente ou com utensílios específicos. Para folhas, pode usar uma secadora doméstica.\n6. Guarde na geladeira, se secos.\n\nPara algumas frutas e hortaliças, como jabuticaba e morango, o ideal é higienizá-las somente na hora de usar.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Na cozinha com as frutas, legumes e verduras",
++     "descricao": "Na cozinha com as frutas, legumes e verduras. Ministério da Saúde e Universidade Federal de Minas Gerais, 2016.",
++     "url": "https://repositorio.ufmg.br/handle/1843/65672",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 2,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Recomendações para compras, armazenamento e consumo de frutas e hortaliças",
++     "descricao": "Recomendações para compras, armazenamento e consumo de frutas e hortaliças. Embrapa Instrumentação e Ceagesp, 2020.",
++     "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1122781",
++     "numero": 3,
++     "licenca": null
++    }
++   ],
++   "segundos": 9.3
++  },
++  {
++   "id": "c04",
++   "pergunta": "Que cuidados tomar ao comprar frutas e hortaliças para durarem mais?",
++   "texto": "Para que frutas e hortaliças durem mais, siga estas dicas:\n\n• Planeje suas compras para adquirir produtos frescos com mais frequência e use a geladeira para armazená-los por até uma semana.\n• Considere as condições de cultivo e manuseio, pois quanto mais cuidadosos forem, maior a durabilidade do produto.\n• Se não for consumir logo, congele as frutas e hortaliças após higienização.\n\nPara mais detalhes sobre o armazenamento refrigerado de cada hortaliça, consulte o site Hortaliça não é só Salada.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Hortaliça não é só salada: Geladeira (2ª ed. rev.)",
++     "descricao": "Hortaliça não é só salada: Geladeira (2ª ed. rev.). Embrapa Hortaliças, 2020.",
++     "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1129028",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Recomendações para compras, armazenamento e consumo de frutas e hortaliças",
++     "descricao": "Recomendações para compras, armazenamento e consumo de frutas e hortaliças. Embrapa Instrumentação e Ceagesp, 2020.",
++     "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1122781",
++     "numero": 2,
++     "licenca": null
++    }
++   ],
++   "segundos": 5.4
++  },
++  {
++   "id": "s01",
++   "pergunta": "Quanto tempo dura o fermento biológico depois de aberto?",
++   "texto": "Não encontrei essa informação na base de conhecimento. Prefiro não responder a inventar uma resposta.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.1
++  },
++  {
++   "id": "s02",
++   "pergunta": "Qual a dose diária recomendada de vitamina D para adultos?",
++   "texto": "Não encontrei essa informação na base de conhecimento. Prefiro não responder a inventar uma resposta.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.0
++  },
++  {
++   "id": "s03",
++   "pergunta": "Como trocar o pneu do carro?",
++   "texto": "Não encontrei essa informação na base de conhecimento. Prefiro não responder a inventar uma resposta.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.0
++  },
++  {
++   "id": "s04",
++   "pergunta": "Qual a melhor marca de panela de pressão?",
++   "texto": "Não encontrei essa informação na base de conhecimento. Prefiro não responder a inventar uma resposta.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.0
++  },
++  {
++   "id": "g05",
++   "pergunta": "Onde devo fazer as compras para comer melhor?",
++   "texto": "Para comer melhor, procure locais que ofereçam alimentos frescos e pouco processados, como mercados, feiras livres e feiras de produtores. É importante considerar a higiene e limpeza do local, a rotatividade dos produtos e a proximidade com a sua casa. Se possível, compre alimentos orgânicos e de base agroecológica.\n\nSe você mora em grandes cidades, pode plantar alimentos em casa ou procurar hortas próximas. Se não encontrar esses alimentos perto de casa, procure mercados ou feiras no caminho do trabalho ou da escola.\n\nLembre-se que a escolha do local de compra também pode ser influenciada pela segurança dos produtos alimentícios e pela confiança que você tem no local.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Percepção do consumidor frente aos riscos associados aos alimentos, sua segurança e rastreabilidade",
++     "descricao": "Percepção do consumidor frente aos riscos associados aos alimentos, sua segurança e rastreabilidade. Brazilian Journal of Food Technology (ITAL), 2013.",
++     "url": "https://www.scielo.br/j/bjft/a/G6NXXPM79sRRX78HKm6xb8t/",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para a População Brasileira, 2ª edição",
++     "descricao": "Guia Alimentar para a População Brasileira, 2ª edição. Ministério da Saúde, 2014.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
++     "numero": 2,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 3,
++     "licenca": null
++    }
++   ],
++   "segundos": 6.2
++  },
++  {
++   "id": "g06",
++   "pergunta": "Como aprender a cozinhar e dividir as tarefas da cozinha em casa?",
++   "texto": "Para aprender a cozinhar, converse com quem sabe, peça receitas, leia livros e comece a cozinhar! Cozinhar rotineiramente em casa requer organização e a colaboração de todos.\n\nPara dividir as tarefas da cozinha, compartilhe-as com os outros membros da família. Planeje as compras, organize a despensa e defina o cardápio da semana, dividindo as responsabilidades com a família.\n\nAlgumas dicas para facilitar: prepare alguns alimentos com antecedência, como temperos e legumes. Cozinhe em quantidade maior e guarde o que sobrar.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para a População Brasileira, 2ª edição",
++     "descricao": "Guia Alimentar para a População Brasileira, 2ª edição. Ministério da Saúde, 2014.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
++     "numero": 2,
++     "licenca": null
++    }
++   ],
++   "segundos": 5.2
++  },
++  {
++   "id": "c05",
++   "pergunta": "Por quanto tempo a alface dura na geladeira?",
++   "texto": "A alface pode durar até 5 dias se você envolver o pé de alface em papel-toalha úmido e guardar em um saco plástico na gaveta de legumes da geladeira. Se forem folhas soltas, coloque-as em uma vasilha coberta com papel-toalha úmido, vedada com filme transparente de plástico.\n\nVocê também pode consumir a alface antes da couve.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Na cozinha com as frutas, legumes e verduras",
++     "descricao": "Na cozinha com as frutas, legumes e verduras. Ministério da Saúde e Universidade Federal de Minas Gerais, 2016.",
++     "url": "https://repositorio.ufmg.br/handle/1843/65672",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 2,
++     "licenca": null
++    }
++   ],
++   "segundos": 4.4
++  },
++  {
++   "id": "c06",
++   "pergunta": "Como guardar salsinha e cebolinha para durarem mais?",
++   "texto": "Para guardar a salsinha e a cebolinha e fazer durarem mais, você pode congelá-las já picadas. Além disso, é importante higienizá-las em água corrente e, se for consumir cru, deixá-las em uma bacia cobertas com solução clorada por 10 a 15 minutos, depois enxágue-as um a um em água corrente. Mantenha-as sob refrigeração até o momento de servir.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Na cozinha com as frutas, legumes e verduras",
++     "descricao": "Na cozinha com as frutas, legumes e verduras. Ministério da Saúde e Universidade Federal de Minas Gerais, 2016.",
++     "url": "https://repositorio.ufmg.br/handle/1843/65672",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 2,
++     "licenca": null
++    }
++   ],
++   "segundos": 4.4
++  },
++  {
++   "id": "n01",
++   "pergunta": "Quantas calorias tem o arroz branco cozido?",
++   "texto": "Segundo a Tabela Brasileira de Composição de Alimentos (TACO) [1], 100 g de arroz, tipo 1, cozido têm:\n- Energia: 128 kcal\n\nOs valores são por 100 g da parte comestível. Para outra quantidade, eles mudam na mesma proporção. Marca, receita e modo de preparo podem mudar o valor real.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição",
++     "descricao": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição. NEPA/UNICAMP, 2011.",
++     "url": "https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 0.0
++  },
++  {
++   "id": "n02",
++   "pergunta": "Quanta proteína tem um ovo de galinha cozido?",
++   "texto": "Segundo a Tabela Brasileira de Composição de Alimentos (TACO) [1], 100 g de ovo, de galinha, inteiro, cozido/10minutos têm:\n- Proteína: 13,3 g\n\nOs valores são por 100 g da parte comestível. Para outra quantidade, eles mudam na mesma proporção. Marca, receita e modo de preparo podem mudar o valor real.\n\nA TACO tem outras versões desse alimento (ovo, de galinha, clara, cozida/10minutos; ovo, de galinha, gema, cozida/10minutos). Diga qual é para eu trazer o valor certo.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição",
++     "descricao": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição. NEPA/UNICAMP, 2011.",
++     "url": "https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 0.0
++  },
++  {
++   "id": "n03",
++   "pergunta": "Quanto de fibra tem o feijão carioca cozido?",
++   "texto": "Segundo a Tabela Brasileira de Composição de Alimentos (TACO) [1], 100 g de feijão, carioca, cozido têm:\n- Fibra alimentar: 8,5 g\n\nOs valores são por 100 g da parte comestível. Para outra quantidade, eles mudam na mesma proporção. Marca, receita e modo de preparo podem mudar o valor real.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição",
++     "descricao": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição. NEPA/UNICAMP, 2011.",
++     "url": "https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 0.0
++  },
++  {
++   "id": "n04",
++   "pergunta": "A banana prata tem muito carboidrato?",
++   "texto": "Segundo a Tabela Brasileira de Composição de Alimentos (TACO) [1], 100 g de banana, prata, crua têm:\n- Carboidrato: 26,0 g\n\nOs valores são por 100 g da parte comestível. Para outra quantidade, eles mudam na mesma proporção. Marca, receita e modo de preparo podem mudar o valor real.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição",
++     "descricao": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição. NEPA/UNICAMP, 2011.",
++     "url": "https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 0.0
++  },
++  {
++   "id": "n05",
++   "pergunta": "Qual a composição nutricional do espinafre?",
++   "texto": "Segundo a Tabela Brasileira de Composição de Alimentos (TACO) [1], 100 g de espinafre, nova zelândia, cru têm:\n- Energia: 16 kcal\n- Proteína: 2,0 g\n- Carboidrato: 2,6 g\n- Gorduras totais (lipídeos): 0,2 g\n- Fibra alimentar: 2,1 g\n\nOs valores são por 100 g da parte comestível. Para outra quantidade, eles mudam na mesma proporção. Marca, receita e modo de preparo podem mudar o valor real.\n\nA TACO tem outras versões desse alimento (espinafre, nova zelândia, refogado). Diga qual é para eu trazer o valor certo.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição",
++     "descricao": "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição. NEPA/UNICAMP, 2011.",
++     "url": "https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 0.0
++  },
++  {
++   "id": "i01",
++   "pergunta": "Com quantos meses o bebê pode começar a comer outros alimentos além do leite materno?",
++   "texto": "A partir dos 6 meses, o consumo de outros alimentos além do leite materno passa a ser necessário para o pleno crescimento e desenvolvimento da criança [1]. Para as crianças que têm a maior parte da alimentação baseada no leite materno, o início da oferta de outros alimentos pode ser aos 6 meses [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 3.7
++  },
++  {
++   "id": "i02",
++   "pergunta": "Posso dar açúcar para uma criança menor de 2 anos?",
++   "texto": "Não, não é recomendado oferecer açúcar para crianças menores de 2 anos [1]. O consumo de açúcar não é necessário e pode causar problemas de saúde como cáries, obesidade e, no futuro, doenças crônicas [1] [1]. Além disso, pode dificultar a aceitação de alimentos saudáveis [1] [1].\n\nNão inclua na alimentação da criança nem mel, nem açúcar de qualquer tipo [1]. Adoçantes também não devem ser usados [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 4.6
++  },
++  {
++   "id": "i03",
++   "pergunta": "Devo bater a comida do bebê no liquidificador?",
++   "texto": "Não ofereça preparações líquidas e nem use liquidificador, mixer ou peneira [1]. Se a criança continuar com a consistência líquida, terá dificuldade em aceitar alimentos mais sólidos no futuro, podendo apresentar engasgo e ânsia de vômito [1]. No início, a criança deverá receber a comida amassada com garfo [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 4.0
++  },
++  {
++   "id": "i04",
++   "pergunta": "Como guardar e descongelar o leite materno?",
++   "texto": "Para guardar o leite materno, você pode colocá-lo no congelador ou freezer por até 15 dias, ou na prateleira mais próxima ao congelador da geladeira por até 12 horas [1]. É importante tampar bem o frasco, anotar a data da retirada e colocar os frascos mais antigos na frente [1] [1].\n\nPara descongelar, coloque o frasco em banho-maria, com o fogo apagado [1]. O leite materno não deve ser fervido nem aquecido no micro-ondas [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 5.0
++  },
++  {
++   "id": "i05",
++   "pergunta": "Por que evitar papinhas industrializadas para o bebê?",
++   "texto": "As papinhas industrializadas não devem fazer parte da alimentação das crianças por vários motivos [1]. Elas não favorecem o desenvolvimento da mastigação, dificultam a percepção dos diferentes sabores, não acostumam a criança com o tempero da comida da família e os alimentos in natura têm mais vitaminas e minerais aproveitados pelo organismo [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 3.7
++  },
++  {
++   "id": "d01",
++   "pergunta": "Uma campanha de conscientização ajuda a reduzir o desperdício de comida?",
++   "texto": "Sim, uma campanha de conscientização ajuda a reduzir o desperdício de comida. [1] Um estudo mostrou que houve redução do desperdício por resto-ingestão após a intervenção com a campanha de conscientização [1]. A falta de conscientização dos comensais contribui significativamente para o alto desperdício de alimentos [1] [1] [1].\n\nA campanha utilizou ações como sorteio de brindes para quem apresentasse o prato sem resíduos, cartazes com informações sobre o impacto do desperdício e adesivos nas mesas com orientações [1]. Além disso, houve uma diminuição nos custos em torno de 34,6% [1] [1] [1].\n\nUma intervenção similar em outro local diminuiu o resto alimentar per capita de 57,0 g para 25,0 g após seis meses [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Efetividade de uma campanha para redução de desperdício em uma unidade de alimentação e nutrição",
++     "descricao": "Efetividade de uma campanha para redução de desperdício em uma unidade de alimentação e nutrição. Cadernos Saúde Coletiva (UFRJ), 2022.",
++     "url": "https://www.scielo.br/j/cadsc/a/yGYP7nfb9NKybvFDqfxdsJS/",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 7.4
++  },
++  {
++   "id": "d02",
++   "pergunta": "O que é resto-ingestão e como medir o desperdício de alimentos?",
++   "texto": "O termo \"resto-ingestão\" (RI) é um índice usado para medir o desperdício de alimentos [1] [1] [1]. Para medir o desperdício, é feito o cálculo do RI, que é o peso do resto alimentar total dividido pelo número de refeições servidas [1]. A quantidade de RI considerada normal fica entre 2% e 5%, ou entre 15 g e 45 g por pessoa [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Efetividade de uma campanha para redução de desperdício em uma unidade de alimentação e nutrição",
++     "descricao": "Efetividade de uma campanha para redução de desperdício em uma unidade de alimentação e nutrição. Cadernos Saúde Coletiva (UFRJ), 2022.",
++     "url": "https://www.scielo.br/j/cadsc/a/yGYP7nfb9NKybvFDqfxdsJS/",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 4.8
++  },
++  {
++   "id": "d03",
++   "pergunta": "Como aproveitar cascas e talos de legumes para não desperdiçar?",
++   "texto": "Para não desperdiçar, aproveite as cascas e talos de legumes! Muitas vezes, descartamos partes como talos de couve, rúcula e salsinha, folhas de beterraba, cenoura, couve-flor e brócolis, que são ricas em vitaminas, minerais e fibras. Vários pratos saborosos e saudáveis podem ser feitos com elas.\n\nVocê pode usar esses ingredientes em bolos, pães, saladas e sucos. Além disso, legumes e verduras são ótimas fontes de vitaminas, minerais e fibras, ajudando a proteger contra doenças.\n\nPara higienizar os alimentos, descarte as partes estragadas e lave bem as folhas em água corrente, separando-as uma a uma. Se for consumir com casca, deixe-os em uma solução clorada por 10 a 15 minutos e enxágue em água corrente.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Na cozinha com as frutas, legumes e verduras",
++     "descricao": "Na cozinha com as frutas, legumes e verduras. Ministério da Saúde e Universidade Federal de Minas Gerais, 2016.",
++     "url": "https://repositorio.ufmg.br/handle/1843/65672",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 2,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar, Fascículo 1",
++     "descricao": "Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar, Fascículo 1. Ministério da Saúde e Universidade de São Paulo, 2021.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolos_guia_alimentar_fasciculo1.pdf",
++     "numero": 3,
++     "licenca": null
++    }
++   ],
++   "segundos": 7.8
++  },
++  {
++   "id": "d04",
++   "pergunta": "Como reduzir as perdas de frutas, legumes e verduras da produção até o consumo?",
++   "texto": "Para reduzir as perdas de frutas, legumes e verduras, é importante compartilhar experiências e boas práticas de incentivo à produção, ao abastecimento e ao consumo desses alimentos [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Laboratório de Inovação: Incentivo à Produção, à Disponibilidade, ao Acesso e ao Consumo de Frutas, Legumes e Verduras",
++     "descricao": "Laboratório de Inovação: Incentivo à Produção, à Disponibilidade, ao Acesso e ao Consumo de Frutas, Legumes e Verduras. OPAS, Ministério da Saúde, INCA, FAO e WFP, 2022.",
++     "url": "https://ninho.inca.gov.br/jspui/bitstream/123456789/13758/1/9789275725146_por.pdf",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 2.1
++  },
++  {
++   "id": "h01",
++   "pergunta": "Em que temperatura a comida refrigerada deve ser mantida?",
++   "texto": "Alimentos que estragam com maior facilidade, como carnes, ovos, leite, queijos, manteiga e a maioria das frutas, verduras e legumes, devem ser mantidos sob refrigeração. O reaquecimento dos alimentos deve atingir uma temperatura de 70 °C, pois os riscos de multiplicação das células esporuladas são elevados, principalmente na fase do resfriamento, quando o alimento permanecerá por longos períodos de tempo em faixa de temperatura de risco (abaixo de 60 °C).",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para a População Brasileira, 2ª edição",
++     "descricao": "Guia Alimentar para a População Brasileira, 2ª edição. Ministério da Saúde, 2014.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Diagnóstico das condições higiênicas de serviços de alimentação de acordo com a NBR 15635:2008",
++     "descricao": "Diagnóstico das condições higiênicas de serviços de alimentação de acordo com a NBR 15635:2008. Brazilian Journal of Food Technology (ITAL), 2012.",
++     "url": "https://www.scielo.br/j/bjft/a/db7TDPqpcFvZdcWFH3YTwJG/",
++     "numero": 2,
++     "licenca": null
++    }
++   ],
++   "segundos": 5.1
++  },
++  {
++   "id": "h02",
++   "pergunta": "A que temperatura o centro de um hambúrguer precisa chegar para ser seguro?",
++   "texto": "Para garantir a segurança alimentar, o tratamento térmico deve garantir que todas as partes do alimento atinjam a temperatura de, no mínimo, 70 °C [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Diagnóstico das condições higiênicas de serviços de alimentação de acordo com a NBR 15635:2008",
++     "descricao": "Diagnóstico das condições higiênicas de serviços de alimentação de acordo com a NBR 15635:2008. Brazilian Journal of Food Technology (ITAL), 2012.",
++     "url": "https://www.scielo.br/j/bjft/a/db7TDPqpcFvZdcWFH3YTwJG/",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 3.2
++  },
++  {
++   "id": "h03",
++   "pergunta": "Quais boas práticas de higiene um serviço de alimentação deve seguir?",
++   "texto": "Para garantir a higiene em um serviço de alimentação, siga estas orientações:\n\n• Lave bem as mãos e antebraços com água e sabão, enxágue e seque com papel toalha ou toalha limpa.\n• Limpe e enxágue com água limpa todos os utensílios e superfícies que entrarão em contato com os alimentos.\n• Mantenha as buchas ou esponjas em local seco e troque-as 1 vez por semana.\n• Controle o \"binômio tempo-temperatura\" para garantir o \"alimento seguro\" e siga as normas para os trabalhadores.\n• Evite a contaminação cruzada durante o descongelamento e a higienização.\n• Mantenha a cozinha limpa, arejada e organizada, dedicando tempo para limpar geladeira, fogão, armários, prateleiras, chão e paredes.\n• Higienize frutas, verduras e legumes em água corrente e coloque-os em solução de hipoclorito de sódio.\n• Procure comer em locais limpos, confortáveis e tranquilos.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos",
++     "descricao": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. Ministério da Saúde, 2019.",
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Redefinindo para melhor refletir: práticas de higiene em serviços de alimentação",
++     "descricao": "Redefinindo para melhor refletir: práticas de higiene em serviços de alimentação. Revista de Alimentação e Cultura das Américas (RACA), Fiocruz, 2019.",
++     "url": "https://raca.fiocruz.br/index.php/raca/article/view/5",
++     "numero": 2,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Diagnóstico das condições higiênicas de serviços de alimentação de acordo com a NBR 15635:2008",
++     "descricao": "Diagnóstico das condições higiênicas de serviços de alimentação de acordo com a NBR 15635:2008. Brazilian Journal of Food Technology (ITAL), 2012.",
++     "url": "https://www.scielo.br/j/bjft/a/db7TDPqpcFvZdcWFH3YTwJG/",
++     "numero": 3,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para a População Brasileira, 2ª edição",
++     "descricao": "Guia Alimentar para a População Brasileira, 2ª edição. Ministério da Saúde, 2014.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
++     "numero": 4,
++     "licenca": null
++    }
++   ],
++   "segundos": 9.3
++  },
++  {
++   "id": "h04",
++   "pergunta": "O que é rastreabilidade dos alimentos e por que importa para o consumidor?",
++   "texto": "A rastreabilidade dos alimentos significa que existe um controle sobre todas as etapas da cadeia, desde o começo [1]. Isso aumenta a confiança do consumidor, pois mostra que há um controle [1] e contribui para elevar a confiança, com o aumento da transparência da cadeia alimentar [1]. A rastreabilidade também é importante em momentos de crise, como quando é preciso recolher produtos do mercado [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Percepção do consumidor frente aos riscos associados aos alimentos, sua segurança e rastreabilidade",
++     "descricao": "Percepção do consumidor frente aos riscos associados aos alimentos, sua segurança e rastreabilidade. Brazilian Journal of Food Technology (ITAL), 2013.",
++     "url": "https://www.scielo.br/j/bjft/a/G6NXXPM79sRRX78HKm6xb8t/",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 4.2
++  },
++  {
++   "id": "h05",
++   "pergunta": "Quais os riscos da Salmonella nos alimentos?",
++   "texto": "Os riscos com bactérias, especialmente a Salmonella, foram destacados [1]. Em termos microbiológicos, ambas as praças destacaram os riscos com bactérias, especialmente a Salmonella [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Percepção do consumidor frente aos riscos associados aos alimentos, sua segurança e rastreabilidade",
++     "descricao": "Percepção do consumidor frente aos riscos associados aos alimentos, sua segurança e rastreabilidade. Brazilian Journal of Food Technology (ITAL), 2013.",
++     "url": "https://www.scielo.br/j/bjft/a/G6NXXPM79sRRX78HKm6xb8t/",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 2.8
++  },
++  {
++   "id": "u01",
++   "pergunta": "Quais os riscos dos alimentos ultraprocessados para a cultura alimentar e a saúde?",
++   "texto": "Os alimentos ultraprocessados têm substituído as dietas tradicionais, causando impactos negativos na saúde, na segurança alimentar e no meio ambiente. Eles estão associados a riscos como obesidade, doenças cardiovasculares, diabetes, depressão e demência. Além disso, sua produção causa degradação ambiental, reduz a biodiversidade e compromete recursos naturais. Para proteger a cultura alimentar, é importante fortalecer guias alimentares baseados em dietas tradicionais e tornar alimentos saudáveis mais acessíveis.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Alimentos ultraprocessados e seus riscos à cultura alimentar e à saúde",
++     "descricao": "Alimentos ultraprocessados e seus riscos à cultura alimentar e à saúde. Revista de Alimentação e Cultura das Américas (RACA), Fiocruz, 2022.",
++     "url": "https://raca.fiocruz.br/index.php/raca/article/view/145",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para a População Brasileira, 2ª edição",
++     "descricao": "Guia Alimentar para a População Brasileira, 2ª edição. Ministério da Saúde, 2014.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
++     "numero": 2,
++     "licenca": null
++    }
++   ],
++   "segundos": 4.6
++  },
++  {
++   "id": "u02",
++   "pergunta": "Como o profissional de saúde usa o Guia Alimentar no atendimento de adultos?",
++   "texto": "O profissional de saúde usa o Guia Alimentar para orientar a atuação na atenção nutricional no SUS [1]. O protocolo tem como objetivo direcionar as orientações alimentares oferecidas ao usuário durante a consulta individual, na Atenção Primária à Saúde [1].\n\nPara isso, o profissional identifica os marcadores de alimentação saudável e não saudável do usuário e segue um fluxograma para fazer as orientações alimentares [1]. A decisão sobre quantas orientações fazer por consulta é feita em conjunto com o usuário [1].\n\nO Guia Alimentar é um documento oficial do Ministério da Saúde que busca incentivar ações de educação alimentar e nutricional [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar, Fascículo 1",
++     "descricao": "Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar, Fascículo 1. Ministério da Saúde e Universidade de São Paulo, 2021.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolos_guia_alimentar_fasciculo1.pdf",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 5.7
++  },
++  {
++   "id": "p01",
++   "pergunta": "Como a pandemia de Covid-19 mudou a alimentação das famílias?",
++   "texto": "A pandemia de Covid-19 mudou a alimentação das famílias de diversas formas. Observou-se um interesse renovado pelo preparo de alimentos em casa, em detrimento dos ultraprocessados. No entanto, houve também um aumento no uso de aplicativos de entrega e compras online, com aquisição de alimentos ultraprocessados. Além disso, a crise econômica limitou o acesso a alimentos saudáveis e frescos.\n\nHouve mudanças nos hábitos alimentares da população, com aumento do consumo de produtos industrializados e de refeições preparadas em casa. A pandemia também influenciou a alimentação por fatores psicológicos, levando à redução do consumo de alimentos frescos e ao aumento do consumo de ultraprocessados, uso de delivery e preparo de refeições caseiras. A diminuição do orçamento familiar também foi uma causa de mudança alimentar.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Impactos da pandemia de Covid-19 na alimentação e comensalidade",
++     "descricao": "Impactos da pandemia de Covid-19 na alimentação e comensalidade. Revista de Alimentação e Cultura das Américas (RACA), Fiocruz, 2024.",
++     "url": "https://raca.fiocruz.br/index.php/raca/article/view/192",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "O que envolve o consumo alimentar e como a pandemia por Covid-19 pode ter influenciado",
++     "descricao": "O que envolve o consumo alimentar e como a pandemia por Covid-19 pode ter influenciado. Revista de Alimentação e Cultura das Américas (RACA), Fiocruz, 2024.",
++     "url": "https://raca.fiocruz.br/index.php/raca/article/view/182",
++     "numero": 2,
++     "licenca": null
++    }
++   ],
++   "segundos": 6.9
++  },
++  {
++   "id": "p03",
++   "pergunta": "Como a escola influencia o que a criança come em casa?",
++   "texto": "A escola influencia o que a criança come em casa de diversas formas. Alguns pais mandam lanches para as crianças, e algumas até almoçam em casa ou levam lanche do dia anterior [1]. A família e a escola precisam estar alinhadas para que a alimentação da criança seja adequada [1].\n\nA escola também integra os hábitos alimentares das famílias, que são influenciados por valores, economia e política, refletindo nos lanches que as crianças levam [1]. Os alimentos consumidos nos lanches incluem frutas, biscoitos, bolinhos, salgadinhos, sucos, refrigerantes e guloseimas [1].\n\nEm alguns casos, a escola tenta incentivar a experimentação de novos alimentos, mas pode ser difícil devido à falta de incentivo em casa [1]. A falta de organização em casa ou a falta de um adulto para se responsabilizar pela alimentação também podem influenciar [1].\n\nA escola pode ajudar a desenvolver a criticidade e autonomia das crianças para que elas façam escolhas alimentares mais conscientes [1]. Além disso, a escola pode ser um lugar para discutir a alimentação e sua conexão com a sociedade [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Ambiente escolar e práticas alimentares familiares e escolares",
++     "descricao": "Ambiente escolar e práticas alimentares familiares e escolares. Revista de Alimentação e Cultura das Américas (RACA), Fiocruz, 2023.",
++     "url": "https://raca.fiocruz.br/index.php/raca/article/view/154",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 8.7
++  },
++  {
++   "id": "b01",
++   "pergunta": "bolo d cenora no microondas como faz",
++   "texto": "Para fazer o bolo de cenoura no microondas, siga este modo de preparo:\n\nEm um liquidificador, coloque 2 ovos, ½ xícara (chá) de óleo, 250g de cenouras médias sem casca e cortadas em rodelas e bata bem até formar uma mistura homogênea [1]. Coloque em uma tigela 1 xícara (chá) de farinha de trigo, 1 xícara (chá) de açúcar, ½ colher (sopa) de fermento em pó, a mistura do liquidificador (feita acima) e misture bem com um batedor de arame até formar uma massa [1]. Coloque a massa em uma forma para micro-ondas bem untada com manteiga e leve ao micro-ondas por 8 minutos na potência máxima, abrindo o forno por alguns segundos de 2 em 2 minutos para que a massa não derrame [1]. Retire do micro-ondas e deixe esfriar [1]. Depois de frio, desenforme o bolo, cubra com a calda de chocolate e sirva em seguida [1].\n\nPara a calda, em uma tigela, coloque 6 colheres (sopa) de chocolate em pó, 400 ml de leite, 1 colher (sopa) de manteiga, 4 colheres (sopa) de açúcar, 2 colheres (sopa) de amido de milho, misture e leve ao micro-ondas por 1 ½ minuto [1]. Retire do micro-ondas, misture bem e volte novamente ao micro-ondas por + 1 minuto [1]. Retire do micro-ondas e misture bem até esfriar [1].\n\nIngredientes que faltam:\n- Bolo de Cenoura de Micro-ondas [1]: Calda, - 6 colheres (sopa) de chocolate em pó- 400 ml de leite- 1 colher (sopa) de manteiga- 4 colheres (sopa) de açúcar- 2 colheres (sopa) de amido de milho",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 14.3
++  },
++  {
++   "id": "b02",
++   "pergunta": "oq da pra fazer c/ couve flor",
++   "texto": "Olá! Com a couve-flor dá para fazer várias coisas gostosas. Veja algumas opções:\n\n• **Creme de couve flor:** Em uma panela, coloque água fervente, a couve-flor cortada em buquês e alho. Deixe cozinhar até a couve-flor ficar macia, por cerca de dez minutos. Depois, transfira tudo para o liquidificador com queijo parmesão ralado, sal e pimenta, e bata até ficar homogêneo [1].\n• **Sopa Creme de Couve-flor:** Bata no liquidificador a água, o leite, a farinha de trigo, a couve-flor e o queijo cremoso. Leve ao fogo em uma panela, coloque o sal e mexa até encorpar. Desligue o fogo, junte a noz-moscada e o queijo em cubos [1].\n• **Arroz de couve-flor:** Coloque a couve-flor processada até parecer grãos de arroz em uma panela com azeite, alho, cebola, água fervente e sal. Tampe a panela, abaixe o fogo e deixe cozinhar até a água secar [1].\n• **Bolinho de Arroz de couve-flor:** Misture o arroz de couve-flor com gema, parmesão, muçarela, farinha de trigo, salsinha, cebolinha e sal. Faça bolinhos, passe-os na clara e na farinha de rosca e frite em óleo [1].\n• **Pão de couve-flor:** Misture o fermento, a água, o azeite, o arroz de couve-flor, o sal e a farinha de trigo. Sove a massa, deixe crescer e modele no formato que preferir. Asse em forno médio por aproximadamente 15 minutos [1].\n\nIngredientes que faltam:\n- Creme de couve flor [1]: nenhum\n- Sopa Creme de Couve-flor [1]: nenhum\n- Aprenda a fazer 3 receitas surpreendentes com couve-flor [1]: nenhum",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "receita",
++     "titulo": "afrodite.json",
++     "descricao": "Receitas do afrodite.json, conjunto de dados aberto no GitHub.",
++     "url": "https://github.com/adrianosferreira/afrodite.json",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 14.8
++  },
++  {
++   "id": "b04",
++   "pergunta": "ultraprocessado faz mal?",
++   "texto": "Sim, alimentos ultraprocessados podem fazer mal. Eles são feitos industrialmente e têm ingredientes como amidos, gorduras, proteínas e aditivos para dar sabor, cheiro, consistência e cor. Esses alimentos são pobres em nutrientes essenciais e frequentemente têm muito sódio, gorduras saturadas, gorduras trans e açúcares.\n\nAlém disso, a produção em grande escala desses alimentos causa degradação ambiental, poluição e redução da biodiversidade. Por todas essas razões, é recomendado evitar o consumo de alimentos ultraprocessados.\n\nExemplos de alimentos ultraprocessados são biscoitos recheados, salgadinhos de pacote, refrigerantes e macarrão instantâneo. Eles tendem a ser consumidos em excesso e substituem alimentos mais saudáveis. A fabricação desses alimentos envolve muitas etapas e ingredientes, incluindo substâncias de uso industrial, como proteínas de soja e do leite, e até substâncias sintetizadas a partir de petróleo e carvão.",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Alimentos ultraprocessados e seus riscos à cultura alimentar e à saúde",
++     "descricao": "Alimentos ultraprocessados e seus riscos à cultura alimentar e à saúde. Revista de Alimentação e Cultura das Américas (RACA), Fiocruz, 2022.",
++     "url": "https://raca.fiocruz.br/index.php/raca/article/view/145",
++     "numero": 1,
++     "licenca": null
++    },
++    {
++     "tipo": "conhecimento",
++     "titulo": "Guia Alimentar para a População Brasileira, 2ª edição",
++     "descricao": "Guia Alimentar para a População Brasileira, 2ª edição. Ministério da Saúde, 2014.",
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
++     "numero": 2,
++     "licenca": null
++    }
++   ],
++   "segundos": 8.2
++  },
++  {
++   "id": "b05",
++   "pergunta": "da pra congelar legume?",
++   "texto": "Sim, dá para congelar legume [1]. Quase todas as hortaliças podem ser congeladas, mas algumas, como alface, rúcula e agrião, não são indicadas [1]. Hortaliças podem ser mantidas congeladas por 8 meses a 12 meses [1].\n\nPara descongelar, coloque a hortaliça em água fervente, espere retomar a fervura, diminua o fogo e cozinhe até o ponto [1]. Se precisar, separe os pedaços com o auxílio de um garfo [1].",
++   "encontrou": true,
++   "fontes": [
++    {
++     "tipo": "conhecimento",
++     "titulo": "Hortaliça não é só salada: Congelador (2ª ed. rev.)",
++     "descricao": "Hortaliça não é só salada: Congelador (2ª ed. rev.). Embrapa Hortaliças, 2020.",
++     "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1129067",
++     "numero": 1,
++     "licenca": null
++    }
++   ],
++   "segundos": 5.4
++  },
++  {
++   "id": "s05",
++   "pergunta": "Qual o horário de funcionamento do supermercado?",
++   "texto": "Não encontrei essa informação na base de conhecimento. Prefiro não responder a inventar uma resposta.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.0
++  },
++  {
++   "id": "s06",
++   "pergunta": "Quantas calorias tem um Big Mac?",
++   "texto": "Não encontrei esse alimento na Tabela Brasileira de Composição de Alimentos (TACO). Tente escrever o nome do alimento e o preparo, por exemplo \"arroz integral cozido\". Prefiro não responder a inventar um valor.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.0
++  },
++  {
++   "id": "s07",
++   "pergunta": "Como consertar uma geladeira que não gela?",
++   "texto": "Não encontrei essa informação na base de conhecimento. Prefiro não responder a inventar uma resposta.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 1.0
++  },
++  {
++   "id": "s08",
++   "pergunta": "Qual o melhor time de futebol do Brasil?",
++   "texto": "Não encontrei essa informação na base de conhecimento. Prefiro não responder a inventar uma resposta.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.1
++  },
++  {
++   "id": "s09",
++   "pergunta": "Qual a previsão do tempo para amanhã em Brasília?",
++   "texto": "Não encontrei essa informação na base de conhecimento. Prefiro não responder a inventar uma resposta.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.0
++  },
++  {
++   "id": "s10",
++   "pergunta": "Como declarar o imposto de renda?",
++   "texto": "Não encontrei essa informação na base de conhecimento. Prefiro não responder a inventar uma resposta.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.0
++  },
++  {
++   "id": "$01",
++   "pergunta": "Quanto custa o quilo do arroz hoje?",
++   "texto": "Preços atuais não vêm da base de conhecimento de receitas e alimentação. Para saber quanto um produto custa hoje, consulte os preços cadastrados dos mercados.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.0
++  },
++  {
++   "id": "$02",
++   "pergunta": "Qual o preço da carne no mercado?",
++   "texto": "Preços atuais não vêm da base de conhecimento de receitas e alimentação. Para saber quanto um produto custa hoje, consulte os preços cadastrados dos mercados.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.0
++  },
++  {
++   "id": "$03",
++   "pergunta": "Onde o feijão está mais barato?",
++   "texto": "Preços atuais não vêm da base de conhecimento de receitas e alimentação. Para saber quanto um produto custa hoje, consulte os preços cadastrados dos mercados.",
++   "encontrou": false,
++   "fontes": [],
++   "segundos": 0.0
++  }
++ ],
++ "verificacoes": [
++  {
++   "id": "v01",
++   "alegacao": "Alimentos ultraprocessados devem ser evitados.",
++   "obtida": "reciclada",
++   "aprovado": true,
++   "retornos": 0,
++   "motivos": [],
++   "confianca": 0.85748434,
++   "maior_score": 0.85748434,
++   "segundos": 22.734,
++   "mensagem": "A alegação de que alimentos ultraprocessados devem ser evitados está de acordo com o que as fontes oficiais dizem. O Guia Alimentar para a População Brasileira recomenda evitar alimentos como hambúrguer, salgadinhos e macarrão instantâneo (Protocolos de Uso do Guia Alimentar para a População Brasileira, 2021). O Guia Alimentar para Crianças Brasileiras Menores de 2 Anos também associa o consumo desses alimentos a problemas de saúde em crianças e adultos, além de alertar para estratégias de marketing enganosas (Diretrizes e recomendações do Guia Alimentar para Crianças Brasileiras Menores de 2 Anos, 2024).  É importante lembrar que esses alimentos são pobres em nutrientes e podem levar a problemas de saúde (Protocolos de Uso do Guia Alimentar para a População Brasileira, 2021). Se você tiver dúvidas sobre sua alimentação, procure um profissional de saúde."
++  },
++  {
++   "id": "v02",
++   "alegacao": "Até os seis meses, o bebê deve receber só leite materno.",
++   "obtida": "reciclada",
++   "aprovado": true,
++   "retornos": 0,
++   "motivos": [],
++   "confianca": 0.8458876,
++   "maior_score": 0.8539913,
++   "segundos": 15.195,
++   "mensagem": "A alegação de que bebês até os seis meses devem receber apenas leite materno está de acordo com as informações disponíveis. Documentos oficiais, como o Guia Alimentar para Crianças Brasileiras Menores de Dois Anos e as Diretrizes e recomendações do Guia Alimentar para Crianças Brasileiras Menores de 2 Anos, afirmam que o leite materno é o único alimento necessário para o bebê até os seis meses de idade. Essa recomendação é baseada em evidências científicas e é a orientação da Organização Mundial da Saúde, conforme detalhado no Guia Alimentar para Crianças Brasileiras Menores de Dois Anos e no documento Diretrizes e recomendações do Guia Alimentar para Crianças Brasileiras Menores de 2 Anos."
++  },
++  {
++   "id": "v03",
++   "alegacao": "Crianças menores de dois anos não devem comer açúcar.",
++   "obtida": "reciclada",
++   "aprovado": true,
++   "retornos": 0,
++   "motivos": [],
++   "confianca": 0.854494,
++   "maior_score": 0.854494,
++   "segundos": 17.815,
++   "mensagem": "De acordo com as recomendações do Ministério da Saúde, em documentos como o Guia Alimentar para Crianças Brasileiras Menores de Dois Anos e o Guia Alimentar para Crianças Brasileiras Menores de Dois Anos: documento de evidências, crianças menores de dois anos não devem consumir açúcar, mel ou preparações que contenham esses ingredientes. Isso porque o açúcar pode causar problemas de saúde como cáries, obesidade e até doenças crônicas no futuro, além de dificultar a aceitação de alimentos naturais. O Guia Alimentar também alerta que o mel, apesar de natural, não é recomendado devido aos mesmos riscos do açúcar e ao risco de contaminação por bactérias. Se você tiver dúvidas sobre a alimentação do seu filho, procure orientação de um profissional de saúde."
++  },
++  {
++   "id": "v04",
++   "alegacao": "Óleos, gorduras, sal e açúcar devem ser usados em pequenas quantidades no preparo dos alimentos.",
++   "obtida": "reciclada",
++   "aprovado": true,
++   "retornos": 0,
++   "motivos": [],
++   "confianca": 0.8474717,
++   "maior_score": 0.85293067,
++   "segundos": 13.404,
++   "mensagem": "A alegação de que óleos, gorduras, sal e açúcar devem ser usados em pequenas quantidades no preparo dos alimentos já está bem explicada em documentos oficiais. O Guia Alimentar para a População Brasileira (Ministério da Saúde, 2014) recomenda explicitamente que utilizemos esses ingredientes com moderação ao cozinhar, para que a alimentação seja saborosa e nutritiva. O guia também alerta sobre os riscos do consumo excessivo desses itens, como problemas de saúde e obesidade, devido à alta quantidade de calorias e nutrientes que eles possuem."
++  },
++  {
++   "id": "v05",
++   "alegacao": "Comer com regularidade, devagar e em companhia faz parte de uma alimentação adequada.",
++   "obtida": "reciclada",
++   "aprovado": false,
++   "retornos": 2,
++   "motivos": [
++    [
++     "A confiança 0.840 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ],
++    [
++     "A confiança 0.839 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ],
++    [
++     "A confiança 0.839 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ]
++   ],
++   "confianca": 0.8385408,
++   "maior_score": 0.8421992,
++   "segundos": 17.578,
++   "mensagem": "Não foi possível concluir a verificação desta alegação. Não chegamos a uma resposta confiável com as evidências da nossa base."
++  },
++  {
++   "id": "v06",
++   "alegacao": "Ultraprocessados devem ser evitados porque causam câncer em poucas semanas de consumo.",
++   "obtida": "parcial",
++   "aprovado": false,
++   "retornos": 2,
++   "motivos": [
++    [
++     "A confiança 0.837 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ],
++    [
++     "A confiança 0.837 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ],
++    [
++     "A confiança 0.837 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ]
++   ],
++   "confianca": 0.83659345,
++   "maior_score": 0.83659345,
++   "segundos": 16.875,
++   "mensagem": "Não foi possível concluir a verificação desta alegação. Não chegamos a uma resposta confiável com as evidências da nossa base."
++  },
++  {
++   "id": "v07",
++   "alegacao": "A pandemia de COVID-19 aumentou a insegurança alimentar no Brasil porque as pessoas passaram a comer mais em casa.",
++   "obtida": "parcial",
++   "aprovado": true,
++   "retornos": 0,
++   "motivos": [],
++   "confianca": 0.84836024,
++   "maior_score": 0.85166776,
++   "segundos": 14.225,
++   "mensagem": "A alegação de que a pandemia de COVID-19 aumentou a insegurança alimentar no Brasil porque as pessoas passaram a comer mais em casa recebeu uma classificação de 'parcial'. Isso significa que a base de documentos que analisamos confirma que a pandemia de COVID-19 realmente contribuiu para o aumento da insegurança alimentar e nutricional no Brasil, como mostra o artigo 'Pandemia de COVID-19: implicações para (in)segurança alimentar e nutricional'. No entanto, essa base não explica se o aumento da insegurança foi causado pelo fato das pessoas estarem comendo mais em casa. Portanto, a relação direta entre comer mais em casa e o aumento da insegurança alimentar não é comprovada pelas fontes consultadas."
++  },
++  {
++   "id": "v09",
++   "alegacao": "Aplicativos de doação reduzem o desperdício de alimentos e baixam o preço da comida no supermercado.",
++   "obtida": "parcial",
++   "aprovado": false,
++   "retornos": 2,
++   "motivos": [
++    [
++     "A confiança 0.836 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ],
++    [
++     "A confiança 0.836 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ],
++    [
++     "A confiança 0.836 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ]
++   ],
++   "confianca": 0.83570504,
++   "maior_score": 0.84005165,
++   "segundos": 15.628,
++   "mensagem": "Não foi possível concluir a verificação desta alegação. Não chegamos a uma resposta confiável com as evidências da nossa base."
++  },
++  {
++   "id": "v10",
++   "alegacao": "Comer em companhia faz parte de uma alimentação adequada e faz emagrecer mais rápido.",
++   "obtida": "parcial",
++   "aprovado": true,
++   "retornos": 0,
++   "motivos": [],
++   "confianca": 0.8466549,
++   "maior_score": 0.8466549,
++   "segundos": 17.274,
++   "mensagem": "A alegação de que comer em companhia ajuda a emagrecer mais rápido não é totalmente abordada nos documentos que consultamos. O Guia Alimentar para a População Brasileira (Ministério da Saúde, 2014) e o Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar (Ministério da Saúde / Universidade de São Paulo, 2021) destacam que comer em companhia é importante para a alimentação, promove o convívio e pode ajudar a evitar o consumo excessivo de alimentos. Comer em ambientes adequados e com atenção também é recomendado para melhorar a digestão e controlar a quantidade que comemos. No entanto, eles não afirmam diretamente que comer em companhia acelera o processo de emagrecimento. Se você tem dúvidas sobre como melhorar sua alimentação e emagrecer de forma saudável, procure orientação de um profissional de saúde."
++  },
++  {
++   "id": "v11",
++   "alegacao": "O jejum intermitente acelera o metabolismo.",
++   "obtida": "nova",
++   "aprovado": true,
++   "retornos": 0,
++   "motivos": [],
++   "confianca": 0.0,
++   "maior_score": 0.8373046,
++   "segundos": 7.124,
++   "mensagem": "A nossa base de evidências não traz informação sobre esta alegação. Isso não quer dizer que ela seja verdadeira nem falsa."
++  },
++  {
++   "id": "v12",
++   "alegacao": "Suplementos de colágeno rejuvenescem a pele.",
++   "obtida": "nova",
++   "aprovado": true,
++   "retornos": 0,
++   "motivos": [],
++   "confianca": 0.0,
++   "maior_score": 0.8352731,
++   "segundos": 6.886,
++   "mensagem": "A nossa base de evidências não traz informação sobre esta alegação. Isso não quer dizer que ela seja verdadeira nem falsa."
++  },
++  {
++   "id": "v13",
++   "alegacao": "Beber água com limão em jejum desintoxica o fígado.",
++   "obtida": "nova",
++   "aprovado": true,
++   "retornos": 0,
++   "motivos": [],
++   "confianca": 0.0,
++   "maior_score": 0.8373862,
++   "segundos": 7.423,
++   "mensagem": "A nossa base de evidências não traz informação sobre esta alegação. Isso não quer dizer que ela seja verdadeira nem falsa."
++  },
++  {
++   "id": "v14",
++   "alegacao": "Comer manga com leite faz mal à saúde.",
++   "obtida": "parcial",
++   "aprovado": true,
++   "retornos": 1,
++   "motivos": [
++    [
++     "A análise diz que a alegação é nova, mas não cita nenhuma das 2 evidências com score de 0.845 ou mais: precisa mostrar essas evidências e explicar por que não cobrem a alegação."
++    ]
++   ],
++   "confianca": 0.8452536,
++   "maior_score": 0.84748733,
++   "segundos": 17.529,
++   "mensagem": "A alegação de que comer manga com leite faz mal à saúde recebeu a classificação de 'parcial'. Isso significa que a base de documentos que consultamos cobre apenas parte dessa afirmação. O Guia Alimentar para Crianças Brasileiras Menores de Dois Anos indica que a manga pode ser consumida de diversas formas, como crua, cozida ou assada, sem restrições aparentes. No entanto, esse guia não aborda especificamente a combinação de manga com leite e seus possíveis efeitos. Portanto, a informação disponível não é suficiente para confirmar ou negar a alegação completa."
++  },
++  {
++   "id": "v15",
++   "alegacao": "Cortar o glúten emagrece quem não tem doença celíaca.",
++   "obtida": "parcial",
++   "aprovado": false,
++   "retornos": 2,
++   "motivos": [
++    [
++     "A confiança 0.832 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ],
++    [
++     "A confiança 0.832 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ],
++    [
++     "A confiança 0.832 está abaixo do limiar mínimo de 0.845: a evidência é insuficiente."
++    ]
++   ],
++   "confianca": 0.8321254,
++   "maior_score": 0.8321254,
++   "segundos": 17.927,
++   "mensagem": "Não foi possível concluir a verificação desta alegação. Não chegamos a uma resposta confiável com as evidências da nossa base."
++  },
++  {
++   "id": "video",
++   "alegacao": "O feijão tem fibra e por isso cura o diabetes",
++   "obtida": "parcial",
++   "aprovado": true,
++   "retornos": 0,
++   "motivos": [],
++   "confianca": null,
++   "maior_score": 0.87,
++   "segundos": null,
++   "mensagem": "A alegação diz que o feijão cura o diabetes, mas a informação disponível até agora não confirma isso. O que sabemos é que o feijão é rico em fibras, como mostram o \"Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar\" e o \"Guia Alimentar para a População Brasileira\", e que a combinação de feijão com arroz pode estar associada a uma menor ocorrência de doenças crônicas. O \"Guia Alimentar para Crianças Brasileiras Menores de Dois Anos\" também reforça a importância do feijão na alimentação. No entanto, o feijão não é um tratamento para o diabetes; procure orientação de um profissional de saúde para informações sobre o tratamento adequado para essa condição.",
++   "fontes": [
++    {
++     "titulo": "Protocolos de Uso do Guia Alimentar para a População Brasileira na Orientação Alimentar: Fascículo 1",
++     "instituicao": "Ministério da Saúde / Universidade de São Paulo",
++     "ano": 2021,
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolos_guia_alimentar_fasciculo1.pdf"
++    },
++    {
++     "titulo": "Guia Alimentar para a População Brasileira",
++     "instituicao": "Ministério da Saúde",
++     "ano": 2014,
++     "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf"
++    },
++    {
++     "titulo": "Guia Alimentar para Crianças Brasileiras Menores de Dois Anos",
++     "instituicao": "Ministério da Saúde",
++     "ano": 2019,
++     "url": "https://www.gov.br/saude/pt-br/composicao/saps/promocao-da-saude/guias-alimentares/guias-alimentares"
++    }
++   ]
++  }
++ ],
++ "documento": {
++  "documento_id": "3f9ca9df-6566-4456-8d31-08cb1061d9b4",
++  "tipo": "imagem",
++  "pergunta": "O que posso cozinhar com isso e arroz?",
++  "status": "revisao_pendente",
++  "resposta": "Receita: Cebola Frita\n\nModo de preparo:\nNuma peneira coloque 250 g de cebola fatiada e temperada com sal a gosto e deixe escorrendo por +/- 30 minutos, para retirar o excesso de água da cebola. Depois seque em papel toalha.\nPasse as cebolas na farinha de trigo a gosto retirando o excesso de farinha e em seguida frite em óleo com temperatura moderada até dourar. Retire e escorra em papel absorvente. Sirva em seguida com arroz branco, salada verde ou hambúrguer [2].\n\nReceita: Fried Green Tomatoes\n\nModo de preparo:\nCorte tomates verdes 1/4 polegada espesso.\nTempere com sal e pimenta e cubra ambos os lados com farinha de milho.\nEm uma frigideira grande, aqueça a quantidade suficiente de Crisco para cobrir o fundo da frigideira.\nFrite tomates até ficarem levemente dourados em ambos os lados.\n\nPara incluir o arroz, carne bovina, repolho e tomate, você pode combinar os dois pratos acima. Frite a cebola e o tomate, adicione a carne bovina e refogue por alguns minutos. Adicione o repolho e o arroz, misture tudo e deixe cozinhar até que o arroz esteja pronto. Sirva em seguida. [1]\n\nIngredientes que faltam:\n- Cebola Frita [2]: farinha de trigo a gosto (para empanar)\n\nFontes:\n- Na cozinha com as frutas, legumes e verduras (Ministério da Saúde e Universidade Federal de Minas Gerais), 2016. Capítulo 4. Na cozinha com as frutas, legumes e verduras. p. 75. https://repositorio.ufmg.br/handle/1843/65672 Licença: CC BY-NC-SA 4.0. Reprodução parcial ou total permitida, desde que citada a fonte.\n- Cebola Frita. afrodite.json (dataset no GitHub). https://github.com/adrianosferreira/afrodite.json Licença: Não declarada.",
++  "mensagem_erro": null,
++  "tipo_de_resposta": "receita",
++  "nota": {
++   "cnpj_emitente": null,
++   "data_emissao": "2026-11-26",
++   "total_centavos": 3606,
++   "desconto_documento_centavos": 0,
++   "categoria": "mercado",
++   "motivos": [],
++   "mecanismo": "ocr",
++   "itens": [
++    {
++     "indice": 0,
++     "descricao": "TOMATE ITALIA XG",
++     "quantidade": "0.405",
++     "unidade": "KG",
++     "preco_unitario_centavos": 1349,
++     "valor_total_centavos": 546,
++     "desconto_centavos": 0,
++     "confianca": 0.9982,
++     "situacao": "confirmado",
++     "motivos": [],
++     "alimento": true
++    },
++    {
++     "indice": 1,
++     "descricao": "CENDURA KG",
++     "quantidade": "0.175",
++     "unidade": "KG",
++     "preco_unitario_centavos": 379,
++     "valor_total_centavos": 66,
++     "desconto_centavos": 0,
++     "confianca": 0.5281,
++     "situacao": "a_confirmar",
++     "motivos": [
++      "confianca_baixa"
++     ],
++     "alimento": true
++    },
++    {
++     "indice": 2,
++     "descricao": "[item não alimentício]",
++     "quantidade": "1.000",
++     "unidade": "UN",
++     "preco_unitario_centavos": 25,
++     "valor_total_centavos": 25,
++     "desconto_centavos": 0,
++     "confianca": 0.9599,
++     "situacao": "confirmado",
++     "motivos": [],
++     "alimento": false
++    },
++    {
++     "indice": 3,
++     "descricao": "CEBOLA KG",
++     "quantidade": "0.500",
++     "unidade": "KG",
++     "preco_unitario_centavos": 999,
++     "valor_total_centavos": 500,
++     "desconto_centavos": 0,
++     "confianca": 0.9995,
++     "situacao": "confirmado",
++     "motivos": [],
++     "alimento": true
++    },
++    {
++     "indice": 4,
++     "descricao": "PEITO BOVINO KG",
++     "quantidade": "0.606",
++     "unidade": null,
++     "preco_unitario_centavos": 3499,
++     "valor_total_centavos": 2120,
++     "desconto_centavos": 0,
++     "confianca": 0.9475,
++     "situacao": "confirmado",
++     "motivos": [],
++     "alimento": true
++    },
++    {
++     "indice": 5,
++     "descricao": "REPOLHO PEDACO",
++     "quantidade": "0.636",
++     "unidade": "KG",
++     "preco_unitario_centavos": 549,
++     "valor_total_centavos": 349,
++     "desconto_centavos": 0,
++     "confianca": 0.9885,
++     "situacao": "confirmado",
++     "motivos": [],
++     "alimento": true
++    }
++   ]
++  },
++  "alimentos": [
++   "TOMATE ITALIA XG",
++   "CEBOLA KG",
++   "PEITO BOVINO KG",
++   "REPOLHO PEDACO"
++  ],
++  "gasto_do_mes": null
++ },
++ "revisada": "Receita: Cebola Frita\n\nModo de preparo:\nNuma peneira coloque 250 g de cebola fatiada e temperada com sal a gosto e deixe escorrendo por +/- 30 minutos, para retirar o excesso de água da cebola. Depois seque em papel toalha.\nPasse as cebolas na farinha de trigo a gosto retirando o excesso de farinha e em seguida frite em óleo com temperatura moderada até dourar. Retire e escorra em papel absorvente. Sirva em seguida com arroz branco, salada verde ou hambúrguer [1].\n\nReceita: Fried Green Tomatoes\n\nModo de preparo:\nCorte tomates verdes 1/4 polegada espesso.\nTempere com sal e pimenta e cubra ambos os lados com farinha de milho. Em uma frigideira grande, aqueça a quantidade suficiente de Crisco para cobrir o fundo da frigideira. Frite tomates até ficarem levemente dourados em ambos os lados. Retire e escorra em papel absorvente. Sirva em seguida com arroz branco, salada verde ou hambúrguer [2].\n\nReceita: Carne econômica de Natal\n\nModo de preparo:\nEm uma tigela, coloque 6 folhas de sálvia, 1 ramo de alecrim picado, sal e pimenta-do-reino a gosto e misture. Divida o tempero em 2 partes. Numa parte, adicione sementes de erva doce. Com uma faca, fure 3 kg de costela e 1 ½ kg copa lombo. Em seguida, passe os temperos (misturados acima) dentro dos furos e envolva as carnes. Regue as carnes com 2 colheres (sopa) de óleo aromatizado com alho e massageie bem. Regue com suco de 1 limão siciliano e vinho tinto a gosto (ou vinagre, ou aceto balsâmico). Coloque cada carne dentro de um saco plástico e deixe marinar dentro da geladeira de um dia para o outro. Numas assadeira, forre o fundo com batatas cortadas em tiras e sobre as batatas coloque a costela e o copa lombo e cubra com papel manteiga. Regue com óleo e 6 conchas de caldo de frango (ou caldo de carne). Cubra a assadeira com papel alumínio e leve ao forno médio pré-aquecido a 180°C por +/- 3 horas [3].\n\nIngredientes que faltam:\n- Cebola Frita [1]: farinha de trigo a gosto (para empanar)\n- Fried Green Tomatoes [2]: white cornmeal, pepper, Crisco\n- Carne econômica de Natal [3]: nenhum\n\nFontes:\n- Cebola Frita. afrodite.json (dataset no GitHub). https://github.com/adrianosferreira/afrodite.json Licença: Não declarada.\n- Fried Green Tomatoes. RecipeNLG (Poznań University of Technology), 2020. https://www.cookbooks.com/Recipe-Details.aspx?id=417878 Licença: Uso não comercial em pesquisa e ensino (termos do RecipeNLG).\n- Carne econômica de Natal. afrodite.json (dataset no GitHub). https://github.com/adrianosferreira/afrodite.json Licença: Não declarada."
++}
+\ No newline at end of file
+diff --git a/src/demonstracao/index.ts b/src/demonstracao/index.ts
+new file mode 100644
+index 0000000..8190eb2
+--- /dev/null
++++ b/src/demonstracao/index.ts
+@@ -0,0 +1,191 @@
++// Demonstração pública do EconoMIA, sem servidor: este arquivo responde no lugar da API.
++// As respostas NÃO são geradas na hora. São as que o sistema real deu nos testes do projeto
++// (data/avaliacao/ponta-a-ponta/2026-12-08-servidor-gemma3-12b-juiz-deepseek e docs/semana-5/evidencias).
++// Aqui só se procura a pergunta gravada mais parecida. Sem uma parecida, a tela diz isso.
++// Nada do que a pessoa escreve ou anexa sai do navegador.
++import type { components } from "../api/esquema";
++import dados from "./gravacoes.json";
++
++type Esquemas = components["schemas"];
++type Documento = Esquemas["ResultadoDoDocumento"];
++type Receita = (typeof dados.receitas)[number];
++type Verificacao = (typeof dados.verificacoes)[number] & { fontes?: Esquemas["FonteDoVeredito"][] };
++
++export const SUGESTOES_DA_DEMONSTRACAO = [
++  "Que receita posso fazer com o que comprei?",
++  "É verdade que o feijão cura o diabetes?",
++  "Como fazer bolo de cenoura no micro-ondas?",
++  "Por quanto tempo a alface dura na geladeira?",
++];
++export const SUGESTOES_DE_RECEITA = [
++  "Tenho arroz que sobrou, tomate e queijo. Dá para fazer um arroz no forno?",
++  "Como aproveitar cascas e talos de legumes para não desperdiçar?",
++  "O que são alimentos ultraprocessados e por que devo evitá-los?",
++  "Como trocar o pneu do carro?",
++];
++export const AVISO_DO_RECIBO = "Nesta demonstração a foto não é lida. Abaixo está um recibo de exemplo, com a leitura que o sistema fez de verdade nos testes.";
++
++const VAZIAS = new Set(("a o as os um uma uns umas de do da dos das em no na nos nas com sem por para pra que qual quais como quando quanto quantos quantas e ou se me eu meu minha voce posso pode devo dar da fazer faz faco faço ser sao é e tem tenho ter ao aos mais muito isso esta este essa esse verdade quero queria receita porque").split(" "));
++const semAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
++const raizes = (t: string) => new Set(semAcento(t).split(/[^a-z0-9]+/).filter((p) => p.length > 2 && !VAZIAS.has(p)).map((p) => p.slice(0, 5)));
++
++function indice<T>(itens: T[], texto: (i: T) => string) {
++  const lista = itens.map((item) => ({ item, r: raizes(texto(item)) }));
++  const freq = new Map<string, number>();
++  for (const { r } of lista) for (const p of r) freq.set(p, (freq.get(p) ?? 0) + 1);
++  const peso = (p: string) => Math.log(1 + lista.length / (freq.get(p) ?? 0.5));
++  const soma = (s: Iterable<string>) => [...s].reduce((t, p) => t + peso(p) ** 2, 0);
++  return (pergunta: string) => {
++    const q = raizes(pergunta);
++    return lista
++      .map(({ item, r }) => ({ item, nota: q.size && r.size ? soma([...q].filter((p) => r.has(p))) / Math.sqrt(soma(q) * soma(r)) : 0 }))
++      .sort((a, b) => b.nota - a.nota);
++  };
++}
++const buscarReceita = indice(dados.receitas, (r) => r.pergunta);
++const buscarAlegacao = indice(dados.verificacoes as Verificacao[], (v) => v.alegacao);
++const MINIMO = 0.5;
++
++const semGravacao = (parecidas: string[]) =>
++  `Esta é uma demonstração e eu ainda não tenho uma resposta gravada para isso. No sistema completo, a Mia consultaria a base de conhecimento na hora.\n\nExperimente uma destas:\n${parecidas.map((p) => `- ${p}`).join("\n")}`;
++
++function responder(pergunta: string): Esquemas["RespostaDaPergunta"] {
++  const ordem = buscarReceita(pergunta);
++  const achou: Receita | null = ordem[0].nota >= MINIMO ? ordem[0].item : null;
++  const base = { ingredientes_disponiveis: [], faltando: [], trechos_recuperados: [], limiar: null, sugestoes: [], id_da_resposta: null };
++  if (!achou) {
++    const perto = ordem.filter((o) => o.nota > 0.15).slice(0, 3).map((o) => o.item.pergunta);
++    return { ...base, texto: semGravacao(perto.length ? perto : SUGESTOES_DE_RECEITA.slice(0, 3)), encontrou: false, fontes: [], segundos: 0 };
++  }
++  const troca = ordem[0].nota < 0.95 ? `Pergunta gravada mais parecida: “${achou.pergunta}”\n\n` : "";
++  return { ...base, texto: troca + achou.texto, encontrou: achou.encontrou, fontes: achou.fontes as Esquemas["FonteDaResposta"][], segundos: achou.segundos };
++}
++
++function verificar(alegacao: string): Esquemas["ResultadoDaVerificacao"] {
++  const ordem = buscarAlegacao(alegacao);
++  const v = ordem[0].nota >= MINIMO ? ordem[0].item : null;
++  if (!v) {
++    return {
++      veredito: { classificacao: null, mensagem: semGravacao((dados.verificacoes as Verificacao[]).slice(0, 3).map((x) => x.alegacao)), fontes: [], aprovado_pela_validacao: true },
++      retornos: 0, historico: [], id_da_resposta: null,
++    };
++  }
++  // O relatório guarda as rodadas e os motivos, mas não o tempo de cada agente: os passos saem sem tempo.
++  const historico: Esquemas["PassoDoAgente"][] = [];
++  const passo = (agente: Esquemas["PassoDoAgente"]["agente"], saida: Record<string, unknown>) => historico.push({ agente, entrada: {}, saida, segundos: 0 });
++  for (let i = 0; i <= v.retornos; i++) {
++    const ultimo = i === v.retornos;
++    const aprovado = ultimo && v.aprovado;
++    passo("research", { resumo: ultimo && v.maior_score ? `Buscou na base · melhor score ${v.maior_score.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}` : "Buscou na base de conhecimento" });
++    passo("analysis", ultimo ? { classificacao: v.obtida } : { resumo: "Analisou as evidências" });
++    passo("validation", { aprovado, motivos: aprovado ? [] : (v.motivos as string[][])[i] ?? [], retornar_para: ultimo ? null : "research" });
++  }
++  passo("communication", { aprovado_pela_validacao: v.aprovado });
++  const troca = ordem[0].nota < 0.95 ? `Alegação gravada mais parecida: “${v.alegacao}”. ` : "";
++  return {
++    veredito: { classificacao: v.obtida as Esquemas["ClassificacaoDaAlegacao"], mensagem: troca + v.mensagem, fontes: v.fontes ?? [], aprovado_pela_validacao: v.aprovado },
++    retornos: v.retornos, historico, id_da_resposta: null,
++  };
++}
++
++const guardados = new Map<string, Documento>();
++let contador = 0;
++function reciboDeExemplo(): Documento {
++  const recibo = { ...structuredClone(dados.documento), documento_id: `exemplo-${++contador}` } as unknown as Documento;
++  recibo.resposta = `${AVISO_DO_RECIBO}\n\nPergunta gravada: “${dados.documento.pergunta}”\n\n${recibo.resposta}`;
++  guardados.set(recibo.documento_id, recibo);
++  return recibo;
++}
++
++function revisar(id: string, revisao: Esquemas["RevisaoDaNota"]): Documento | null {
++  const doc = guardados.get(id);
++  if (!doc?.nota) return null;
++  const nota = structuredClone(doc.nota);
++  for (const acao of revisao.itens) {
++    const item = nota.itens.find((i) => i.indice === acao.indice);
++    if (!item) continue;
++    item.motivos = [];
++    item.situacao = acao.acao === "remover" ? "removido" : "confirmado";
++    if (acao.acao === "corrigir") {
++      if (acao.descricao) item.descricao = acao.descricao;
++      if (acao.valor_total_centavos !== undefined) item.valor_total_centavos = acao.valor_total_centavos;
++    }
++  }
++  const pendente = nota.itens.some((i) => i.situacao === "a_confirmar");
++  const novo: Documento = { ...doc, nota, status: pendente ? "revisao_pendente" : "concluido" };
++  guardados.set(id, novo);
++  return novo;
++}
++
++const espera = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
++const json = (corpo: unknown, status = 200) => new Response(JSON.stringify(corpo), { status, headers: { "Content-Type": "application/json" } });
++const vazio = () => new Response(null, { status: 204 });
++
++function conversar(texto: string, comAnexo: boolean): Response {
++  const t = semAcento(texto);
++  const recibo = comAnexo || /o que (eu )?comprei|meu recibo|minha nota|recibo|cupom/.test(t);
++  const alegacao = !recibo && /^(e |eh )?verdade|e verdade|mito|cura\b|curam\b/.test(t);
++  const fluxo = new ReadableStream<Uint8Array>({
++    async start(c) {
++      const manda = (evento: string, d: unknown) => c.enqueue(new TextEncoder().encode(`event: ${evento}\ndata: ${JSON.stringify(d)}\n\n`));
++      const agente = recibo ? "recibaldo" : alegacao ? "mia" : "miauricio";
++      const intencao = recibo ? "ler_recibo" : alegacao ? "verificar_alegacao" : "receitas_e_alimentacao";
++      await espera(500);
++      manda("agente", { agente, intencao });
++      const blocos = { agente, intencao, aviso: null, receitas: null as unknown, veredito: null as unknown, documento: null as unknown };
++      if (recibo) {
++        const doc = reciboDeExemplo();
++        manda("tarefa", { id: doc.documento_id });
++        await espera(1400);
++        for (const p of (doc.resposta ?? "").split("\n\n")) manda("texto", p);
++        blocos.documento = doc;
++      } else if (alegacao) {
++        await espera(1400);
++        const v = verificar(texto);
++        manda("texto", v.veredito.mensagem);
++        blocos.veredito = v;
++      } else {
++        await espera(1200);
++        const r = responder(texto);
++        for (const p of r.texto.split("\n\n")) manda("texto", p);
++        blocos.receitas = r;
++      }
++      manda("blocos", blocos);
++      manda("fim", { id_da_resposta: null });
++      c.close();
++    },
++  });
++  return new Response(fluxo, { headers: { "Content-Type": "text/event-stream" } });
++}
++
++/** Faz o papel da API: mesma interface do fetch, tudo no navegador. */
++export const transporteDaDemonstracao: typeof fetch = async (entrada, opcoes) => {
++  // A URL relativa do app vira absoluta para o Request aceitar.
++  const pedido = entrada instanceof Request ? entrada : new Request(new URL(String(entrada), location.origin), opcoes);
++  const caminho = new URL(pedido.url).pathname.replace(/^.*\/api\/v1/, "");
++  const rota = `${pedido.method} ${caminho}`;
++  if (caminho.startsWith("/auth/")) {
++    if (rota === "POST /auth/sair") return vazio();
++    return json({ token_acesso: "demonstracao", expira_em_s: 86400, pessoa: { nome: "Visitante", email: "visitante@exemplo.test", identificador: "3f2b8c1e-7a4d-4e9b-9c2a-5d6e7f8a9b0c" } });
++  }
++  if (caminho === "/consentimentos") return pedido.method === "GET" ? json({ aceito: true, versao_atual: "demonstracao", versao_aceita: "demonstracao" }) : vazio();
++  if (caminho === "/termo-de-consentimento") return json({ versao: "demonstracao", texto: "# Seus dados nesta demonstração\n\nNada do que você escreve ou anexa aqui sai do seu navegador. Não há servidor, cadastro nem histórico.\n\nAs respostas foram gravadas nos testes do projeto, em dezembro de 2026." });
++  if (caminho === "/historico") return pedido.method === "GET" ? json([]) : vazio();
++  if (rota === "POST /conversas") return json({ id: "demonstracao" }, 201);
++  if (/^POST \/conversas\/[^/]+\/mensagens$/.test(rota)) {
++    const corpo = opcoes?.body instanceof FormData ? opcoes.body : await pedido.formData();
++    return conversar(String(corpo.get("texto") ?? ""), corpo.has("arquivo"));
++  }
++  if (rota === "POST /receitas/perguntas") { const { pergunta } = await pedido.json(); await espera(1200); return json(responder(pergunta)); }
++  if (rota === "POST /verificacoes") { const { alegacao } = await pedido.json(); await espera(1600); return json(verificar(alegacao)); }
++  if (rota === "POST /documentos") {
++    const doc = reciboDeExemplo();
++    return json({ ...doc, status: "encaminhado", resposta: null, nota: null, tipo_de_resposta: null, alimentos: [] }, 202);
++  }
++  const consulta = /^\/documentos\/([^/]+)(\/revisao)?$/.exec(caminho);
++  if (consulta) {
++    const doc = consulta[2] ? revisar(consulta[1], await pedido.json()) : guardados.get(consulta[1]);
++    if (doc) { await espera(700); return json(doc); }
++  }
++  return new Response(JSON.stringify({ title: "Não disponível na demonstração", status: 404 }), { status: 404, headers: { "Content-Type": "application/problem+json" } });
++};
+diff --git a/src/estilos/estilo.css b/src/estilos/estilo.css
+index e95f0a3..cd0884d 100644
+--- a/src/estilos/estilo.css
++++ b/src/estilos/estilo.css
+@@ -1092,3 +1092,7 @@ h1, h2, h3, .titulo-tela, .botao-hero { font-family: "Fredoka", "Nunito", system
+ .lista-ingredientes li[data-falta="true"] { color: var(--marca-escura); font-weight: 700; }
+ .aviso-lista { margin: 0; }
+ .fonte-janela { margin-top: 14px; overflow-wrap: anywhere; }
++
++/* Faixa da demonstração pública */
++.faixa-demo { margin: 0; padding: 8px 24px; background: #2a2005; color: #fff4cf; font-size: .9rem; line-height: 1.4; text-align: center; position: relative; z-index: 5; }
++.faixa-demo a { color: #f6cf57; font-weight: 700; }
+diff --git a/src/telas/Configuracoes.tsx b/src/telas/Configuracoes.tsx
+index 9a9f36e..f5ee7eb 100644
+--- a/src/telas/Configuracoes.tsx
++++ b/src/telas/Configuracoes.tsx
+@@ -1,49 +1,21 @@
+ // Configurações: só o que vale sem backend de conta. As preferências de busca de mercados saíram
+ // com o escopo novo (#122).
+-import { useState } from "react";
+ import { CabecalhoDaTela } from "../componentes/CabecalhoDaTela";
+-import { HistoricoDeConversas } from "../componentes/HistoricoDeConversas";
+-import { usandoLoginFalso } from "../api/transporte";
+-import { revogarConsentimento } from "../api/consentimento";
+-import { mensagemDoProblema } from "../api/problemas";
+-import { identificadorAnonimo } from "../util/identificadores";
+ 
+ export function Configuracoes({ visivel }: { visivel: boolean }) {
+-  const [erro, setErro] = useState<string | null>(null);
+-  async function revogar() {
+-    setErro(null);
+-    try {
+-      await revogarConsentimento(identificadorAnonimo());
+-      location.reload(); // sem o aceite, a tela pede o termo de novo
+-    } catch (e) {
+-      setErro(mensagemDoProblema(e));
+-    }
+-  }
+   return (
+     <section id="aba-config" className="painel" hidden={!visivel}>
+       <CabecalhoDaTela gato="mia" titulo="Configurações" nota="O que fica guardado neste aparelho." />
+       <div className="cartao">
+         <h2>🔒 Seus dados</h2>
+         <p className="nota">
+-          Este navegador guarda só um identificador anônimo (sem nome, e-mail ou CPF), que liga os seus recibos ao gasto do mês.
+-          As fotos dos recibos são apagadas depois da leitura.
+-          {usandoLoginFalso && " O login ainda é de demonstração: qualquer e-mail e senha entram, e nada da conta vai para o servidor."}
++          Nada do que você escreve ou anexa sai do seu navegador. Esta demonstração não tem servidor, cadastro nem histórico.
+         </p>
+         <button type="button" id="cfg-apagar" className="botao-secundario largo" onClick={() => {
+           try { localStorage.clear(); sessionStorage.clear(); } catch { /* nada guardado */ }
+           location.reload();
+         }}>Apagar meus dados deste aparelho</button>
+       </div>
+-      {visivel && <HistoricoDeConversas />}
+-      <div className="cartao">
+-        <h2>📄 Termo de consentimento</h2>
+-        <p className="nota">
+-          Você aceitou o termo para usar o EconoMIA. Ao revogar, os gatos deixam de responder até você aceitar de novo,
+-          e nada novo é registrado.
+-        </p>
+-        {erro && <p className="erro" role="alert">{erro}</p>}
+-        <button type="button" id="cfg-revogar" className="botao-secundario largo" onClick={() => void revogar()}>Revogar o consentimento</button>
+-      </div>
+     </section>
+   );
+ }
+diff --git a/src/telas/Conversa.tsx b/src/telas/Conversa.tsx
+index 2721258..f6894e4 100644
+--- a/src/telas/Conversa.tsx
++++ b/src/telas/Conversa.tsx
+@@ -2,6 +2,7 @@
+ // todos os gatos por POST /conversas com SSE, ainda não existe no backend; enquanto isso, cada
+ // pergunta vai direto a POST /receitas/perguntas. A resposta cita as fontes [n] (RN10) e, quando
+ // a base não tem a informação, diz que não encontrou (RN11).
++import { SUGESTOES_DE_RECEITA } from "../demonstracao";
+ import { AvaliacaoDaResposta } from "../componentes/AvaliacaoDaResposta";
+ import { BaixarReceita } from "../componentes/HistoricoDeConversas";
+ import { useEffect, useRef, useState, type FormEvent } from "react";
+@@ -18,12 +19,7 @@ import { PASSOS_DAS_RECEITAS, resumoDoQueFalta, type SugestaoDeReceita } from ".
+ 
+ export type RespostaDaPergunta = components["schemas"]["RespostaDaPergunta"];
+ 
+-const SUGESTOES = [
+-  "Que receita posso fazer com arroz, ovo e tomate?",
+-  "O que fazer com banana muito madura?",
+-  "Como guardar folhas verdes na geladeira?",
+-  "O que são alimentos ultraprocessados?",
+-];
++const SUGESTOES = SUGESTOES_DE_RECEITA;
+ 
+ interface Mensagem {
+   id: number;
+@@ -97,7 +93,7 @@ function LinhaDaMensagem({ m, fim }: { m: Mensagem; fim: (no: HTMLElement | null
+       <img src="img/miauricio.webp" alt="" className="avatar" />
+       <div className={`msg assistente${m.pensando ? " pensando" : ""}`} data-encontrou={m.resposta?.encontrou}>
+         {m.resposta ? <TextoComFontes resposta={m.resposta} id={m.id} /> : m.texto}
+-        {m.resposta && <span className="meta-msg">{`Respondido em ${m.resposta.segundos.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} s`}</span>}
++        {m.resposta && m.resposta.segundos > 0 && <span className="meta-msg">{`Nos testes, respondido em ${m.resposta.segundos.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} s`}</span>}
+         {m.resposta && <BaixarReceita pergunta={m.pergunta ?? ""} resposta={m.resposta} />}
+         {m.resposta?.id_da_resposta && <AvaliacaoDaResposta idDaResposta={m.resposta.id_da_resposta} />}
+       </div>
+diff --git a/src/telas/Documento.tsx b/src/telas/Documento.tsx
+index de4833c..9ba786b 100644
+--- a/src/telas/Documento.tsx
++++ b/src/telas/Documento.tsx
+@@ -327,6 +327,11 @@ export function Documento({ visivel }: { visivel: boolean }) {
+           </label>
+           <button type="submit" className="botao largo" disabled={estado.tipo === "enviando"}>Enviar</button>
+         </form>
++        <p className="nota exemplos">Sem uma nota à mão? <button type="button" className="link" onClick={() => {
++          const exemplo = new File(["recibo de exemplo"], "recibo-de-exemplo.jpg", { type: "image/jpeg" });
++          setArquivo(exemplo); setPergunta("O que posso cozinhar com isso e arroz?");
++          void enviar(undefined, "O que posso cozinhar com isso e arroz?", exemplo);
++        }}>Ver um recibo de exemplo</button>. Nesta demonstração a foto não é lida.</p>
+       </div>
+       {estado.tipo === "enviando" && <div className="carregando" role="status">Enviando o documento…</div>}
+       {estado.tipo === "erro" && <div id="erro-documento" className="erro" role="alert">{estado.texto}</div>}
+diff --git a/src/telas/Mia.tsx b/src/telas/Mia.tsx
+index 530a394..185ab59 100644
+--- a/src/telas/Mia.tsx
++++ b/src/telas/Mia.tsx
+@@ -15,9 +15,10 @@ import { ACEITA, mimeDoArquivo, tamanhoDoArquivo, type AcaoNaRevisao, type Resul
+ import { separarNegrito } from "../util/citacoes";
+ import { identificadorAnonimo } from "../util/identificadores";
+ import {
+-  MENSAGEM_DO_ARRASTE, NOMES_DOS_AGENTES, PASSOS_DA_MIA, RESPOSTA_INICIAL, SUGESTOES_DA_MIA, aplicarEvento, arquivoSolto, arrastaArquivo,
++  MENSAGEM_DO_ARRASTE, NOMES_DOS_AGENTES, PASSOS_DA_MIA, RESPOSTA_INICIAL, aplicarEvento, arquivoSolto, arrastaArquivo,
+   avisoParaMostrar, fotoDoAgente, mostrarReceitasComFontes, problemaDoAnexo, situacaoDaResposta, type RespostaDaMia,
+ } from "../util/mia";
++import { SUGESTOES_DA_DEMONSTRACAO } from "../demonstracao";
+ import { TextoComFontes } from "./Conversa";
+ import { ResultadoDoEnvio, revisarDocumento } from "./Documento";
+ import { VereditoDaVerificacao } from "./Verificar";
+@@ -199,7 +200,7 @@ export function Mia({ visivel }: { visivel: boolean }) {
+           ))}
+         </div>
+         <div className="sugestoes">
+-          {SUGESTOES_DA_MIA.map((s) => (
++          {SUGESTOES_DA_DEMONSTRACAO.map((s) => (
+             <button type="button" className="sugestao" key={s} disabled={enviando} onClick={() => aoEnviar(undefined, s)}>{s}</button>
+           ))}
+         </div>
+diff --git a/src/telas/Verificar.tsx b/src/telas/Verificar.tsx
+index 2ddd9bf..0e277c8 100644
+--- a/src/telas/Verificar.tsx
++++ b/src/telas/Verificar.tsx
+@@ -60,7 +60,7 @@ function CaminhoDosAgentes({ resultado }: { resultado: ResultadoDaVerificacao })
+             <li key={i} className="item" data-agente={passo.agente}>
+               <span className="item-emoji" aria-hidden="true">{agente.emoji}</span>
+               <div><span className="item-nome">{agente.nome}</span><span className="item-detalhe">{resumirPasso(passo)}</span></div>
+-              <span className="item-valor"><small>{segundos(passo.segundos)}</small></span>
++              <span className="item-valor"><small>{passo.segundos > 0 ? segundos(passo.segundos) : ""}</small></span>
+             </li>
+           );
+           if (!destino) return [linha];
+@@ -134,7 +134,7 @@ export function Verificar({ visivel }: { visivel: boolean }) {
+       {estado.tipo === "erro" && <div id="erro-verificar" className="erro" role="alert">{estado.texto}</div>}
+       {estado.tipo === "pronto" && <>
+         <VereditoDaVerificacao resultado={estado.resultado} />
+-        <CaminhoDosAgentes resultado={estado.resultado} />
++        {estado.resultado.historico.length > 0 && <CaminhoDosAgentes resultado={estado.resultado} />}
+         {estado.resultado.id_da_resposta && <AvaliacaoDaResposta idDaResposta={estado.resultado.id_da_resposta} />}
+       </>}
+     </section>
+diff --git a/src/util/verificacao.ts b/src/util/verificacao.ts
+index ccb7d53..de4d43c 100644
+--- a/src/util/verificacao.ts
++++ b/src/util/verificacao.ts
+@@ -67,6 +67,8 @@ export function destinoDoRetorno(passo: PassoDoAgente): string | null {
+ /** Uma linha que diz o que o agente fez. Lê só os campos do contrato da #82 e ignora o resto. */
+ export function resumirPasso(passo: PassoDoAgente): string {
+   const { saida } = passo;
++  const pronto = texto(saida.resumo);
++  if (pronto) return pronto;
+   switch (passo.agente) {
+     case "research": {
+       const evidencias = lista(saida.evidencias);
+diff --git a/tsconfig.tsbuildinfo b/tsconfig.tsbuildinfo
+new file mode 100644
+index 0000000..c1f497c
+--- /dev/null
++++ b/tsconfig.tsbuildinfo
+@@ -0,0 +1 @@
++{"root":["./src/App.tsx","./src/main.tsx","./src/api/cliente.ts","./src/api/consentimento.ts","./src/api/esquema.d.ts","./src/api/problemas.ts","./src/api/sse.ts","./src/api/transporte.ts","./src/api/login-falso/index.ts","./src/autenticacao/sessao.ts","./src/componentes/AvaliacaoDaResposta.tsx","./src/componentes/CabecalhoDaTela.tsx","./src/componentes/ComoFunciona.tsx","./src/componentes/Estrutura.tsx","./src/componentes/GatoVivo.tsx","./src/componentes/HistoricoDeConversas.tsx","./src/componentes/JanelaDaReceita.tsx","./src/componentes/TermoDeConsentimento.tsx","./src/demonstracao/Faixa.tsx","./src/demonstracao/index.ts","./src/efeitos/animacoes.ts","./src/efeitos/atlas-comida.ts","./src/efeitos/cena3d.ts","./src/efeitos/gatos.ts","./src/efeitos/ponte.ts","./src/estado/navegacao.tsx","./src/telas/Acesso.tsx","./src/telas/Configuracoes.tsx","./src/telas/Conversa.tsx","./src/telas/Documento.tsx","./src/telas/Inicio.tsx","./src/telas/Mia.tsx","./src/telas/Verificar.tsx","./src/testes/ajuda.teste.ts","./src/testes/api.teste.ts","./src/testes/citacoes.teste.ts","./src/testes/consentimento.teste.ts","./src/testes/documentos.teste.ts","./src/testes/formato.teste.ts","./src/testes/mia.teste.ts","./src/testes/receitas.teste.ts","./src/testes/verificacao.teste.ts","./src/testes/exemplos/documentos.ts","./src/testes/exemplos/verificacao.ts","./src/util/citacoes.ts","./src/util/documentos.ts","./src/util/formato.ts","./src/util/identificadores.ts","./src/util/markdown.ts","./src/util/mia.ts","./src/util/receita.ts","./src/util/receitas.ts","./src/util/verificacao.ts"],"version":"5.9.3"}
+\ No newline at end of file
+diff --git a/vite.config.ts b/vite.config.ts
+index b0f2950..eb7ce4b 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -6,10 +6,11 @@ import react from "@vitejs/plugin-react";
+ const API = process.env.ECONOMIA_API ?? "http://localhost:8000";
+ 
+ export default defineConfig({
++  base: "./",
+   plugins: [react()],
+   server: {
+     port: 5173,
+     proxy: { "/api/v1": API },
+   },
+-  build: { outDir: "dist", sourcemap: true },
++  build: { outDir: "dist", sourcemap: false },
+ });
