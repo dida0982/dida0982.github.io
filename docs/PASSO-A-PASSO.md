@@ -4,10 +4,10 @@ Feita em 17/12/2026 por Guilherme Barros, que escolheu o tema e os vídeos, com 
 
 ## 1. Ponto de partida
 
-O site anterior já tinha tema de espaço, com um buraco negro desenhado por código. O pedido foi refazer o visual usando cinco vídeos gravados da tela, sem perder a informação. A versão antiga continua no histórico, na tag `visual-anterior`:
+O site anterior já tinha tema de espaço, com um buraco negro desenhado por código. O pedido foi refazer o visual usando cinco vídeos gravados da tela, sem perder a informação. A versão antiga continua no histórico, no commit [`c84b731`](https://github.com/dida0982/dida0982.github.io/tree/c84b731):
 
 ```bash
-git checkout visual-anterior
+git checkout c84b731   # para voltar: git checkout main
 ```
 
 ## 2. Pesquisa
