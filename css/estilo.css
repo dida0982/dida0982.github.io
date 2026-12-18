@@ -172,7 +172,7 @@ h1 span{display:block}
 .fala p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;margin:22px 0 30px;max-width:30ch}
 .fala ul{display:flex;flex-wrap:wrap;gap:12px}.fala li:first-child{flex-basis:100%}
 @media(max-width:860px){.lua{flex-direction:column}.lua .fundo{top:auto;height:62svh}.lua .fundo::after{background:linear-gradient(#000,transparent 26%,transparent 84%,#000)}.fala{max-width:none;padding-right:var(--borda);min-height:calc(100svh + 120px);padding-top:96px}}
-.pe{padding-block:40px 56px;color:var(--fraca);font-size:15px}.pe p{max-width:90ch}.pe p+p{margin-top:12px}
+
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.nav,[data-video]{display:none}body,.faixa,.caso{background:#fff;color:#000}}
